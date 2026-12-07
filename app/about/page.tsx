@@ -1,5 +1,4 @@
 
-}
 
 import { Frame } from "@/components/Frame";
 
