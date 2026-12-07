@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useState, type CSSProperties, type FormEvent } from "react";
@@ -115,6 +116,9 @@ export default function Assessment() {
 
   const stage = stages[step];
   const progress = ((step + 1) / stages.length) * 100;
+
+  const emerald = "#00e6a0";
+  const muted = "#91a69a";
 
   function setAnswer(key: string, value: string) {
     setAnswers((old) => ({ ...old, [key]: value }));
@@ -268,16 +272,17 @@ export default function Assessment() {
   }
 
   const panelStyle: CSSProperties = {
-    border: "1px solid rgba(130,170,255,0.15)",
+    border: "1px solid rgba(0,230,160,0.15)",
     borderRadius: 22,
-    background: "rgba(12,18,36,0.88)",
+    background: "linear-gradient(145deg,#111b14,#0b110d)",
     padding: "clamp(20px, 4vw, 34px)",
+    boxShadow: "0 15px 45px rgba(0,0,0,0.18)",
   };
 
   const labelStyle: CSSProperties = {
     display: "block",
     marginBottom: 10,
-    color: "#dce8fa",
+    color: "#d5e7dc",
     fontSize: 13,
     fontWeight: 650,
     lineHeight: 1.6,
@@ -291,6 +296,9 @@ export default function Assessment() {
     borderRadius: 12,
     fontSize: 14,
     lineHeight: 1.6,
+    background: "#080f0b",
+    border: "1px solid rgba(0,230,160,0.17)",
+    color: "#f1fff8",
   };
 
   return (
@@ -303,12 +311,13 @@ export default function Assessment() {
         }}
       >
         {/* PAGE INTRO */}
+
         <div style={{ marginBottom: 28 }}>
           <div
             style={{
-              color: "#72d5ff",
-              fontSize: 11,
-              fontWeight: 800,
+              color: "#70f5c2",
+              fontSize: 10,
+              fontWeight: 850,
               letterSpacing: 2,
               marginBottom: 13,
             }}
@@ -320,13 +329,14 @@ export default function Assessment() {
             style={{
               fontSize: "clamp(30px, 5vw, 45px)",
               letterSpacing: -1.8,
-              margin: "0 0 10px",
+              margin: "0 0 12px",
+              color: "#f2fff7",
             }}
           >
             Discover your{" "}
             <span
               style={{
-                background: "linear-gradient(90deg,#61d5ff,#8b83ff)",
+                background: "linear-gradient(90deg,#00e6a0,#8affc9)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
               }}
@@ -337,7 +347,7 @@ export default function Assessment() {
 
           <p
             style={{
-              color: "#91a2bf",
+              color: muted,
               fontSize: 14,
               lineHeight: 1.8,
               maxWidth: 650,
@@ -350,6 +360,7 @@ export default function Assessment() {
         </div>
 
         {/* PROGRESS PANEL */}
+
         <section
           style={{
             ...panelStyle,
@@ -370,18 +381,25 @@ export default function Assessment() {
             <div>
               <div
                 style={{
-                  fontSize: 11,
-                  color: "#8298ba",
+                  fontSize: 10,
+                  color: "#82998b",
                   letterSpacing: 1.5,
-                  fontWeight: 700,
+                  fontWeight: 750,
                 }}
               >
                 ASSESSMENT PROGRESS
               </div>
 
-              <div style={{ fontSize: 17, fontWeight: 750, marginTop: 6 }}>
+              <div
+                style={{
+                  fontSize: 17,
+                  fontWeight: 750,
+                  marginTop: 6,
+                  color: "#f0fff6",
+                }}
+              >
                 Stage {step + 1}{" "}
-                <span style={{ color: "#7186a6", fontWeight: 400 }}>
+                <span style={{ color: "#71877a", fontWeight: 400 }}>
                   of 6
                 </span>
               </div>
@@ -389,7 +407,7 @@ export default function Assessment() {
 
             <div
               style={{
-                color: "#72d5ff",
+                color: emerald,
                 fontSize: 22,
                 fontWeight: 850,
               }}
@@ -402,7 +420,7 @@ export default function Assessment() {
             style={{
               height: 7,
               borderRadius: 20,
-              background: "rgba(130,170,255,0.13)",
+              background: "rgba(0,230,160,0.1)",
               overflow: "hidden",
             }}
           >
@@ -411,14 +429,15 @@ export default function Assessment() {
                 width: `${progress}%`,
                 height: "100%",
                 borderRadius: 20,
-                background: "linear-gradient(90deg,#55c8ff,#7966ff)",
-                boxShadow: "0 0 16px rgba(85,200,255,0.35)",
+                background: "linear-gradient(90deg,#00b87d,#00e6a0)",
+                boxShadow: "0 0 16px rgba(0,230,160,0.3)",
                 transition: "width 0.3s ease",
               }}
             />
           </div>
 
           {/* STAGE NAVIGATOR */}
+
           <div
             style={{
               display: "grid",
@@ -432,13 +451,7 @@ export default function Assessment() {
               const completed = index < step;
 
               return (
-                <div
-                  key={item.title}
-                  style={{
-                    textAlign: "center",
-                    minWidth: 0,
-                  }}
-                >
+                <div key={item.title} style={{ textAlign: "center", minWidth: 0 }}>
                   <div
                     style={{
                       width: 34,
@@ -448,16 +461,19 @@ export default function Assessment() {
                       display: "grid",
                       placeItems: "center",
                       fontSize: 11,
-                      fontWeight: 800,
-                      color: active || completed ? "#06111f" : "#8193b0",
+                      fontWeight: 850,
+                      color: active || completed ? "#03140c" : "#819387",
                       background: active
-                        ? "linear-gradient(135deg,#70d9ff,#9c8bff)"
+                        ? "linear-gradient(135deg,#00b87d,#00e6a0)"
                         : completed
-                          ? "#53e6a2"
-                          : "rgba(130,170,255,0.1)",
+                          ? "#00c98b"
+                          : "rgba(0,230,160,0.07)",
                       border: active
-                        ? "1px solid rgba(120,220,255,0.8)"
-                        : "1px solid rgba(130,170,255,0.12)",
+                        ? "1px solid rgba(0,230,160,0.8)"
+                        : "1px solid rgba(0,230,160,0.12)",
+                      boxShadow: active
+                        ? "0 0 17px rgba(0,230,160,0.18)"
+                        : "none",
                     }}
                   >
                     {completed ? "✓" : item.icon}
@@ -467,7 +483,7 @@ export default function Assessment() {
                     style={{
                       fontSize: 10,
                       lineHeight: 1.4,
-                      color: active ? "#80d9ff" : "#8293ae",
+                      color: active ? "#70f5c2" : "#82958a",
                       fontWeight: active ? 750 : 500,
                       overflowWrap: "anywhere",
                     }}
@@ -481,6 +497,7 @@ export default function Assessment() {
         </section>
 
         {/* CURRENT STAGE */}
+
         <section style={panelStyle}>
           <div
             style={{
@@ -498,11 +515,11 @@ export default function Assessment() {
                 display: "grid",
                 placeItems: "center",
                 borderRadius: 15,
-                background: "linear-gradient(135deg,#55c8ff,#7966ff)",
-                color: "#07111f",
+                background: "linear-gradient(135deg,#00b87d,#00e6a0)",
+                color: "#03140c",
                 fontSize: 15,
                 fontWeight: 900,
-                boxShadow: "0 0 25px rgba(85,200,255,0.18)",
+                boxShadow: "0 0 25px rgba(0,230,160,0.15)",
               }}
             >
               {stage.icon}
@@ -511,9 +528,9 @@ export default function Assessment() {
             <div>
               <div
                 style={{
-                  color: "#70d5ff",
+                  color: "#70f5c2",
                   fontSize: 10,
-                  fontWeight: 800,
+                  fontWeight: 850,
                   letterSpacing: 1.5,
                   marginBottom: 5,
                 }}
@@ -526,6 +543,7 @@ export default function Assessment() {
                   margin: 0,
                   fontSize: "clamp(21px, 3vw, 28px)",
                   letterSpacing: -0.7,
+                  color: "#f2fff7",
                 }}
               >
                 {stage.title}
@@ -535,7 +553,7 @@ export default function Assessment() {
 
           <p
             style={{
-              color: "#91a2bf",
+              color: muted,
               fontSize: 13,
               lineHeight: 1.7,
               margin: "-12px 0 26px",
@@ -545,6 +563,7 @@ export default function Assessment() {
           </p>
 
           {/* TEXT FIELDS */}
+
           {stage.fields?.map(([key, label]) => (
             <label
               key={key}
@@ -570,7 +589,7 @@ export default function Assessment() {
                   ...inputStyle,
                   borderColor: errors[key]
                     ? "#ff647c"
-                    : "rgba(130,170,255,0.2)",
+                    : "rgba(0,230,160,0.17)",
                   resize: "vertical",
                 }}
               />
@@ -591,16 +610,17 @@ export default function Assessment() {
           ))}
 
           {/* SKILL RATINGS */}
+
           {stage.skills && (
             <div>
               <div
                 style={{
                   padding: 14,
                   borderRadius: 13,
-                  background: "rgba(85,200,255,0.06)",
-                  border: "1px solid rgba(85,200,255,0.13)",
+                  background: "rgba(0,230,160,0.055)",
+                  border: "1px solid rgba(0,230,160,0.14)",
                   marginBottom: 20,
-                  color: "#a9c4e6",
+                  color: "#a8c9b7",
                   fontSize: 12,
                   lineHeight: 1.7,
                 }}
@@ -621,7 +641,7 @@ export default function Assessment() {
                       borderBottom:
                         index === stage.skills!.length - 1
                           ? "none"
-                          : "1px solid rgba(130,170,255,0.12)",
+                          : "1px solid rgba(0,230,160,0.1)",
                     }}
                   >
                     <div
@@ -634,14 +654,20 @@ export default function Assessment() {
                         marginBottom: 13,
                       }}
                     >
-                      <div style={{ fontSize: 14, fontWeight: 700 }}>
+                      <div
+                        style={{
+                          fontSize: 14,
+                          fontWeight: 700,
+                          color: "#e5f5eb",
+                        }}
+                      >
                         {skill}
                       </div>
 
                       <div
                         style={{
                           fontSize: 11,
-                          color: selected !== undefined ? "#72d5ff" : "#8293ae",
+                          color: selected !== undefined ? "#70f5c2" : "#82958a",
                         }}
                       >
                         {selected !== undefined
@@ -684,17 +710,17 @@ export default function Assessment() {
                               padding: "11px 3px",
                               borderRadius: 11,
                               border: active
-                                ? "1px solid #71d5ff"
-                                : "1px solid rgba(130,170,255,0.17)",
+                                ? "1px solid #00e6a0"
+                                : "1px solid rgba(0,230,160,0.15)",
                               background: active
-                                ? "linear-gradient(135deg,rgba(85,200,255,0.24),rgba(121,102,255,0.2))"
-                                : "rgba(130,170,255,0.05)",
-                              color: active ? "#91e0ff" : "#a1b2cc",
+                                ? "linear-gradient(135deg,rgba(0,230,160,0.2),rgba(0,184,125,0.14))"
+                                : "rgba(0,230,160,0.035)",
+                              color: active ? "#70f5c2" : "#a1b6a8",
                               cursor: "pointer",
                               fontSize: 16,
                               fontWeight: 800,
                               boxShadow: active
-                                ? "0 0 15px rgba(85,200,255,0.1)"
+                                ? "0 0 15px rgba(0,230,160,0.1)"
                                 : "none",
                               transition: "all 0.15s ease",
                             }}
@@ -727,7 +753,7 @@ export default function Assessment() {
                   gap: 8,
                   flexWrap: "wrap",
                   marginTop: 13,
-                  color: "#8194b2",
+                  color: "#81958a",
                   fontSize: 10,
                 }}
               >
@@ -738,10 +764,11 @@ export default function Assessment() {
           )}
 
           {/* ACTIONS */}
+
           <div
             style={{
               height: 1,
-              background: "rgba(130,170,255,0.13)",
+              background: "rgba(0,230,160,0.13)",
               margin: "28px 0 22px",
             }}
           />
@@ -801,9 +828,9 @@ export default function Assessment() {
                 marginTop: 20,
                 padding: 13,
                 borderRadius: 12,
-                background: "rgba(85,200,255,0.07)",
-                border: "1px solid rgba(85,200,255,0.18)",
-                color: "#a9ddff",
+                background: "rgba(0,230,160,0.06)",
+                border: "1px solid rgba(0,230,160,0.17)",
+                color: "#a4f5d1",
                 fontSize: 13,
                 lineHeight: 1.6,
               }}
@@ -816,9 +843,10 @@ export default function Assessment() {
         <div
           style={{
             textAlign: "center",
-            color: "#687e9f",
-            fontSize: 11,
+            color: "#718579",
+            fontSize: 10,
             marginTop: 20,
+            letterSpacing: 0.8,
           }}
         >
           YOUR ANSWERS HELP BUILD YOUR PERSONAL CAREER ROADMAP
