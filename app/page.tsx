@@ -10,7 +10,7 @@ const modules = [
     description:
       "Evaluate your technical abilities, people skills, academic background and practical experience.",
     icon: "◈",
-    color: "#54caff",
+    color: "#00e6a0",
     href: "/assessment",
     action: "Run diagnostics",
   },
@@ -21,7 +21,7 @@ const modules = [
     description:
       "Explore career paths and understand how your current abilities match different professional roles.",
     icon: "◎",
-    color: "#a68aff",
+    color: "#80e8bd",
     href: "/careers",
     action: "Explore careers",
   },
@@ -32,7 +32,7 @@ const modules = [
     description:
       "Find learning resources and create a practical roadmap to strengthen your skill profile.",
     icon: "⌘",
-    color: "#49e6b1",
+    color: "#49d9a0",
     href: "/roadmap",
     action: "Build your roadmap",
   },
@@ -43,7 +43,7 @@ const modules = [
     description:
       "Track your activities, learning progress and the effort you invest in your development.",
     icon: "↗",
-    color: "#ffb86b",
+    color: "#b3f2d3",
     href: "/progress",
     action: "View progress",
   },
@@ -69,7 +69,7 @@ export default function Home() {
               height: 470,
               borderRadius: "50%",
               background:
-                "radial-gradient(circle, rgba(75,105,255,0.15), transparent 68%)",
+                "radial-gradient(circle, rgba(0,230,160,0.13), transparent 68%)",
               filter: "blur(25px)",
               pointerEvents: "none",
             }}
@@ -93,7 +93,7 @@ export default function Home() {
                   letterSpacing: 1.5,
                 }}
               >
-                <span style={{ color: "#49e6b1" }}>●</span>
+                <span style={{ color: "#00e6a0" }}>●</span>
                 CAREER INTELLIGENCE / SYSTEM 01
               </div>
 
@@ -119,7 +119,7 @@ export default function Home() {
                 style={{
                   fontSize: 17,
                   lineHeight: 1.85,
-                  color: "#a8b6d2",
+                  color: "#b0c5b8",
                   maxWidth: 540,
                 }}
               >
@@ -165,7 +165,7 @@ export default function Home() {
                   gap: 22,
                   flexWrap: "wrap",
                   marginTop: 34,
-                  color: "#8292b0",
+                  color: "#91a99b",
                   fontSize: 11,
                   letterSpacing: 1,
                 }}
@@ -191,10 +191,10 @@ export default function Home() {
                   padding: 24,
                   borderRadius: 25,
                   background:
-                    "linear-gradient(145deg, rgba(19,30,61,0.96), rgba(8,12,27,0.98))",
-                  borderColor: "rgba(111,151,255,0.27)",
+                    "linear-gradient(145deg, rgba(22,39,29,0.97), rgba(8,15,11,0.99))",
+                  borderColor: "rgba(0,230,160,0.25)",
                   boxShadow:
-                    "0 30px 100px rgba(0,0,0,0.4), 0 0 60px rgba(66,111,255,0.1)",
+                    "0 30px 100px rgba(0,0,0,0.4), 0 0 60px rgba(0,230,160,0.08)",
                 }}
               >
                 <div
@@ -222,7 +222,7 @@ export default function Home() {
 
                   <span
                     className="pill"
-                    style={{ color: "#49e6b1" }}
+                    style={{ color: "#00e6a0" }}
                   >
                     DEMO DATA
                   </span>
@@ -246,10 +246,10 @@ export default function Home() {
                       placeItems: "center",
                       borderRadius: "50%",
                       background:
-                        "radial-gradient(circle, rgba(55,106,255,0.16), rgba(9,15,36,0.1) 68%)",
-                      border: "1px solid rgba(100,157,255,0.2)",
+                        "radial-gradient(circle, rgba(0,230,160,0.14), rgba(9,20,13,0.1) 68%)",
+                      border: "1px solid rgba(0,230,160,0.23)",
                       boxShadow:
-                        "0 0 55px rgba(70,112,255,0.13), inset 0 0 35px rgba(70,112,255,0.1)",
+                        "0 0 55px rgba(0,230,160,0.12), inset 0 0 35px rgba(0,230,160,0.08)",
                     }}
                   >
                     <div
@@ -257,7 +257,7 @@ export default function Home() {
                         position: "absolute",
                         inset: 12,
                         borderRadius: "50%",
-                        border: "1px dashed rgba(107,173,255,0.32)",
+                        border: "1px dashed rgba(0,230,160,0.32)",
                       }}
                     />
 
@@ -266,7 +266,7 @@ export default function Home() {
                         position: "absolute",
                         inset: 31,
                         borderRadius: "50%",
-                        border: "1px solid rgba(107,173,255,0.2)",
+                        border: "1px solid rgba(0,230,160,0.2)",
                       }}
                     />
 
@@ -276,10 +276,10 @@ export default function Home() {
                         width: 7,
                         height: 7,
                         borderRadius: "50%",
-                        background: "#56d1ff",
+                        background: "#00e6a0",
                         top: 24,
                         right: 48,
-                        boxShadow: "0 0 15px #56d1ff",
+                        boxShadow: "0 0 15px #00e6a0",
                       }}
                     />
 
@@ -289,10 +289,10 @@ export default function Home() {
                         width: 6,
                         height: 6,
                         borderRadius: "50%",
-                        background: "#a68aff",
+                        background: "#a8f5d4",
                         bottom: 40,
                         left: 26,
-                        boxShadow: "0 0 14px #a68aff",
+                        boxShadow: "0 0 14px #a8f5d4",
                       }}
                     />
 
@@ -304,7 +304,7 @@ export default function Home() {
                           letterSpacing: "-0.07em",
                           lineHeight: 1,
                           background:
-                            "linear-gradient(120deg, white, #61cfff, #9881ff)",
+                            "linear-gradient(120deg, #ffffff, #00e6a0, #a8f5d4)",
                           backgroundClip: "text",
                           WebkitBackgroundClip: "text",
                           color: "transparent",
@@ -315,7 +315,7 @@ export default function Home() {
 
                       <div
                         style={{
-                          color: "#9eafd0",
+                          color: "#a8c4b3",
                           fontSize: 10,
                           letterSpacing: 2,
                           marginTop: 9,
@@ -335,7 +335,7 @@ export default function Home() {
                     marginBottom: 17,
                     paddingBottom: 14,
                     borderBottom:
-                      "1px solid rgba(130,160,255,0.13)",
+                      "1px solid rgba(0,230,160,0.13)",
                   }}
                 >
                   <span style={{ fontSize: 13, fontWeight: 700 }}>
@@ -343,7 +343,7 @@ export default function Home() {
                   </span>
                   <span
                     style={{
-                      color: "#8293b5",
+                      color: "#91a99b",
                       fontSize: 10,
                       letterSpacing: 1,
                     }}
@@ -353,10 +353,10 @@ export default function Home() {
                 </div>
 
                 {[
-                  ["Communication", 80, "#56caff"],
-                  ["Excel & analytics", 60, "#9c83ff"],
-                  ["Problem solving", 100, "#48e2ae"],
-                  ["SQL fundamentals", 40, "#ffb86b"],
+                  ["Communication", 80, "#00e6a0"],
+                  ["Excel & analytics", 60, "#80e8bd"],
+                  ["Problem solving", 100, "#49d9a0"],
+                  ["SQL fundamentals", 40, "#b3f2d3"],
                 ].map(([name, value, color]) => (
                   <div key={String(name)} style={{ marginBottom: 15 }}>
                     <div
@@ -367,10 +367,10 @@ export default function Home() {
                         marginBottom: 7,
                       }}
                     >
-                      <span style={{ color: "#c6d2e9" }}>
+                      <span style={{ color: "#c5d9cc" }}>
                         {name}
                       </span>
-                      <span style={{ color: "#8798ba" }}>
+                      <span style={{ color: "#91a99b" }}>
                         {value}%
                       </span>
                     </div>
@@ -378,7 +378,7 @@ export default function Home() {
                     <div
                       style={{
                         height: 5,
-                        background: "#202a46",
+                        background: "#26372d",
                         borderRadius: 20,
                         overflow: "hidden",
                       }}
@@ -401,9 +401,9 @@ export default function Home() {
                     marginTop: 19,
                     padding: 12,
                     borderRadius: 12,
-                    background: "rgba(72,226,174,0.06)",
-                    border: "1px solid rgba(72,226,174,0.14)",
-                    color: "#9de9ce",
+                    background: "rgba(0,230,160,0.06)",
+                    border: "1px solid rgba(0,230,160,0.14)",
+                    color: "#a8f5d4",
                     fontSize: 11,
                     textAlign: "center",
                   }}
@@ -414,7 +414,7 @@ export default function Home() {
                 <p
                   style={{
                     fontSize: 10,
-                    color: "#71809e",
+                    color: "#819789",
                     textAlign: "center",
                     marginBottom: 0,
                   }}
@@ -428,11 +428,11 @@ export default function Home() {
                   position: "absolute",
                   top: 0,
                   right: -12,
-                  background: "#101b36",
-                  border: "1px solid rgba(104,158,255,0.24)",
+                  background: "#14251b",
+                  border: "1px solid rgba(0,230,160,0.24)",
                   padding: "10px 14px",
                   borderRadius: 12,
-                  color: "#b6d9ff",
+                  color: "#a8f5d4",
                   fontSize: 10,
                   letterSpacing: 1,
                   boxShadow: "0 10px 30px rgba(0,0,0,0.3)",
@@ -449,7 +449,7 @@ export default function Home() {
           style={{
             height: 1,
             background:
-              "linear-gradient(90deg, transparent, rgba(90,150,255,0.5), transparent)",
+              "linear-gradient(90deg, transparent, rgba(0,230,160,0.5), transparent)",
             margin: "5px 0 60px",
           }}
         />
@@ -474,7 +474,7 @@ export default function Home() {
             style={{
               maxWidth: 680,
               lineHeight: 1.9,
-              color: "#9baac7",
+              color: "#a9bfb0",
             }}
           >
             Education is one part of your professional journey.
@@ -510,7 +510,7 @@ export default function Home() {
 
             <span
               style={{
-                color: "#8192b1",
+                color: "#91a99b",
                 fontSize: 11,
                 letterSpacing: 1.5,
               }}
@@ -537,7 +537,7 @@ export default function Home() {
                   display: "flex",
                   flexDirection: "column",
                   background:
-                    "linear-gradient(145deg, rgba(17,26,51,0.95), rgba(8,12,25,0.98))",
+                    "linear-gradient(145deg, rgba(22,35,27,0.96), rgba(9,15,11,0.99))",
                 }}
               >
                 <div
@@ -570,7 +570,7 @@ export default function Home() {
 
                 <div
                   style={{
-                    color: "#7486a9",
+                    color: "#819789",
                     fontSize: 9,
                     letterSpacing: 1.6,
                     marginTop: 23,
@@ -590,7 +590,7 @@ export default function Home() {
 
                 <p
                   style={{
-                    color: "#93a2bf",
+                    color: "#a1b6a8",
                     fontSize: 13,
                     lineHeight: 1.8,
                     marginTop: 0,
@@ -627,8 +627,8 @@ export default function Home() {
             marginBottom: 35,
             borderRadius: 25,
             background:
-              "radial-gradient(ellipse at 50% 120%, rgba(77,104,255,0.27), transparent 60%), linear-gradient(135deg, #111b3a, #090e20)",
-            borderColor: "rgba(108,155,255,0.28)",
+              "radial-gradient(ellipse at 50% 120%, rgba(0,230,160,0.18), transparent 60%), linear-gradient(135deg, #14251b, #090f0b)",
+            borderColor: "rgba(0,230,160,0.25)",
           }}
         >
           <div className="eyebrow">
@@ -651,7 +651,7 @@ export default function Home() {
             style={{
               maxWidth: 550,
               margin: "0 auto",
-              color: "#a0afcd",
+              color: "#a9bfb0",
               lineHeight: 1.8,
               fontSize: 14,
             }}
@@ -676,7 +676,7 @@ export default function Home() {
               marginTop: 22,
               fontSize: 10,
               letterSpacing: 1.5,
-              color: "#7184a8",
+              color: "#91a99b",
             }}
           >
             SKILL OS / CAREER INTELLIGENCE SYSTEM
