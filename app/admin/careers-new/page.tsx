@@ -13,24 +13,48 @@ type Career = {
   suitable_degrees: string[] | null;
 };
 
+type Skill = {
+  id: string;
+  name: string;
+};
+
+type Requirement = {
+  career_id: string;
+  skill_id: string;
+  required_level: number;
+  weight: number;
+};
+
 export default function CareerManagementPage() {
   const [careers, setCareers] = useState<Career[]>([]);
+  const [skills, setSkills] = useState<Skill[]>([]);
+  const [requirements, setRequirements] = useState<Requirement[]>([]);
+
   const [loading, setLoading] = useState(true);
   const [authorized, setAuthorized] = useState(false);
   const [message, setMessage] = useState("");
   const [saving, setSaving] = useState(false);
-  const [editingId, setEditingId] = useState<string | null>(null);
 
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [degrees, setDegrees] = useState("");
 
-  async function loadCareers() {
+  const [selectedCareerId, setSelectedCareerId] = useState("");
+  const [selectedSkillId, setSelectedSkillId] = useState("");
+  const [requiredLevel, setRequiredLevel] = useState("3");
+  const [weight, setWeight] = useState("1");
+  const [editingSkillId, setEditingSkillId] = useState<string | null>(null);
+  const [savingRequirement, setSavingRequirement] = useState(false);
+
+  async function loadData(showLoading = true) {
     if (!supabase) {
       setMessage("Supabase is not configured.");
       setLoading(false);
       return;
     }
+
+    if (showLoading) setLoading(true);
 
     const { data: authData } = await supabase.auth.getUser();
 
@@ -54,25 +78,60 @@ export default function CareerManagementPage() {
 
     setAuthorized(true);
 
-    const { data, error } = await supabase
-      .from("career_roles")
-      .select("id, title, description, suitable_degrees")
-      .order("title");
+    const [careerResult, skillResult, requirementResult] =
+      await Promise.all([
+        supabase
+          .from("career_roles")
+          .select("id, title, description, suitable_degrees")
+          .order("title"),
 
-    if (error) {
-      setMessage(error.message);
+        supabase
+          .from("skills")
+          .select("id, name")
+          .order("name"),
+
+        supabase
+          .from("career_skill_requirements")
+          .select("career_id, skill_id, required_level, weight"),
+      ]);
+
+    if (careerResult.error) {
+      setMessage("Could not load careers: " + careerResult.error.message);
     } else {
-      setCareers(data || []);
+      const careerData = careerResult.data || [];
+      setCareers(careerData);
+
+      setSelectedCareerId((current) => {
+        if (current && careerData.some((career) => career.id === current)) {
+          return current;
+        }
+        return careerData[0]?.id || "";
+      });
+    }
+
+    if (skillResult.error) {
+      setMessage("Could not load skills: " + skillResult.error.message);
+    } else {
+      setSkills(skillResult.data || []);
+    }
+
+    if (requirementResult.error) {
+      setMessage(
+        "Could not load skill requirements: " +
+          requirementResult.error.message
+      );
+    } else {
+      setRequirements(requirementResult.data || []);
     }
 
     setLoading(false);
   }
 
   useEffect(() => {
-    loadCareers();
+    loadData();
   }, []);
 
-  function resetForm() {
+  function resetCareerForm() {
     setTitle("");
     setDescription("");
     setDegrees("");
@@ -123,8 +182,8 @@ export default function CareerManagementPage() {
           ? "Career updated successfully!"
           : "Career added successfully!"
       );
-      resetForm();
-      await loadCareers();
+      resetCareerForm();
+      await loadData(false);
     }
 
     setSaving(false);
@@ -143,7 +202,7 @@ export default function CareerManagementPage() {
 
     const { count, error: checkError } = await supabase
       .from("career_skill_requirements")
-      .select("id", { count: "exact", head: true })
+      .select("skill_id", { count: "exact", head: true })
       .eq("career_id", id);
 
     if (checkError) {
@@ -167,8 +226,168 @@ export default function CareerManagementPage() {
       setMessage(error.message);
     } else {
       setMessage("Career deleted successfully!");
-      await loadCareers();
+      await loadData(false);
     }
+  }
+
+  function resetRequirementForm() {
+    setSelectedSkillId("");
+    setRequiredLevel("3");
+    setWeight("1");
+    setEditingSkillId(null);
+  }
+
+  function editRequirement(requirement: Requirement) {
+    setEditingSkillId(requirement.skill_id);
+    setSelectedSkillId(requirement.skill_id);
+    setRequiredLevel(String(requirement.required_level));
+    setWeight(String(requirement.weight));
+    setMessage("");
+  }
+
+  async function saveRequirement(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    if (!supabase || !selectedCareerId || !selectedSkillId) {
+      setMessage("Please select a career and skill.");
+      return;
+    }
+
+    const level = Number(requiredLevel);
+    const importance = Number(weight);
+
+    if (!Number.isFinite(level) || level < 1 || level > 5) {
+      setMessage("Required level must be between 1 and 5.");
+      return;
+    }
+
+    if (!Number.isFinite(importance) || importance <= 0) {
+      setMessage("Weight must be greater than 0.");
+      return;
+    }
+
+    if (
+      !editingSkillId &&
+      requirements.some(
+        (item) =>
+          item.career_id === selectedCareerId &&
+          item.skill_id === selectedSkillId
+      )
+    ) {
+      setMessage("This skill is already linked to this career.");
+      return;
+    }
+
+    setSavingRequirement(true);
+    setMessage("");
+
+    const requirementData = {
+      career_id: selectedCareerId,
+      skill_id: selectedSkillId,
+      required_level: level,
+      weight: importance,
+    };
+
+    const result = editingSkillId
+      ? await supabase
+          .from("career_skill_requirements")
+          .update({
+            required_level: level,
+            weight: importance,
+          })
+          .eq("career_id", selectedCareerId)
+          .eq("skill_id", editingSkillId)
+      : await supabase
+          .from("career_skill_requirements")
+          .insert(requirementData);
+
+    if (result.error) {
+      setMessage("Could not save requirement: " + result.error.message);
+    } else {
+      setMessage(
+        editingSkillId
+          ? "Skill requirement updated successfully!"
+          : "Skill requirement added successfully!"
+      );
+
+      resetRequirementForm();
+      await loadData(false);
+    }
+
+    setSavingRequirement(false);
+  }
+
+  async function deleteRequirement(skillId: string) {
+    if (!supabase || !selectedCareerId) return;
+
+    const confirmed = window.confirm(
+      "Remove this skill requirement from the selected career?"
+    );
+
+    if (!confirmed) return;
+
+    const { error } = await supabase
+      .from("career_skill_requirements")
+      .delete()
+      .eq("career_id", selectedCareerId)
+      .eq("skill_id", skillId);
+
+    if (error) {
+      setMessage("Could not remove requirement: " + error.message);
+    } else {
+      setMessage("Skill requirement removed successfully!");
+
+      if (editingSkillId === skillId) {
+        resetRequirementForm();
+      }
+
+      await loadData(false);
+    }
+  }
+
+  const selectedCareer = careers.find(
+    (career) => career.id === selectedCareerId
+  );
+
+  const selectedRequirements = requirements.filter(
+    (item) => item.career_id === selectedCareerId
+  );
+
+  const availableSkills = skills.filter(
+    (skill) =>
+      !selectedRequirements.some(
+        (requirement) => requirement.skill_id === skill.id
+      ) || skill.id === editingSkillId
+  );
+
+  function getSkillName(skillId: string) {
+    return skills.find((skill) => skill.id === skillId)?.name || "Unknown skill";
+  }
+
+  if (loading) {
+    return (
+      <Frame>
+        <main className="mx-auto max-w-6xl px-4 py-10">
+          <p className="text-gray-400">Loading career management...</p>
+        </main>
+      </Frame>
+    );
+  }
+
+  if (!authorized) {
+    return (
+      <Frame>
+        <main className="mx-auto max-w-6xl px-4 py-10">
+          <h1 className="text-3xl font-bold">Admin access required</h1>
+          <div className="mt-5 rounded-2xl border border-red-500/30 bg-red-500/10 p-6 text-red-300">
+            {message || "You are not authorised to view this page."}
+          </div>
+          <Link href="/login" className="mt-5 inline-block text-blue-400">
+            Go to login
+          </Link>
+        </main>
+      </Frame>
+    );
   }
 
   return (
@@ -181,7 +400,7 @@ export default function CareerManagementPage() {
             </p>
             <h1 className="mt-2 text-3xl font-bold">Career Management</h1>
             <p className="mt-2 text-gray-400">
-              Add, update and manage career opportunities.
+              Manage careers and the skills required for each role.
             </p>
           </div>
 
@@ -193,78 +412,216 @@ export default function CareerManagementPage() {
           </Link>
         </div>
 
-        {loading ? (
-          <p className="text-gray-400">Loading career management...</p>
-        ) : !authorized ? (
-          <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-6 text-red-300">
-            {message || "Admin access required."}
+        {message && (
+          <div className="rounded-xl border border-blue-500/30 bg-blue-500/10 p-4 text-sm text-blue-200">
+            {message}
           </div>
-        ) : (
-          <>
-            <section className="rounded-2xl border border-white/10 bg-white/5 p-6">
-              <h2 className="mb-5 text-xl font-bold">
-                {editingId ? "Edit Career" : "Add New Career"}
-              </h2>
+        )}
 
-              <form onSubmit={saveCareer} className="space-y-5">
+        <section className="rounded-2xl border border-white/10 bg-white/5 p-6">
+          <h2 className="mb-5 text-xl font-bold">
+            {editingId ? "Edit Career" : "Add New Career"}
+          </h2>
+
+          <form onSubmit={saveCareer} className="space-y-5">
+            <div>
+              <label className="mb-2 block text-sm text-gray-300">
+                Career Title
+              </label>
+              <input
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="e.g. Financial Analyst"
+                required
+                className="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <div>
+              <label className="mb-2 block text-sm text-gray-300">
+                Description
+              </label>
+              <textarea
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="Describe this career role..."
+                rows={4}
+                className="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <div>
+              <label className="mb-2 block text-sm text-gray-300">
+                Suitable Degrees
+              </label>
+              <input
+                value={degrees}
+                onChange={(e) => setDegrees(e.target.value)}
+                placeholder="BCom, BBA, MBA"
+                className="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 outline-none focus:border-blue-500"
+              />
+              <p className="mt-2 text-xs text-gray-500">
+                Separate degrees with commas.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-3">
+              <button
+                type="submit"
+                disabled={saving}
+                className="rounded-xl bg-blue-600 px-6 py-3 font-semibold hover:bg-blue-500 disabled:opacity-50"
+              >
+                {saving
+                  ? "Saving..."
+                  : editingId
+                  ? "Update Career"
+                  : "Add Career"}
+              </button>
+
+              {editingId && (
+                <button
+                  type="button"
+                  onClick={resetCareerForm}
+                  className="rounded-xl border border-gray-600 px-6 py-3 hover:bg-white/10"
+                >
+                  Cancel
+                </button>
+              )}
+            </div>
+          </form>
+        </section>
+
+        <section className="rounded-2xl border border-white/10 bg-white/5 p-6">
+          <div className="mb-5">
+            <h2 className="text-xl font-bold">Career Skill Management</h2>
+            <p className="mt-2 text-sm text-gray-400">
+              Select a career to manage its required skills and importance.
+            </p>
+          </div>
+
+          <label className="mb-2 block text-sm text-gray-300">
+            Select Career
+          </label>
+
+          <select
+            value={selectedCareerId}
+            onChange={(e) => {
+              setSelectedCareerId(e.target.value);
+              resetRequirementForm();
+              setMessage("");
+            }}
+            className="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none focus:border-blue-500"
+          >
+            <option value="">Choose a career</option>
+            {careers.map((career) => (
+              <option key={career.id} value={career.id}>
+                {career.title}
+              </option>
+            ))}
+          </select>
+
+          {selectedCareer && (
+            <>
+              <div className="mt-6 rounded-xl border border-blue-500/20 bg-blue-500/5 p-4">
+                <h3 className="font-bold">{selectedCareer.title}</h3>
+                <p className="mt-1 text-sm text-gray-400">
+                  {selectedRequirements.length} skill requirement(s) configured
+                </p>
+              </div>
+
+              <form
+                onSubmit={saveRequirement}
+                className="mt-6 space-y-5 rounded-xl border border-white/10 p-5"
+              >
+                <h3 className="font-semibold">
+                  {editingSkillId ? "Edit Skill Requirement" : "Add Required Skill"}
+                </h3>
+
                 <div>
                   <label className="mb-2 block text-sm text-gray-300">
-                    Career Title
+                    Skill
                   </label>
-                  <input
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
-                    placeholder="e.g. Financial Analyst"
+                  <select
+                    value={selectedSkillId}
+                    onChange={(e) => setSelectedSkillId(e.target.value)}
+                    disabled={!!editingSkillId}
                     required
-                    className="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 outline-none focus:border-blue-500"
-                  />
+                    className="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none focus:border-blue-500 disabled:opacity-60"
+                  >
+                    <option value="">Choose a skill</option>
+                    {availableSkills.map((skill) => (
+                      <option key={skill.id} value={skill.id}>
+                        {skill.name}
+                      </option>
+                    ))}
+                  </select>
+
+                  {availableSkills.length === 0 && !editingSkillId && (
+                    <p className="mt-2 text-xs text-gray-500">
+                      All available skills are already linked to this career.
+                    </p>
+                  )}
                 </div>
 
-                <div>
-                  <label className="mb-2 block text-sm text-gray-300">
-                    Description
-                  </label>
-                  <textarea
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                    placeholder="Describe this career role..."
-                    rows={4}
-                    className="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 outline-none focus:border-blue-500"
-                  />
-                </div>
+                <div className="grid gap-5 md:grid-cols-2">
+                  <div>
+                    <label className="mb-2 block text-sm text-gray-300">
+                      Required Level (1–5)
+                    </label>
+                    <input
+                      type="number"
+                      min="1"
+                      max="5"
+                      step="0.5"
+                      value={requiredLevel}
+                      onChange={(e) => setRequiredLevel(e.target.value)}
+                      required
+                      className="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 outline-none focus:border-blue-500"
+                    />
+                    <p className="mt-2 text-xs text-gray-500">
+                      1 = Basic, 5 = Expert.
+                    </p>
+                  </div>
 
-                <div>
-                  <label className="mb-2 block text-sm text-gray-300">
-                    Suitable Degrees
-                  </label>
-                  <input
-                    value={degrees}
-                    onChange={(e) => setDegrees(e.target.value)}
-                    placeholder="BCom, BBA, MBA"
-                    className="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 outline-none focus:border-blue-500"
-                  />
-                  <p className="mt-2 text-xs text-gray-500">
-                    Separate degrees with commas.
-                  </p>
+                  <div>
+                    <label className="mb-2 block text-sm text-gray-300">
+                      Importance Weight
+                    </label>
+                    <input
+                      type="number"
+                      min="0.1"
+                      step="0.1"
+                      value={weight}
+                      onChange={(e) => setWeight(e.target.value)}
+                      required
+                      className="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 outline-none focus:border-blue-500"
+                    />
+                    <p className="mt-2 text-xs text-gray-500">
+                      Higher weight means greater influence on the career match.
+                    </p>
+                  </div>
                 </div>
 
                 <div className="flex flex-wrap gap-3">
                   <button
                     type="submit"
-                    disabled={saving}
+                    disabled={
+                      savingRequirement ||
+                      (!editingSkillId && availableSkills.length === 0)
+                    }
                     className="rounded-xl bg-blue-600 px-6 py-3 font-semibold hover:bg-blue-500 disabled:opacity-50"
                   >
-                    {saving
+                    {savingRequirement
                       ? "Saving..."
-                      : editingId
-                      ? "Update Career"
-                      : "Add Career"}
+                      : editingSkillId
+                      ? "Update Requirement"
+                      : "Add Skill Requirement"}
                   </button>
 
-                  {editingId && (
+                  {editingSkillId && (
                     <button
                       type="button"
-                      onClick={resetForm}
+                      onClick={resetRequirementForm}
                       className="rounded-xl border border-gray-600 px-6 py-3 hover:bg-white/10"
                     >
                       Cancel
@@ -272,79 +629,153 @@ export default function CareerManagementPage() {
                   )}
                 </div>
               </form>
-            </section>
 
-            {message && (
-              <div className="rounded-xl border border-blue-500/30 bg-blue-500/10 p-4 text-sm text-blue-200">
-                {message}
-              </div>
-            )}
+              <div className="mt-8">
+                <h3 className="mb-4 font-semibold">
+                  Required Skills for {selectedCareer.title}
+                </h3>
 
-            <section>
-              <div className="mb-5 flex items-center justify-between">
-                <h2 className="text-xl font-bold">Existing Career Roles</h2>
-                <span className="rounded-full bg-blue-500/15 px-3 py-1 text-sm text-blue-300">
-                  {careers.length} careers
-                </span>
-              </div>
+                {selectedRequirements.length === 0 ? (
+                  <p className="rounded-xl border border-white/10 p-5 text-sm text-gray-400">
+                    No skill requirements added yet.
+                  </p>
+                ) : (
+                  <div className="space-y-3">
+                    {selectedRequirements.map((requirement) => (
+                      <article
+                        key={requirement.skill_id}
+                        className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/10 bg-black/20 p-4"
+                      >
+                        <div>
+                          <h4 className="font-semibold">
+                            {getSkillName(requirement.skill_id)}
+                          </h4>
+                          <p className="mt-1 text-sm text-gray-400">
+                            Required level: {requirement.required_level}/5
+                            {" · "}
+                            Weight: {requirement.weight}
+                          </p>
+                        </div>
 
-              <div className="grid gap-4 md:grid-cols-2">
-                {careers.map((career) => (
-                  <article
-                    key={career.id}
-                    className="rounded-2xl border border-white/10 bg-white/5 p-5"
-                  >
-                    <h3 className="text-lg font-bold">{career.title}</h3>
-
-                    <p className="mt-2 text-sm text-gray-400">
-                      {career.description || "No description added yet."}
-                    </p>
-
-                    <div className="mt-4">
-                      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">
-                        Suitable Degrees
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {(career.suitable_degrees || []).map((degree) => (
-                          <span
-                            key={degree}
-                            className="rounded-full bg-blue-500/15 px-3 py-1 text-xs text-blue-300"
+                        <div className="flex gap-2">
+                          <button
+                            type="button"
+                            onClick={() => editRequirement(requirement)}
+                            className="rounded-lg border border-blue-500/40 px-4 py-2 text-sm text-blue-300 hover:bg-blue-500/10"
                           >
-                            {degree}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
+                            Edit
+                          </button>
 
-                    <div className="mt-5 flex gap-3">
-                      <button
-                        type="button"
-                        onClick={() => editCareer(career)}
-                        className="rounded-lg border border-blue-500/40 px-4 py-2 text-sm text-blue-300 hover:bg-blue-500/10"
-                      >
-                        Edit
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => deleteCareer(career.id)}
-                        className="rounded-lg border border-red-500/40 px-4 py-2 text-sm text-red-300 hover:bg-red-500/10"
-                      >
-                        Delete
-                      </button>
-                    </div>
-                  </article>
-                ))}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              deleteRequirement(requirement.skill_id)
+                            }
+                            className="rounded-lg border border-red-500/40 px-4 py-2 text-sm text-red-300 hover:bg-red-500/10"
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                )}
               </div>
+            </>
+          )}
 
-              {careers.length === 0 && (
-                <p className="rounded-xl border border-white/10 p-6 text-center text-gray-400">
-                  No career roles found.
+          {careers.length === 0 && (
+            <p className="mt-5 text-sm text-gray-400">
+              Add a career role before managing its skill requirements.
+            </p>
+          )}
+        </section>
+
+        <section>
+          <div className="mb-5 flex items-center justify-between">
+            <h2 className="text-xl font-bold">Existing Career Roles</h2>
+            <span className="rounded-full bg-blue-500/15 px-3 py-1 text-sm text-blue-300">
+              {careers.length} careers
+            </span>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            {careers.map((career) => (
+              <article
+                key={career.id}
+                className="rounded-2xl border border-white/10 bg-white/5 p-5"
+              >
+                <h3 className="text-lg font-bold">{career.title}</h3>
+
+                <p className="mt-2 text-sm text-gray-400">
+                  {career.description || "No description added yet."}
                 </p>
-              )}
-            </section>
-          </>
-        )}
+
+                <div className="mt-4">
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                    Suitable Degrees
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {(career.suitable_degrees || []).map((degree) => (
+                      <span
+                        key={degree}
+                        className="rounded-full bg-blue-500/15 px-3 py-1 text-xs text-blue-300"
+                      >
+                        {degree}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <p className="mt-4 text-sm text-gray-400">
+                  {
+                    requirements.filter(
+                      (item) => item.career_id === career.id
+                    ).length
+                  }{" "}
+                  skill requirement(s)
+                </p>
+
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedCareerId(career.id);
+                      resetRequirementForm();
+                      setMessage("");
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className="rounded-lg border border-green-500/40 px-4 py-2 text-sm text-green-300 hover:bg-green-500/10"
+                  >
+                    Manage Skills
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => editCareer(career)}
+                    className="rounded-lg border border-blue-500/40 px-4 py-2 text-sm text-blue-300 hover:bg-blue-500/10"
+                  >
+                    Edit
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => deleteCareer(career.id)}
+                    className="rounded-lg border border-red-500/40 px-4 py-2 text-sm text-red-300 hover:bg-red-500/10"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {careers.length === 0 && (
+            <p className="rounded-xl border border-white/10 p-6 text-center text-gray-400">
+              No career roles found.
+            </p>
+          )}
+        </section>
       </main>
     </Frame>
   );
