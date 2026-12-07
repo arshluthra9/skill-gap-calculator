@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Frame from "@/components/Frame";
+import { Frame } from "@/components/Frame";
 import { supabase } from "@/lib/supabase";
 
 type Career = {
@@ -40,13 +40,13 @@ export default function CareerManagementPage() {
       return;
     }
 
-    const { data: admin } = await supabase
+    const { data: admin, error: adminError } = await supabase
       .from("admin_users")
       .select("user_id")
       .eq("user_id", authData.user.id)
       .maybeSingle();
 
-    if (!admin) {
+    if (adminError || !admin) {
       setMessage("You do not have admin access.");
       setLoading(false);
       return;
@@ -88,7 +88,7 @@ export default function CareerManagementPage() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  async function saveCareer(e: React.FormEvent) {
+  async function saveCareer(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (!supabase || !title.trim()) {
@@ -318,6 +318,7 @@ export default function CareerManagementPage() {
 
                     <div className="mt-5 flex gap-3">
                       <button
+                        type="button"
                         onClick={() => editCareer(career)}
                         className="rounded-lg border border-blue-500/40 px-4 py-2 text-sm text-blue-300 hover:bg-blue-500/10"
                       >
@@ -325,6 +326,7 @@ export default function CareerManagementPage() {
                       </button>
 
                       <button
+                        type="button"
                         onClick={() => deleteCareer(career.id)}
                         className="rounded-lg border border-red-500/40 px-4 py-2 text-sm text-red-300 hover:bg-red-500/10"
                       >
