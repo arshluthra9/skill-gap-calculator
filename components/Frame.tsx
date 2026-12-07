@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import Link from "next/link";
@@ -55,10 +56,10 @@ export function Frame({
           position: "sticky",
           top: 0,
           zIndex: 100,
-          background: "rgba(5, 8, 20, 0.88)",
+          background: "rgba(8, 13, 10, 0.92)",
           backdropFilter: "blur(22px)",
           WebkitBackdropFilter: "blur(22px)",
-          borderBottom: "1px solid rgba(120, 150, 255, 0.14)",
+          borderBottom: "1px solid rgba(0, 230, 160, 0.16)",
           padding: "15px 4%",
         }}
       >
@@ -94,12 +95,13 @@ export function Frame({
                   height: 43,
                   borderRadius: 14,
                   background:
-                    "linear-gradient(135deg, #19baff, #6956ff 65%, #a34bff)",
+                    "linear-gradient(135deg, #00a875, #00e6a0)",
                   display: "grid",
                   placeItems: "center",
-                  boxShadow: "0 0 28px rgba(75, 120, 255, 0.35)",
+                  boxShadow: "0 0 28px rgba(0, 230, 160, 0.25)",
                   fontSize: 19,
                   fontWeight: 900,
+                  color: "#04140d",
                 }}
               >
                 S
@@ -113,14 +115,14 @@ export function Frame({
                     letterSpacing: 1.5,
                   }}
                 >
-                  SKILL<span style={{ color: "#54c8ff" }}>OS</span>
+                  SKILL<span style={{ color: "#00e6a0" }}>OS</span>
                 </div>
 
                 <div
                   style={{
                     fontSize: 9,
                     letterSpacing: 2.2,
-                    color: "#8c9ab9",
+                    color: "#91a99b",
                     marginTop: 3,
                   }}
                 >
@@ -134,7 +136,7 @@ export function Frame({
                 display: "flex",
                 alignItems: "center",
                 gap: 8,
-                color: "#a9b8d5",
+                color: "#a9c5b4",
                 fontSize: 11,
                 letterSpacing: 1.2,
                 fontWeight: 700,
@@ -145,8 +147,8 @@ export function Frame({
                   width: 7,
                   height: 7,
                   borderRadius: "50%",
-                  background: "#42e6ae",
-                  boxShadow: "0 0 12px #42e6ae",
+                  background: "#00e6a0",
+                  boxShadow: "0 0 12px #00e6a0",
                 }}
               />
               SYSTEM ONLINE
@@ -174,7 +176,7 @@ export function Frame({
                   gap: 5,
                   flexShrink: 0,
                   paddingRight: 12,
-                  borderRight: "1px solid rgba(130, 155, 210, 0.18)",
+                  borderRight: "1px solid rgba(0, 230, 160, 0.16)",
                 }}
               >
                 {group.links.map((link) => {
@@ -193,15 +195,15 @@ export function Frame({
                         fontSize: 12,
                         fontWeight: active ? 800 : 600,
                         letterSpacing: 0.2,
-                        color: active ? "#ffffff" : "#8998b6",
+                        color: active ? "#ffffff" : "#91a99b",
                         background: active
-                          ? "linear-gradient(135deg, rgba(25, 186, 255, 0.22), rgba(105, 86, 255, 0.22))"
+                          ? "linear-gradient(135deg, rgba(0, 168, 117, 0.22), rgba(0, 230, 160, 0.12))"
                           : "transparent",
                         border: active
-                          ? "1px solid rgba(84, 200, 255, 0.3)"
+                          ? "1px solid rgba(0, 230, 160, 0.3)"
                           : "1px solid transparent",
                         boxShadow: active
-                          ? "0 0 18px rgba(60, 130, 255, 0.12)"
+                          ? "0 0 18px rgba(0, 230, 160, 0.1)"
                           : "none",
                       }}
                     >
@@ -222,13 +224,13 @@ export function Frame({
           className="footer"
           style={{
             marginTop: 70,
-            borderTop: "1px solid rgba(120, 150, 255, 0.16)",
+            borderTop: "1px solid rgba(0, 230, 160, 0.16)",
             paddingTop: 35,
           }}
         >
           <div
             style={{
-              color: "#9eaccb",
+              color: "#9bb8a7",
               fontSize: 12,
               letterSpacing: 1.5,
               marginBottom: 15,
@@ -249,7 +251,7 @@ export function Frame({
             }}
           >
             Created with purpose by{" "}
-            <span style={{ color: "#54c8ff" }}>
+            <span style={{ color: "#00e6a0" }}>
               Arshpreet Singh Luthra
             </span>
           </div>
