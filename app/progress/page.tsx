@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useEffect, useState, type FormEvent, type CSSProperties } from "react";
@@ -18,9 +19,12 @@ type Activity = {
   skill_id: string | null;
 };
 
+const emerald = "#00e6a0";
+const mutedGreen = "#9bb9aa";
+
 const panelStyle: CSSProperties = {
-  background: "linear-gradient(145deg, rgba(17,25,48,0.88), rgba(9,14,29,0.94))",
-  border: "1px solid rgba(110,150,220,0.16)",
+  background: "linear-gradient(145deg, #111b15, #0b110e)",
+  border: "1px solid rgba(0,230,160,0.13)",
   borderRadius: 20,
   padding: 24,
 };
@@ -31,7 +35,7 @@ const labelStyle: CSSProperties = {
   fontWeight: 700,
   letterSpacing: "0.09em",
   textTransform: "uppercase",
-  color: "#91a5c8",
+  color: mutedGreen,
   marginBottom: 9,
 };
 
@@ -39,9 +43,9 @@ const inputStyle: CSSProperties = {
   width: "100%",
   padding: "14px 15px",
   borderRadius: 12,
-  border: "1px solid rgba(130,160,220,0.2)",
-  background: "rgba(5,10,24,0.8)",
-  color: "#f1f5ff",
+  border: "1px solid rgba(0,230,160,0.18)",
+  background: "#080e0a",
+  color: "#f1fff7",
   outline: "none",
   fontSize: 14,
 };
@@ -153,6 +157,7 @@ export default function Progress() {
   return (
     <Frame>
       <div style={{ display: "grid", gap: 28 }}>
+
         {/* HERO */}
         <section
           style={{
@@ -161,7 +166,7 @@ export default function Progress() {
             overflow: "hidden",
             padding: "34px 28px",
             background:
-              "radial-gradient(ellipse at 85% 10%, rgba(83,105,255,0.22), transparent 40%), linear-gradient(130deg, #101b38, #080d1d 72%)",
+              "radial-gradient(ellipse at 85% 10%, rgba(0,230,160,0.16), transparent 40%), linear-gradient(130deg, #14251b, #080d0a 72%)",
           }}
         >
           <div
@@ -172,8 +177,8 @@ export default function Progress() {
               width: 250,
               height: 250,
               borderRadius: "50%",
-              border: "1px solid rgba(105,170,255,0.12)",
-              boxShadow: "0 0 80px rgba(75,125,255,0.08)",
+              border: "1px solid rgba(0,230,160,0.15)",
+              boxShadow: "0 0 80px rgba(0,230,160,0.09)",
               pointerEvents: "none",
             }}
           />
@@ -209,7 +214,7 @@ export default function Progress() {
                 gap: 9,
                 marginTop: 23,
                 fontSize: 12,
-                color: "#91a9d4",
+                color: mutedGreen,
               }}
             >
               <span
@@ -217,8 +222,8 @@ export default function Progress() {
                   width: 8,
                   height: 8,
                   borderRadius: "50%",
-                  background: "#50e6b0",
-                  boxShadow: "0 0 12px rgba(80,230,176,0.7)",
+                  background: emerald,
+                  boxShadow: "0 0 12px rgba(0,230,160,0.7)",
                 }}
               />
               LEARNING ACTIVITY SYSTEM
@@ -245,21 +250,18 @@ export default function Progress() {
                 value: completedActivities.toString(),
                 detail: "Total learning sessions",
                 icon: "◈",
-                color: "#67c9ff",
               },
               {
                 label: "Time invested",
                 value: `${Math.floor(totalMinutes / 60)}h ${totalMinutes % 60}m`,
                 detail: "Total practice time",
                 icon: "◷",
-                color: "#a995ff",
               },
               {
                 label: "Skills explored",
                 value: trackedSkills.toString(),
                 detail: "Skills linked to activities",
                 icon: "✳",
-                color: "#55e2b2",
               },
             ].map((item) => (
               <div
@@ -267,8 +269,7 @@ export default function Progress() {
                 style={{
                   ...panelStyle,
                   padding: 20,
-                  background:
-                    "linear-gradient(145deg, rgba(18,29,55,0.9), rgba(9,14,28,0.95))",
+                  background: "linear-gradient(145deg, #142019, #0b110e)",
                 }}
               >
                 <div
@@ -281,7 +282,7 @@ export default function Progress() {
                   <span className="muted" style={{ fontSize: 13 }}>
                     {item.label}
                   </span>
-                  <span style={{ color: item.color, fontSize: 21 }}>
+                  <span style={{ color: emerald, fontSize: 21 }}>
                     {item.icon}
                   </span>
                 </div>
@@ -396,11 +397,11 @@ export default function Progress() {
                   padding: "12px 14px",
                   borderRadius: 11,
                   background: message.includes("successfully")
-                    ? "rgba(55,210,155,0.09)"
+                    ? "rgba(0,230,160,0.08)"
                     : "rgba(255,170,90,0.08)",
                   border: `1px solid ${
                     message.includes("successfully")
-                      ? "rgba(55,210,155,0.22)"
+                      ? "rgba(0,230,160,0.22)"
                       : "rgba(255,170,90,0.2)"
                   }`,
                   color: message.includes("successfully")
@@ -430,14 +431,14 @@ export default function Progress() {
                     style={{
                       padding: 17,
                       borderRadius: 14,
-                      background: "rgba(75,125,255,0.08)",
-                      border: "1px solid rgba(100,145,255,0.16)",
+                      background: "rgba(0,230,160,0.06)",
+                      border: "1px solid rgba(0,230,160,0.15)",
                     }}
                   >
                     <div
                       style={{
                         fontSize: 11,
-                        color: "#83baff",
+                        color: emerald,
                         letterSpacing: "0.08em",
                         textTransform: "uppercase",
                       }}
@@ -480,7 +481,7 @@ export default function Progress() {
               style={{
                 ...panelStyle,
                 background:
-                  "linear-gradient(135deg, rgba(47,75,145,0.2), rgba(15,20,40,0.9))",
+                  "linear-gradient(135deg, rgba(0,130,85,0.14), #0f1711)",
               }}
             >
               <div className="eyebrow">SYSTEM INSIGHT</div>
@@ -517,11 +518,11 @@ export default function Progress() {
             <span
               style={{
                 fontSize: 11,
-                color: "#9eb5db",
+                color: "#a8f5d7",
                 padding: "7px 11px",
                 borderRadius: 30,
-                background: "rgba(100,145,255,0.1)",
-                border: "1px solid rgba(100,145,255,0.16)",
+                background: "rgba(0,230,160,0.08)",
+                border: "1px solid rgba(0,230,160,0.15)",
               }}
             >
               {activities.length} RECORDS
@@ -535,11 +536,11 @@ export default function Progress() {
               style={{
                 textAlign: "center",
                 padding: "38px 15px",
-                border: "1px dashed rgba(130,160,220,0.22)",
+                border: "1px dashed rgba(0,230,160,0.2)",
                 borderRadius: 15,
               }}
             >
-              <div style={{ fontSize: 30, marginBottom: 12 }}>◷</div>
+              <div style={{ fontSize: 30, marginBottom: 12, color: emerald }}>◷</div>
               <h3 style={{ marginBottom: 8 }}>No activity recorded yet</h3>
               <p className="muted" style={{ fontSize: 13 }}>
                 Your learning history will appear here after your first entry.
@@ -559,8 +560,8 @@ export default function Progress() {
                       gap: 14,
                       padding: "15px 14px",
                       borderRadius: 13,
-                      border: "1px solid rgba(120,150,210,0.13)",
-                      background: "rgba(255,255,255,0.018)",
+                      border: "1px solid rgba(0,230,160,0.11)",
+                      background: "rgba(0,230,160,0.025)",
                     }}
                   >
                     <div
@@ -571,8 +572,8 @@ export default function Progress() {
                         display: "grid",
                         placeItems: "center",
                         borderRadius: 12,
-                        color: "#81caff",
-                        background: "rgba(80,150,255,0.1)",
+                        color: emerald,
+                        background: "rgba(0,230,160,0.09)",
                         fontSize: 15,
                         fontWeight: 700,
                       }}
@@ -604,7 +605,7 @@ export default function Progress() {
                       style={{
                         flexShrink: 0,
                         textAlign: "right",
-                        color: "#9bb9e5",
+                        color: "#a8f5d7",
                         fontSize: 12,
                         fontWeight: 700,
                       }}
