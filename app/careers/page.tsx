@@ -199,16 +199,16 @@ export default function Careers() {
   });
 
   const panelStyle: CSSProperties = {
-    background: "rgba(13, 19, 38, 0.82)",
-    border: "1px solid rgba(128, 151, 190, 0.16)",
+    background: "rgba(16, 23, 19, 0.88)",
+    border: "1px solid rgba(0, 230, 160, 0.13)",
     borderRadius: 20,
     padding: 23,
     minWidth: 0,
-    boxShadow: "0 12px 40px rgba(0,0,0,0.12)",
+    boxShadow: "0 14px 40px rgba(0,0,0,0.2)",
   };
 
   const eyebrowStyle: CSSProperties = {
-    color: "#819bbb",
+    color: "#6caa91",
     fontSize: 10,
     fontWeight: 800,
     letterSpacing: "2px",
@@ -222,9 +222,9 @@ export default function Careers() {
     gap: 8,
     padding: "11px 15px",
     borderRadius: 11,
-    border: "1px solid rgba(113, 169, 255, 0.25)",
-    background: "rgba(75, 128, 255, 0.10)",
-    color: "#dceaff",
+    border: "1px solid rgba(0, 230, 160, 0.25)",
+    background: "rgba(0, 230, 160, 0.09)",
+    color: "#a7f5d8",
     textDecoration: "none",
     fontSize: 12,
     fontWeight: 750,
@@ -255,10 +255,11 @@ export default function Careers() {
                 letterSpacing: "-1.8px",
                 lineHeight: 1.1,
                 margin: "12px 0 9px",
+                color: "#f0fff7",
               }}
             >
               Explore your possibilities
-              <span style={{ color: "#55c8ff" }}>.</span>
+              <span style={{ color: "#00e6a0" }}>.</span>
             </h1>
 
             <p className="muted" style={{ maxWidth: 600, margin: 0 }}>
@@ -272,9 +273,9 @@ export default function Careers() {
               display: "flex",
               alignItems: "center",
               gap: 9,
-              border: "1px solid rgba(85,200,255,.22)",
-              background: "rgba(85,200,255,.07)",
-              color: "#82d9ff",
+              border: "1px solid rgba(0,230,160,.22)",
+              background: "rgba(0,230,160,.07)",
+              color: "#85e9bd",
               padding: "10px 14px",
               borderRadius: 30,
               fontSize: 10,
@@ -286,9 +287,9 @@ export default function Careers() {
               style={{
                 width: 7,
                 height: 7,
-                background: "#55c8ff",
+                background: "#00e6a0",
                 borderRadius: "50%",
-                boxShadow: "0 0 10px #55c8ff",
+                boxShadow: "0 0 10px #00e6a0",
               }}
             />
             CAREER DATABASE
@@ -310,7 +311,7 @@ export default function Careers() {
                 style={{
                   fontSize: 38,
                   fontWeight: 850,
-                  color: "#f0f6ff",
+                  color: "#effff6",
                   marginTop: 13,
                 }}
               >
@@ -327,7 +328,7 @@ export default function Careers() {
                 style={{
                   fontSize: 27,
                   fontWeight: 850,
-                  color: hasAssessment ? "#55d6ad" : "#a18bff",
+                  color: hasAssessment ? "#00e6a0" : "#c0a36c",
                   marginTop: 18,
                 }}
               >
@@ -346,7 +347,7 @@ export default function Careers() {
                 style={{
                   fontSize: 38,
                   fontWeight: 850,
-                  color: "#f0f6ff",
+                  color: "#effff6",
                   marginTop: 13,
                 }}
               >
@@ -364,14 +365,14 @@ export default function Careers() {
             ...panelStyle,
             marginBottom: 22,
             background:
-              "radial-gradient(circle at 95% 0%, rgba(105,90,255,.14), transparent 35%), rgba(13,19,38,.82)",
+              "radial-gradient(circle at 95% 0%, rgba(0,230,160,.12), transparent 36%), rgba(16,23,19,.9)",
           }}
         >
           <div style={eyebrowStyle}>CAREER DISCOVERY INTERFACE</div>
 
           <h2
             style={{
-              color: "#eef5ff",
+              color: "#effff6",
               fontSize: 19,
               margin: "12px 0 15px",
             }}
@@ -396,9 +397,9 @@ export default function Careers() {
                 boxSizing: "border-box",
                 padding: "14px 15px",
                 borderRadius: 11,
-                border: "1px solid rgba(128,151,190,.22)",
-                background: "rgba(5,10,23,.65)",
-                color: "#eef5ff",
+                border: "1px solid rgba(0,230,160,.18)",
+                background: "rgba(5,11,8,.8)",
+                color: "#effff6",
                 outline: "none",
               }}
             />
@@ -411,9 +412,9 @@ export default function Careers() {
                 boxSizing: "border-box",
                 padding: "14px 15px",
                 borderRadius: 11,
-                border: "1px solid rgba(128,151,190,.22)",
-                background: "#0b1224",
-                color: "#eef5ff",
+                border: "1px solid rgba(0,230,160,.18)",
+                background: "#101713",
+                color: "#effff6",
                 outline: "none",
               }}
             >
@@ -432,7 +433,7 @@ export default function Careers() {
               flexWrap: "wrap",
               gap: 10,
               marginTop: 14,
-              color: "#8298b6",
+              color: "#83a895",
               fontSize: 11,
             }}
           >
@@ -448,7 +449,7 @@ export default function Careers() {
               style={{
                 background: "transparent",
                 border: "none",
-                color: "#82cfff",
+                color: "#00e6a0",
                 cursor: "pointer",
                 fontSize: 11,
                 fontWeight: 700,
@@ -462,7 +463,7 @@ export default function Careers() {
         {loading ? (
           <div style={panelStyle}>
             <div style={eyebrowStyle}>SCANNING CAREER DATABASE</div>
-            <h2 style={{ color: "#eaf3ff", marginTop: 15 }}>
+            <h2 style={{ color: "#effff6", marginTop: 15 }}>
               Loading career opportunities...
             </h2>
             <p className="muted">
@@ -480,11 +481,8 @@ export default function Careers() {
                 }}
               >
                 <div style={eyebrowStyle}>SYSTEM NOTICE</div>
-                <p style={{ color: "#eaf3ff" }}>{message}</p>
-                <button
-                  className="button"
-                  onClick={loadCareers}
-                >
+                <p style={{ color: "#effff6" }}>{message}</p>
+                <button className="button" onClick={loadCareers}>
                   Retry connection ↻
                 </button>
               </div>
@@ -504,7 +502,7 @@ export default function Careers() {
                 <div style={eyebrowStyle}>THE CAREER COLLECTION</div>
                 <h2
                   style={{
-                    color: "#edf5ff",
+                    color: "#effff6",
                     fontSize: 23,
                     margin: "8px 0 0",
                   }}
@@ -515,9 +513,9 @@ export default function Careers() {
 
               <span
                 style={{
-                  color: "#9bb5d5",
+                  color: "#9bbba9",
                   fontSize: 11,
-                  border: "1px solid rgba(128,151,190,.18)",
+                  border: "1px solid rgba(0,230,160,.16)",
                   borderRadius: 20,
                   padding: "8px 12px",
                 }}
@@ -541,12 +539,12 @@ export default function Careers() {
                     padding: 21,
                     background:
                       expanded === career.id
-                        ? "rgba(19,27,51,.96)"
-                        : "rgba(13,19,38,.82)",
+                        ? "rgba(18, 34, 26, .98)"
+                        : "rgba(16, 23, 19, .88)",
                     borderColor:
                       expanded === career.id
-                        ? "rgba(85,200,255,.38)"
-                        : "rgba(128,151,190,.16)",
+                        ? "rgba(0,230,160,.4)"
+                        : "rgba(0,230,160,.13)",
                     transition: "border-color .2s ease",
                   }}
                 >
@@ -565,11 +563,11 @@ export default function Careers() {
                     <span
                       style={{
                         fontSize: 10,
-                        color: "#82cfff",
-                        background: "rgba(85,200,255,.09)",
+                        color: "#8cecc1",
+                        background: "rgba(0,230,160,.08)",
                         padding: "6px 9px",
                         borderRadius: 20,
-                        border: "1px solid rgba(85,200,255,.16)",
+                        border: "1px solid rgba(0,230,160,.16)",
                       }}
                     >
                       {career.requirements.length} SKILLS
@@ -579,7 +577,7 @@ export default function Careers() {
                   <h2
                     style={{
                       fontSize: 21,
-                      color: "#edf5ff",
+                      color: "#effff6",
                       margin: "20px 0 9px",
                       letterSpacing: "-.4px",
                     }}
@@ -589,7 +587,7 @@ export default function Careers() {
 
                   <p
                     style={{
-                      color: "#91a5c1",
+                      color: "#9bb4a5",
                       fontSize: 12,
                       lineHeight: 1.8,
                       minHeight: 62,
@@ -604,8 +602,8 @@ export default function Careers() {
                       alignItems: "center",
                       gap: 16,
                       padding: "14px 0",
-                      borderTop: "1px solid rgba(128,151,190,.13)",
-                      borderBottom: "1px solid rgba(128,151,190,.13)",
+                      borderTop: "1px solid rgba(0,230,160,.12)",
+                      borderBottom: "1px solid rgba(0,230,160,.12)",
                     }}
                   >
                     {career.match !== null ? (
@@ -616,7 +614,7 @@ export default function Careers() {
                             height: 62,
                             borderRadius: "50%",
                             flexShrink: 0,
-                            background: `conic-gradient(#55c8ff ${career.match}%, rgba(120,145,180,.14) 0)`,
+                            background: `conic-gradient(#00e6a0 ${career.match}%, rgba(120,145,130,.14) 0)`,
                             display: "grid",
                             placeItems: "center",
                           }}
@@ -626,10 +624,10 @@ export default function Careers() {
                               width: 52,
                               height: 52,
                               borderRadius: "50%",
-                              background: "#111a2e",
+                              background: "#101713",
                               display: "grid",
                               placeItems: "center",
-                              color: "#eff7ff",
+                              color: "#effff6",
                               fontSize: 13,
                               fontWeight: 850,
                             }}
@@ -640,7 +638,7 @@ export default function Careers() {
                         <div>
                           <div
                             style={{
-                              color: "#dceaff",
+                              color: "#d7f8e7",
                               fontSize: 13,
                               fontWeight: 750,
                             }}
@@ -649,7 +647,7 @@ export default function Careers() {
                           </div>
                           <div
                             style={{
-                              color: "#839ab9",
+                              color: "#83a895",
                               fontSize: 11,
                               marginTop: 5,
                             }}
@@ -662,7 +660,7 @@ export default function Careers() {
                       <div>
                         <div
                           style={{
-                            color: "#b6a7ff",
+                            color: "#c0a36c",
                             fontSize: 13,
                             fontWeight: 750,
                           }}
@@ -671,7 +669,7 @@ export default function Careers() {
                         </div>
                         <div
                           style={{
-                            color: "#839ab9",
+                            color: "#83a895",
                             fontSize: 11,
                             marginTop: 5,
                           }}
@@ -697,12 +695,12 @@ export default function Careers() {
                           <span
                             key={item}
                             style={{
-                              color: "#b9c9e1",
+                              color: "#b8d6c5",
                               fontSize: 10,
                               padding: "6px 9px",
                               borderRadius: 20,
-                              background: "rgba(120,145,180,.10)",
-                              border: "1px solid rgba(120,145,180,.14)",
+                              background: "rgba(120,145,130,.09)",
+                              border: "1px solid rgba(120,145,130,.14)",
                             }}
                           >
                             {item}
@@ -728,8 +726,8 @@ export default function Careers() {
                       marginTop: 21,
                       background:
                         expanded === career.id
-                          ? "rgba(85,200,255,.16)"
-                          : "rgba(75,128,255,.10)",
+                          ? "rgba(0,230,160,.17)"
+                          : "rgba(0,230,160,.08)",
                     }}
                   >
                     {expanded === career.id
@@ -742,7 +740,7 @@ export default function Careers() {
                       style={{
                         marginTop: 22,
                         paddingTop: 20,
-                        borderTop: "1px solid rgba(128,151,190,.17)",
+                        borderTop: "1px solid rgba(0,230,160,.15)",
                       }}
                     >
                       <div style={eyebrowStyle}>
@@ -762,7 +760,7 @@ export default function Careers() {
                             >
                               <strong
                                 style={{
-                                  color: "#dceaff",
+                                  color: "#d7f8e7",
                                   fontSize: 12,
                                 }}
                               >
@@ -770,7 +768,7 @@ export default function Careers() {
                               </strong>
                               <span
                                 style={{
-                                  color: "#8fa8c8",
+                                  color: "#91b4a0",
                                   fontSize: 10,
                                   whiteSpace: "nowrap",
                                 }}
@@ -782,7 +780,7 @@ export default function Careers() {
                             <div
                               style={{
                                 height: 6,
-                                background: "rgba(120,145,180,.14)",
+                                background: "rgba(120,145,130,.14)",
                                 borderRadius: 20,
                                 overflow: "hidden",
                                 marginTop: 9,
@@ -794,8 +792,8 @@ export default function Careers() {
                                   height: "100%",
                                   background:
                                     skill.current >= skill.required
-                                      ? "#55d6ad"
-                                      : "linear-gradient(90deg,#7966ff,#55c8ff)",
+                                      ? "#00e6a0"
+                                      : "linear-gradient(90deg,#b7a36a,#00b87d)",
                                   borderRadius: 20,
                                 }}
                               />
@@ -831,9 +829,9 @@ export default function Careers() {
                               <span
                                 key={skill}
                                 style={{
-                                  color: "#d2c7ff",
-                                  background: "rgba(137,109,255,.12)",
-                                  border: "1px solid rgba(137,109,255,.22)",
+                                  color: "#d9cba5",
+                                  background: "rgba(183,163,106,.10)",
+                                  border: "1px solid rgba(183,163,106,.22)",
                                   borderRadius: 20,
                                   padding: "7px 10px",
                                   fontSize: 11,
@@ -846,7 +844,7 @@ export default function Careers() {
                         ) : (
                           <p
                             style={{
-                              color: "#65d9b0",
+                              color: "#00e6a0",
                               fontSize: 12,
                               marginTop: 12,
                             }}
@@ -870,10 +868,10 @@ export default function Careers() {
                   marginTop: 15,
                 }}
               >
-                <div style={{ fontSize: 32, color: "#7e9dca" }}>
+                <div style={{ fontSize: 32, color: "#00b87d" }}>
                   ⌕
                 </div>
-                <h2 style={{ color: "#edf5ff", fontSize: 20 }}>
+                <h2 style={{ color: "#effff6", fontSize: 20 }}>
                   No matching career paths
                 </h2>
                 <p className="muted" style={{ fontSize: 13 }}>
