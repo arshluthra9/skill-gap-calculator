@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Frame } from "@/components/Frame";
 import { supabase } from "@/lib/supabase";
@@ -242,33 +243,33 @@ export default function Dashboard() {
       )
     : 0;
 
-  const panelStyle: React.CSSProperties = {
-    background: "rgba(13, 19, 38, 0.78)",
-    border: "1px solid rgba(128, 151, 190, 0.16)",
+  const panelStyle: CSSProperties = {
+    background: "rgba(16,23,19,0.92)",
+    border: "1px solid rgba(0,230,160,0.14)",
     borderRadius: 20,
     padding: 24,
     minWidth: 0,
-    boxShadow: "0 12px 40px rgba(0,0,0,0.12)",
+    boxShadow: "0 12px 40px rgba(0,0,0,0.20)",
   };
 
-  const eyebrowStyle: React.CSSProperties = {
-    color: "#7e9bbd",
+  const eyebrowStyle: CSSProperties = {
+    color: "#7eaa98",
     fontSize: 10,
     fontWeight: 800,
     letterSpacing: "2px",
     textTransform: "uppercase",
   };
 
-  const actionStyle: React.CSSProperties = {
+  const actionStyle: CSSProperties = {
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
     padding: "12px 17px",
     borderRadius: 11,
-    border: "1px solid rgba(113, 169, 255, 0.24)",
-    background: "rgba(75, 128, 255, 0.10)",
-    color: "#dceaff",
+    border: "1px solid rgba(0,230,160,0.22)",
+    background: "rgba(0,230,160,0.07)",
+    color: "#b9f7dc",
     textDecoration: "none",
     fontSize: 13,
     fontWeight: 700,
@@ -293,7 +294,7 @@ export default function Dashboard() {
             marginBottom: 9,
           }}
         >
-          <span style={{ color: "#dce7f7", fontSize: 13 }}>
+          <span style={{ color: "#dce9e1", fontSize: 13 }}>
             {skill.name}
           </span>
           <span
@@ -312,7 +313,7 @@ export default function Dashboard() {
           style={{
             height: 6,
             borderRadius: 20,
-            background: "rgba(120,145,180,.14)",
+            background: "rgba(0,230,160,0.10)",
             overflow: "hidden",
           }}
         >
@@ -333,6 +334,7 @@ export default function Dashboard() {
   return (
     <Frame>
       <div style={{ paddingBottom: 30 }}>
+        {/* HEADER */}
         <div
           style={{
             display: "flex",
@@ -355,7 +357,8 @@ export default function Dashboard() {
                 lineHeight: 1.1,
               }}
             >
-              Your command center<span style={{ color: "#55c8ff" }}>.</span>
+              Your command center
+              <span style={{ color: "#00e6a0" }}>.</span>
             </h1>
             <p className="muted" style={{ margin: 0, maxWidth: 580 }}>
               Your skills, career direction and learning progress —
@@ -368,11 +371,11 @@ export default function Dashboard() {
               display: "flex",
               alignItems: "center",
               gap: 9,
-              border: "1px solid rgba(78, 214, 170, .22)",
-              background: "rgba(42, 190, 143, .07)",
+              border: "1px solid rgba(0,230,160,0.22)",
+              background: "rgba(0,230,160,0.07)",
               padding: "10px 14px",
               borderRadius: 30,
-              color: "#7ce5bd",
+              color: "#00e6a0",
               fontSize: 11,
               fontWeight: 800,
               letterSpacing: "1px",
@@ -382,26 +385,27 @@ export default function Dashboard() {
               style={{
                 width: 7,
                 height: 7,
-                background: "#50e0a9",
+                background: "#00e6a0",
                 borderRadius: "50%",
-                boxShadow: "0 0 10px #50e0a9",
+                boxShadow: "0 0 10px #00e6a0",
               }}
             />
             SYSTEM ACTIVE
           </div>
         </div>
 
+        {/* LOADING */}
         {loading ? (
           <div style={panelStyle}>
             <div style={eyebrowStyle}>INITIALISING WORKSPACE</div>
-            <h2 style={{ color: "#dceaff", marginTop: 16 }}>
+            <h2 style={{ color: "#e5f3ea", marginTop: 16 }}>
               Loading your intelligence data...
             </h2>
             <div
               style={{
                 height: 5,
                 borderRadius: 20,
-                background: "rgba(120,145,180,.14)",
+                background: "rgba(0,230,160,0.10)",
                 overflow: "hidden",
                 marginTop: 22,
               }}
@@ -410,7 +414,7 @@ export default function Dashboard() {
                 style={{
                   width: "45%",
                   height: "100%",
-                  background: "linear-gradient(90deg,#55c8ff,#7966ff)",
+                  background: "linear-gradient(90deg,#00b87d,#00e6a0)",
                   borderRadius: 20,
                 }}
               />
@@ -418,16 +422,17 @@ export default function Dashboard() {
           </div>
         ) : (
           <>
+            {/* ERROR / NOTICE */}
             {message && (
               <div
                 style={{
                   ...panelStyle,
                   marginBottom: 22,
-                  borderColor: "rgba(255, 170, 100, .3)",
+                  borderColor: "rgba(255,189,120,0.3)",
                 }}
               >
                 <div style={eyebrowStyle}>NOTICE</div>
-                <p style={{ color: "#e4eaf5" }}>{message}</p>
+                <p style={{ color: "#e4eee8" }}>{message}</p>
                 <button
                   className="button"
                   onClick={loadDashboard}
@@ -437,6 +442,7 @@ export default function Dashboard() {
               </div>
             )}
 
+            {/* STAT CARDS */}
             <div
               style={{
                 display: "grid",
@@ -445,7 +451,7 @@ export default function Dashboard() {
                 marginBottom: 18,
               }}
             >
-              {stats.map((item, index) => (
+              {stats.map((item) => (
                 <div
                   key={item.label}
                   style={{
@@ -461,8 +467,8 @@ export default function Dashboard() {
                       right: 17,
                       top: 12,
                       fontSize: 34,
-                      color: index % 2 === 0 ? "#55c8ff" : "#9a8aff",
-                      opacity: 0.22,
+                      color: "#00e6a0",
+                      opacity: 0.20,
                     }}
                   >
                     {item.icon}
@@ -473,7 +479,7 @@ export default function Dashboard() {
                       fontSize: 38,
                       fontWeight: 850,
                       letterSpacing: "-1.5px",
-                      color: "#f0f6ff",
+                      color: "#effaf3",
                       marginTop: 17,
                     }}
                   >
@@ -483,7 +489,7 @@ export default function Dashboard() {
                     style={{
                       width: 34,
                       height: 3,
-                      background: "linear-gradient(90deg,#55c8ff,#7966ff)",
+                      background: "linear-gradient(90deg,#00b87d,#00e6a0)",
                       borderRadius: 10,
                       marginTop: 12,
                     }}
@@ -492,6 +498,7 @@ export default function Dashboard() {
               ))}
             </div>
 
+            {/* CAREER + ROADMAP */}
             <div
               style={{
                 display: "grid",
@@ -504,13 +511,13 @@ export default function Dashboard() {
                 style={{
                   ...panelStyle,
                   background:
-                    "radial-gradient(circle at 90% 10%, rgba(75,110,255,.18), transparent 40%), rgba(13,19,38,.86)",
+                    "radial-gradient(circle at 90% 10%,rgba(0,230,160,0.14),transparent 40%),rgba(16,23,19,0.94)",
                 }}
               >
                 <div style={eyebrowStyle}>01 / CAREER INTELLIGENCE</div>
                 <h2
                   style={{
-                    color: "#f0f6ff",
+                    color: "#effaf3",
                     fontSize: 23,
                     margin: "20px 0 7px",
                   }}
@@ -519,7 +526,7 @@ export default function Dashboard() {
                 </h2>
                 <div
                   style={{
-                    color: "#a9c6ec",
+                    color: "#a8c6b5",
                     fontSize: 14,
                     marginBottom: 24,
                   }}
@@ -541,10 +548,11 @@ export default function Dashboard() {
                         width: 104,
                         height: 104,
                         borderRadius: "50%",
-                        background: `conic-gradient(#55c8ff ${data.careerMatch}%, rgba(120,145,180,.13) 0)`,
+                        background: `conic-gradient(#00e6a0 ${data.careerMatch}%,rgba(0,230,160,0.10) 0)`,
                         display: "grid",
                         placeItems: "center",
                         flexShrink: 0,
+                        boxShadow: "0 0 24px rgba(0,230,160,0.10)",
                       }}
                     >
                       <div
@@ -552,10 +560,10 @@ export default function Dashboard() {
                           width: 88,
                           height: 88,
                           borderRadius: "50%",
-                          background: "#10182b",
+                          background: "#101b14",
                           display: "grid",
                           placeItems: "center",
-                          color: "#f0f6ff",
+                          color: "#effaf3",
                           fontSize: 23,
                           fontWeight: 850,
                         }}
@@ -595,7 +603,7 @@ export default function Dashboard() {
                 <div style={eyebrowStyle}>02 / LEARNING SYSTEM</div>
                 <h2
                   style={{
-                    color: "#f0f6ff",
+                    color: "#effaf3",
                     fontSize: 23,
                     margin: "20px 0 7px",
                   }}
@@ -619,7 +627,7 @@ export default function Dashboard() {
                       fontSize: 48,
                       fontWeight: 850,
                       letterSpacing: "-2px",
-                      color: "#f0f6ff",
+                      color: "#effaf3",
                     }}
                   >
                     {roadmapProgress}%
@@ -632,7 +640,7 @@ export default function Dashboard() {
                 <div
                   style={{
                     height: 9,
-                    background: "rgba(120,145,180,.14)",
+                    background: "rgba(0,230,160,0.10)",
                     borderRadius: 20,
                     overflow: "hidden",
                     marginTop: 15,
@@ -642,9 +650,9 @@ export default function Dashboard() {
                     style={{
                       height: "100%",
                       width: `${roadmapProgress}%`,
-                      background: "linear-gradient(90deg,#55c8ff,#7966ff)",
+                      background: "linear-gradient(90deg,#00b87d,#00e6a0)",
                       borderRadius: 20,
-                      boxShadow: "0 0 14px rgba(85,200,255,.35)",
+                      boxShadow: "0 0 14px rgba(0,230,160,0.28)",
                     }}
                   />
                 </div>
@@ -653,7 +661,7 @@ export default function Dashboard() {
                   style={{
                     display: "flex",
                     justifyContent: "space-between",
-                    color: "#8da3c1",
+                    color: "#8eaa9c",
                     fontSize: 12,
                     marginTop: 12,
                   }}
@@ -670,6 +678,7 @@ export default function Dashboard() {
               </div>
             </div>
 
+            {/* SKILL PROFILE */}
             <div
               style={{
                 display: "grid",
@@ -682,7 +691,7 @@ export default function Dashboard() {
                 <div style={eyebrowStyle}>03 / EXISTING STRENGTHS</div>
                 <h2
                   style={{
-                    color: "#f0f6ff",
+                    color: "#effaf3",
                     fontSize: 21,
                     margin: "14px 0 5px",
                   }}
@@ -698,7 +707,7 @@ export default function Dashboard() {
                     <SkillBar
                       key={skill.name}
                       skill={skill}
-                      color="#55d6ad"
+                      color="#00e6a0"
                     />
                   ))
                 ) : (
@@ -712,7 +721,7 @@ export default function Dashboard() {
                 <div style={eyebrowStyle}>04 / DEVELOPMENT ZONE</div>
                 <h2
                   style={{
-                    color: "#f0f6ff",
+                    color: "#effaf3",
                     fontSize: 21,
                     margin: "14px 0 5px",
                   }}
@@ -728,7 +737,7 @@ export default function Dashboard() {
                     <SkillBar
                       key={skill.name}
                       skill={skill}
-                      color="#a18bff"
+                      color="#ffbd78"
                     />
                   ))
                 ) : (
@@ -739,11 +748,12 @@ export default function Dashboard() {
               </div>
             </div>
 
+            {/* QUICK NAVIGATION */}
             <div style={panelStyle}>
               <div style={eyebrowStyle}>05 / NAVIGATION HUB</div>
               <h2
                 style={{
-                  color: "#f0f6ff",
+                  color: "#effaf3",
                   fontSize: 23,
                   margin: "13px 0 6px",
                 }}
@@ -780,9 +790,10 @@ export default function Dashboard() {
               </div>
             </div>
 
+            {/* DISCLAIMER */}
             <div
               style={{
-                color: "#7186a4",
+                color: "#71877a",
                 fontSize: 11,
                 lineHeight: 1.8,
                 marginTop: 22,
