@@ -1,7 +1,9 @@
 
+
 "use client";
 
 import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 import { Frame } from "@/components/Frame";
 import { supabase } from "@/lib/supabase";
 
@@ -175,16 +177,17 @@ export default function Results() {
 
   const topMatch = matches[0];
 
-  const panelStyle: React.CSSProperties = {
-    background: "rgba(12,18,36,0.88)",
-    border: "1px solid rgba(130,170,255,0.15)",
+  const panelStyle: CSSProperties = {
+    background: "rgba(16,23,19,0.92)",
+    border: "1px solid rgba(0,230,160,0.14)",
     borderRadius: 22,
     padding: "clamp(20px, 4vw, 30px)",
+    boxShadow: "0 12px 35px rgba(0,0,0,0.16)",
   };
 
-  const headingStyle: React.CSSProperties = {
+  const headingStyle: CSSProperties = {
     fontSize: 11,
-    color: "#8198ba",
+    color: "#7eaa98",
     letterSpacing: 1.8,
     fontWeight: 800,
     marginBottom: 10,
@@ -193,7 +196,7 @@ export default function Results() {
   function renderSkillTags(items: string[], color: string) {
     if (items.length === 0) {
       return (
-        <p style={{ color: "#8fa1bd", fontSize: 13, lineHeight: 1.7 }}>
+        <p style={{ color: "#82948b", fontSize: 13, lineHeight: 1.7 }}>
           Nothing to display in this category yet.
         </p>
       );
@@ -234,7 +237,7 @@ export default function Results() {
         <div style={{ marginBottom: 28 }}>
           <div
             style={{
-              color: "#70d5ff",
+              color: "#00e6a0",
               fontSize: 11,
               fontWeight: 800,
               letterSpacing: 2,
@@ -254,7 +257,7 @@ export default function Results() {
             Your next step,{" "}
             <span
               style={{
-                background: "linear-gradient(90deg,#61d5ff,#8b83ff)",
+                background: "linear-gradient(90deg,#00e6a0,#8affc9)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
               }}
@@ -265,7 +268,7 @@ export default function Results() {
 
           <p
             style={{
-              color: "#91a2bf",
+              color: "#9aada3",
               fontSize: 14,
               lineHeight: 1.8,
               maxWidth: 650,
@@ -282,7 +285,7 @@ export default function Results() {
           <section style={panelStyle}>
             <div
               style={{
-                color: "#70d5ff",
+                color: "#00e6a0",
                 fontSize: 11,
                 fontWeight: 800,
                 letterSpacing: 1.5,
@@ -295,14 +298,14 @@ export default function Results() {
               Building your career report...
             </h2>
 
-            <p style={{ color: "#91a2bf", fontSize: 13 }}>
+            <p style={{ color: "#9aada3", fontSize: 13 }}>
               Calculating skill matches and identifying development areas.
             </p>
 
             <div
               style={{
                 height: 6,
-                background: "rgba(130,170,255,0.12)",
+                background: "rgba(0,230,160,0.10)",
                 borderRadius: 20,
                 overflow: "hidden",
                 marginTop: 24,
@@ -313,7 +316,7 @@ export default function Results() {
                   height: "100%",
                   width: "65%",
                   borderRadius: 20,
-                  background: "linear-gradient(90deg,#55c8ff,#7966ff)",
+                  background: "linear-gradient(90deg,#00b87d,#00e6a0)",
                 }}
               />
             </div>
@@ -327,6 +330,7 @@ export default function Results() {
               style={{
                 fontSize: 35,
                 marginBottom: 15,
+                color: "#ff8b9b",
               }}
             >
               !
@@ -340,7 +344,7 @@ export default function Results() {
 
             <p
               style={{
-                color: "#a0b0c8",
+                color: "#a0b0a7",
                 fontSize: 13,
                 lineHeight: 1.8,
                 margin: 0,
@@ -356,7 +360,7 @@ export default function Results() {
           <section style={panelStyle}>
             <div style={headingStyle}>CAREER ANALYSIS</div>
             <h2>No career matches available yet.</h2>
-            <p style={{ color: "#91a2bf", fontSize: 13 }}>
+            <p style={{ color: "#9aada3", fontSize: 13 }}>
               There are currently no career roles configured for comparison.
               Please check back after career roles have been added.
             </p>
@@ -372,15 +376,16 @@ export default function Results() {
                 overflow: "hidden",
                 borderRadius: 25,
                 padding: "clamp(25px, 5vw, 42px)",
-                border: "1px solid rgba(85,200,255,0.24)",
+                border: "1px solid rgba(0,230,160,0.25)",
                 background:
-                  "radial-gradient(circle at 90% 10%,rgba(85,200,255,0.2),transparent 35%),radial-gradient(circle at 5% 100%,rgba(121,102,255,0.2),transparent 40%),linear-gradient(135deg,#101d39,#0a1021 75%)",
+                  "radial-gradient(circle at 90% 10%,rgba(0,230,160,0.16),transparent 35%),radial-gradient(circle at 5% 100%,rgba(0,184,125,0.12),transparent 40%),linear-gradient(135deg,#14251c,#0a100d 75%)",
                 marginBottom: 28,
+                boxShadow: "0 20px 55px rgba(0,0,0,0.22)",
               }}
             >
               <div
                 style={{
-                  color: "#75d8ff",
+                  color: "#00e6a0",
                   fontSize: 11,
                   fontWeight: 800,
                   letterSpacing: 2,
@@ -403,7 +408,7 @@ export default function Results() {
                 <div style={{ flex: "1 1 260px" }}>
                   <div
                     style={{
-                      color: "#8ea4c5",
+                      color: "#8eaa9c",
                       fontSize: 12,
                       marginBottom: 10,
                     }}
@@ -423,7 +428,7 @@ export default function Results() {
 
                   <p
                     style={{
-                      color: "#b0bfd5",
+                      color: "#b1c5b9",
                       fontSize: 14,
                       lineHeight: 1.8,
                       maxWidth: 530,
@@ -439,11 +444,11 @@ export default function Results() {
                       display: "inline-flex",
                       alignItems: "center",
                       gap: 8,
-                      border: "1px solid rgba(83,230,162,0.3)",
-                      background: "rgba(83,230,162,0.08)",
+                      border: "1px solid rgba(0,230,160,0.3)",
+                      background: "rgba(0,230,160,0.08)",
                       borderRadius: 30,
                       padding: "8px 13px",
-                      color: "#70e5ad",
+                      color: "#00e6a0",
                       fontSize: 11,
                       fontWeight: 700,
                     }}
@@ -461,8 +466,8 @@ export default function Results() {
                     borderRadius: "50%",
                     display: "grid",
                     placeItems: "center",
-                    background: `conic-gradient(#65d4ff ${topMatch.score * 3.6}deg,rgba(130,170,255,0.13) 0deg)`,
-                    boxShadow: "0 0 35px rgba(85,200,255,0.12)",
+                    background: `conic-gradient(#00e6a0 ${topMatch.score * 3.6}deg,rgba(0,230,160,0.10) 0deg)`,
+                    boxShadow: "0 0 35px rgba(0,230,160,0.12)",
                   }}
                 >
                   <div
@@ -474,7 +479,7 @@ export default function Results() {
                       flexDirection: "column",
                       alignItems: "center",
                       justifyContent: "center",
-                      background: "#0e1930",
+                      background: "#101b14",
                     }}
                   >
                     <div
@@ -482,7 +487,7 @@ export default function Results() {
                         fontSize: 38,
                         fontWeight: 900,
                         letterSpacing: -2,
-                        color: "#82dcff",
+                        color: "#00e6a0",
                       }}
                     >
                       {topMatch.score}%
@@ -491,7 +496,7 @@ export default function Results() {
                     <div
                       style={{
                         fontSize: 10,
-                        color: "#8fa4c4",
+                        color: "#8eaa9c",
                         letterSpacing: 1,
                       }}
                     >
@@ -504,14 +509,14 @@ export default function Results() {
               <div
                 style={{
                   height: 1,
-                  background: "rgba(150,180,230,0.15)",
+                  background: "rgba(0,230,160,0.13)",
                   margin: "27px 0 18px",
                 }}
               />
 
               <p
                 style={{
-                  color: "#8fa4c4",
+                  color: "#8eaa9c",
                   fontSize: 11,
                   lineHeight: 1.7,
                   margin: 0,
@@ -538,7 +543,7 @@ export default function Results() {
 
               <p
                 style={{
-                  color: "#8fa1bd",
+                  color: "#8eaa9c",
                   fontSize: 13,
                   lineHeight: 1.7,
                   margin: "0 0 18px",
@@ -557,7 +562,7 @@ export default function Results() {
                       padding: "22px",
                       border:
                         index === 0
-                          ? "1px solid rgba(85,200,255,0.3)"
+                          ? "1px solid rgba(0,230,160,0.32)"
                           : panelStyle.border,
                     }}
                   >
@@ -586,9 +591,9 @@ export default function Results() {
                             borderRadius: 12,
                             background:
                               index === 0
-                                ? "rgba(85,200,255,0.14)"
-                                : "rgba(130,170,255,0.09)",
-                            color: index === 0 ? "#79d9ff" : "#a2b5d2",
+                                ? "rgba(0,230,160,0.13)"
+                                : "rgba(0,230,160,0.06)",
+                            color: index === 0 ? "#00e6a0" : "#9ab9a8",
                             fontWeight: 850,
                             fontSize: 13,
                           }}
@@ -610,7 +615,7 @@ export default function Results() {
                           {index === 0 && (
                             <div
                               style={{
-                                color: "#73d7ff",
+                                color: "#00e6a0",
                                 fontSize: 10,
                                 fontWeight: 750,
                                 marginTop: 5,
@@ -624,7 +629,7 @@ export default function Results() {
 
                       <div
                         style={{
-                          color: "#83dfff",
+                          color: "#00e6a0",
                           fontSize: 22,
                           fontWeight: 850,
                         }}
@@ -636,7 +641,7 @@ export default function Results() {
                     <div
                       style={{
                         height: 7,
-                        background: "rgba(130,170,255,0.12)",
+                        background: "rgba(0,230,160,0.10)",
                         borderRadius: 20,
                         overflow: "hidden",
                         margin: "18px 0",
@@ -648,7 +653,7 @@ export default function Results() {
                           height: "100%",
                           borderRadius: 20,
                           background:
-                            "linear-gradient(90deg,#55c8ff,#7966ff)",
+                            "linear-gradient(90deg,#00b87d,#00e6a0)",
                         }}
                       />
                     </div>
@@ -657,7 +662,7 @@ export default function Results() {
                       <div>
                         <div
                           style={{
-                            color: "#a7b7cf",
+                            color: "#a5b9ad",
                             fontSize: 11,
                             fontWeight: 700,
                             marginBottom: 10,
@@ -666,12 +671,12 @@ export default function Results() {
                           DEVELOPMENT AREAS
                         </div>
 
-                        {renderSkillTags(match.gaps, "#ffbf79")}
+                        {renderSkillTags(match.gaps, "#ffbd78")}
                       </div>
                     ) : (
                       <p
                         style={{
-                          color: "#70e5ad",
+                          color: "#00e6a0",
                           fontSize: 12,
                           margin: 0,
                         }}
@@ -700,7 +705,7 @@ export default function Results() {
 
               <p
                 style={{
-                  color: "#8fa1bd",
+                  color: "#8eaa9c",
                   fontSize: 13,
                   lineHeight: 1.7,
                   margin: "0 0 18px",
@@ -719,7 +724,7 @@ export default function Results() {
                 <div style={panelStyle}>
                   <div
                     style={{
-                      color: "#70e5ad",
+                      color: "#00e6a0",
                       fontSize: 11,
                       fontWeight: 800,
                       letterSpacing: 1.4,
@@ -739,7 +744,7 @@ export default function Results() {
                     {strong.length}
                     <span
                       style={{
-                        color: "#8295b1",
+                        color: "#82948b",
                         fontSize: 12,
                         fontWeight: 500,
                         marginLeft: 7,
@@ -749,11 +754,11 @@ export default function Results() {
                     </span>
                   </div>
 
-                  {renderSkillTags(strong, "#70e5ad")}
+                  {renderSkillTags(strong, "#00e6a0")}
 
                   <p
                     style={{
-                      color: "#8295b1",
+                      color: "#82948b",
                       fontSize: 11,
                       margin: "18px 0 0",
                     }}
@@ -765,7 +770,7 @@ export default function Results() {
                 <div style={panelStyle}>
                   <div
                     style={{
-                      color: "#ffbf79",
+                      color: "#ffbd78",
                       fontSize: 11,
                       fontWeight: 800,
                       letterSpacing: 1.4,
@@ -785,7 +790,7 @@ export default function Results() {
                     {improving.length}
                     <span
                       style={{
-                        color: "#8295b1",
+                        color: "#82948b",
                         fontSize: 12,
                         fontWeight: 500,
                         marginLeft: 7,
@@ -795,11 +800,11 @@ export default function Results() {
                     </span>
                   </div>
 
-                  {renderSkillTags(improving, "#ffbf79")}
+                  {renderSkillTags(improving, "#ffbd78")}
 
                   <p
                     style={{
-                      color: "#8295b1",
+                      color: "#82948b",
                       fontSize: 11,
                       margin: "18px 0 0",
                     }}
@@ -814,7 +819,7 @@ export default function Results() {
             <section
               style={{
                 ...panelStyle,
-                background: "rgba(85,200,255,0.045)",
+                background: "rgba(0,230,160,0.035)",
               }}
             >
               <div style={headingStyle}>03 / UNDERSTANDING YOUR REPORT</div>
@@ -825,7 +830,7 @@ export default function Results() {
 
               <p
                 style={{
-                  color: "#98abc7",
+                  color: "#9aada3",
                   fontSize: 12,
                   lineHeight: 1.9,
                   margin: 0,
