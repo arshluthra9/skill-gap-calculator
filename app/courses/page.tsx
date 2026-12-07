@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 import { Frame } from "@/components/Frame";
 import { supabase } from "@/lib/supabase";
 
@@ -251,14 +252,15 @@ export default function Courses() {
 
   const completedCount = completedCourses.length;
 
-  const panel: React.CSSProperties = {
-    background: "linear-gradient(145deg, rgba(20,30,55,.88), rgba(10,15,30,.94))",
-    border: "1px solid rgba(115,150,210,.17)",
+  const panel: CSSProperties = {
+    background: "linear-gradient(145deg, rgba(18, 29, 23, .94), rgba(10, 16, 12, .97))",
+    border: "1px solid rgba(0, 230, 160, .14)",
     borderRadius: 20,
     padding: 22,
+    boxShadow: "0 14px 40px rgba(0,0,0,.18)",
   };
 
-  const buttonStyle: React.CSSProperties = {
+  const buttonStyle: CSSProperties = {
     width: "100%",
     borderRadius: 11,
     padding: "12px 15px",
@@ -283,8 +285,8 @@ export default function Courses() {
             borderRadius: 25,
             padding: "34px 28px",
             background:
-              "radial-gradient(ellipse at 85% 20%, rgba(88,91,255,.24), transparent 40%), linear-gradient(120deg, #101a35, #090d1d 75%)",
-            border: "1px solid rgba(113,150,255,.2)",
+              "radial-gradient(ellipse at 85% 20%, rgba(0, 230, 160, .17), transparent 42%), linear-gradient(120deg, #14251c, #090e0b 75%)",
+            border: "1px solid rgba(0, 230, 160, .2)",
             marginBottom: 24,
           }}
         >
@@ -296,8 +298,8 @@ export default function Courses() {
               width: 260,
               height: 260,
               borderRadius: "50%",
-              border: "1px solid rgba(105,150,255,.15)",
-              boxShadow: "0 0 80px rgba(80,110,255,.12)",
+              border: "1px solid rgba(0, 230, 160, .15)",
+              boxShadow: "0 0 80px rgba(0, 230, 160, .09)",
             }}
           />
 
@@ -312,11 +314,17 @@ export default function Courses() {
                 lineHeight: 1.08,
                 margin: "16px 0",
                 letterSpacing: "-1.8px",
+                color: "#f0fff7",
               }}
             >
               Turn your skill gaps
               <br />
-              into <span className="gradient">superpowers.</span>
+              into <span style={{
+                background: "linear-gradient(100deg, #00e6a0, #9af5c9)",
+                backgroundClip: "text",
+                WebkitBackgroundClip: "text",
+                color: "transparent",
+              }}>superpowers.</span>
             </h1>
 
             <p
@@ -358,7 +366,7 @@ export default function Courses() {
         >
           <div style={panel}>
             <div className="eyebrow">AVAILABLE COURSES</div>
-            <div style={{ fontSize: 32, fontWeight: 750, marginTop: 9 }}>
+            <div style={{ fontSize: 32, fontWeight: 750, marginTop: 9, color: "#effff6" }}>
               {courses.length.toString().padStart(2, "0")}
             </div>
             <div className="muted" style={{ fontSize: 12, marginTop: 5 }}>
@@ -368,7 +376,7 @@ export default function Courses() {
 
           <div style={panel}>
             <div className="eyebrow">YOUR SKILL GAPS</div>
-            <div style={{ fontSize: 32, fontWeight: 750, marginTop: 9 }}>
+            <div style={{ fontSize: 32, fontWeight: 750, marginTop: 9, color: "#effff6" }}>
               {loading ? "—" : weakSkills.length.toString().padStart(2, "0")}
             </div>
             <div className="muted" style={{ fontSize: 12, marginTop: 5 }}>
@@ -383,7 +391,7 @@ export default function Courses() {
                 fontSize: 32,
                 fontWeight: 750,
                 marginTop: 9,
-                color: "#69e6b0",
+                color: "#00e6a0",
               }}
             >
               {completedCount.toString().padStart(2, "0")}
@@ -397,8 +405,8 @@ export default function Courses() {
         {/* LOADING */}
         {loading ? (
           <div style={{ ...panel, textAlign: "center", padding: 45 }}>
-            <div style={{ fontSize: 30, marginBottom: 12 }}>◌</div>
-            <h3>Scanning your skill profile...</h3>
+            <div style={{ fontSize: 30, marginBottom: 12, color: "#00e6a0" }}>◌</div>
+            <h3 style={{ color: "#effff6" }}>Scanning your skill profile...</h3>
             <p className="muted">
               Finding learning resources that match your goals.
             </p>
@@ -411,12 +419,12 @@ export default function Courses() {
                 style={{
                   ...panel,
                   marginBottom: 20,
-                  borderColor: "rgba(85,200,255,.3)",
-                  color: "#c9eaff",
+                  borderColor: "rgba(0, 230, 160, .25)",
+                  color: "#baf5d9",
                   fontSize: 13,
                 }}
               >
-                <span style={{ marginRight: 9 }}>✦</span>
+                <span style={{ marginRight: 9, color: "#00e6a0" }}>✦</span>
                 {message}
               </div>
             )}
@@ -426,7 +434,7 @@ export default function Courses() {
               <section style={{ ...panel, marginBottom: 28 }}>
                 <div className="eyebrow">YOUR DEVELOPMENT PROFILE</div>
 
-                <h2 style={{ margin: "9px 0 7px", fontSize: 22 }}>
+                <h2 style={{ margin: "9px 0 7px", fontSize: 22, color: "#effff6" }}>
                   Skills worth investing in
                 </h2>
 
@@ -447,8 +455,9 @@ export default function Courses() {
                       className="pill"
                       key={skill}
                       style={{
-                        borderColor: "rgba(100,160,255,.28)",
-                        background: "rgba(72,112,220,.12)",
+                        borderColor: "rgba(0, 230, 160, .25)",
+                        background: "rgba(0, 230, 160, .08)",
+                        color: "#a7f5d8",
                         padding: "8px 13px",
                       }}
                     >
@@ -472,7 +481,7 @@ export default function Courses() {
             >
               <div>
                 <div className="eyebrow">LEARNING DATABASE</div>
-                <h2 style={{ fontSize: 25, margin: "7px 0 5px" }}>
+                <h2 style={{ fontSize: 25, margin: "7px 0 5px", color: "#effff6" }}>
                   {recommended.length
                     ? "Recommended for you"
                     : "Explore the learning hub"}
@@ -528,7 +537,7 @@ export default function Courses() {
                         right: -42,
                         top: -48,
                         borderRadius: "50%",
-                        background: "rgba(90,120,255,.11)",
+                        background: "rgba(0, 230, 160, .09)",
                         filter: "blur(15px)",
                       }}
                     />
@@ -546,9 +555,9 @@ export default function Courses() {
                       <span
                         style={{
                           fontSize: 10,
-                          color: "#a9b9d8",
-                          background: "rgba(120,150,210,.1)",
-                          border: "1px solid rgba(120,150,210,.16)",
+                          color: "#9acbb2",
+                          background: "rgba(0, 230, 160, .07)",
+                          border: "1px solid rgba(0, 230, 160, .15)",
                           borderRadius: 20,
                           padding: "5px 9px",
                         }}
@@ -563,6 +572,7 @@ export default function Courses() {
                         lineHeight: 1.35,
                         margin: "19px 0 12px",
                         position: "relative",
+                        color: "#effff6",
                       }}
                     >
                       {course.title}
@@ -582,7 +592,7 @@ export default function Courses() {
 
                     <div
                       style={{
-                        borderTop: "1px solid rgba(130,160,210,.13)",
+                        borderTop: "1px solid rgba(0, 230, 160, .12)",
                         paddingTop: 14,
                         marginTop: 2,
                       }}
@@ -590,7 +600,7 @@ export default function Courses() {
                       <div
                         style={{
                           fontSize: 11,
-                          color: "#7f91b3",
+                          color: "#78a58e",
                           marginBottom: 5,
                           textTransform: "uppercase",
                           letterSpacing: ".8px",
@@ -601,7 +611,7 @@ export default function Courses() {
                       <p
                         style={{
                           fontSize: 12,
-                          color: "#c5d0e4",
+                          color: "#c2d9ca",
                           margin: "0 0 13px",
                           lineHeight: 1.5,
                         }}
@@ -612,7 +622,7 @@ export default function Courses() {
                       <div
                         style={{
                           fontSize: 11,
-                          color: "#7f91b3",
+                          color: "#78a58e",
                           marginBottom: 5,
                           textTransform: "uppercase",
                           letterSpacing: ".8px",
@@ -623,7 +633,7 @@ export default function Courses() {
                       <p
                         style={{
                           fontSize: 12,
-                          color: "#aab8d0",
+                          color: "#a9c4b3",
                           margin: 0,
                           lineHeight: 1.5,
                         }}
@@ -648,9 +658,9 @@ export default function Courses() {
                         className="button"
                         style={{
                           ...buttonStyle,
-                          background: "linear-gradient(100deg, #347cff, #7162ed)",
-                          color: "white",
-                          border: "1px solid rgba(130,160,255,.3)",
+                          background: "linear-gradient(100deg, #00b87d, #00e6a0)",
+                          color: "#04130c",
+                          border: "1px solid rgba(0, 230, 160, .35)",
                         }}
                       >
                         Start learning ↗
@@ -663,12 +673,12 @@ export default function Courses() {
                         style={{
                           ...buttonStyle,
                           background: isCompleted
-                            ? "rgba(45,190,130,.1)"
-                            : "rgba(120,145,190,.09)",
-                          color: isCompleted ? "#70e5b0" : "#c4d1e8",
+                            ? "rgba(0, 230, 160, .1)"
+                            : "rgba(120, 145, 130, .08)",
+                          color: isCompleted ? "#00e6a0" : "#c4d9cc",
                           border: isCompleted
-                            ? "1px solid rgba(70,210,150,.25)"
-                            : "1px solid rgba(130,160,210,.16)",
+                            ? "1px solid rgba(0, 230, 160, .25)"
+                            : "1px solid rgba(130, 160, 140, .16)",
                           cursor: isCompleted ? "default" : "pointer",
                         }}
                       >
@@ -690,8 +700,8 @@ export default function Courses() {
                 marginTop: 25,
                 padding: "16px 18px",
                 borderRadius: 14,
-                background: "rgba(100,130,200,.055)",
-                border: "1px solid rgba(120,150,210,.12)",
+                background: "rgba(0, 230, 160, .035)",
+                border: "1px solid rgba(0, 230, 160, .12)",
               }}
             >
               <p
@@ -702,7 +712,7 @@ export default function Courses() {
                   margin: 0,
                 }}
               >
-                <strong style={{ color: "#b9c9e4" }}>Learning note:</strong>{" "}
+                <strong style={{ color: "#b8e9ce" }}>Learning note:</strong>{" "}
                 Recommendations use your self-reported assessment
                 ratings. Course availability, pricing and certificate
                 terms may change. Always check the provider's current
