@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -49,12 +50,14 @@ const tasks = [
 ];
 
 const panel: CSSProperties = {
-  background:
-    "linear-gradient(145deg, rgba(20,30,55,.88), rgba(10,15,30,.94))",
-  border: "1px solid rgba(115,150,210,.17)",
+  background: "linear-gradient(145deg, #111b15, #0b110e)",
+  border: "1px solid rgba(0, 230, 160, 0.13)",
   borderRadius: 20,
   padding: 22,
 };
+
+const emerald = "#00e6a0";
+const mutedGreen = "#9bb9aa";
 
 export default function Roadmap() {
   const [days, setDays] = useState<RoadmapDay[]>([]);
@@ -337,8 +340,8 @@ export default function Roadmap() {
             borderRadius: 25,
             padding: "34px 28px",
             background:
-              "radial-gradient(ellipse at 85% 15%, rgba(85,100,255,.27), transparent 42%), linear-gradient(120deg, #111d3c, #090d1d 75%)",
-            border: "1px solid rgba(113,150,255,.2)",
+              "radial-gradient(ellipse at 85% 15%, rgba(0,230,160,.17), transparent 42%), linear-gradient(120deg, #12251b, #080d0a 75%)",
+            border: "1px solid rgba(0,230,160,.2)",
             marginBottom: 23,
           }}
         >
@@ -350,8 +353,8 @@ export default function Roadmap() {
               right: -45,
               top: -90,
               borderRadius: "50%",
-              border: "1px solid rgba(110,150,255,.17)",
-              boxShadow: "0 0 90px rgba(80,110,255,.13)",
+              border: "1px solid rgba(0,230,160,.17)",
+              boxShadow: "0 0 90px rgba(0,230,160,.12)",
             }}
           />
 
@@ -404,7 +407,7 @@ export default function Roadmap() {
         {/* LOADING */}
         {loading ? (
           <div style={{ ...panel, textAlign: "center", padding: 45 }}>
-            <div style={{ fontSize: 30, marginBottom: 12 }}>◌</div>
+            <div style={{ fontSize: 30, marginBottom: 12, color: emerald }}>◌</div>
             <h3>Building your learning path...</h3>
             <p className="muted">
               Analysing your career direction and skill priorities.
@@ -417,8 +420,8 @@ export default function Roadmap() {
                 style={{
                   ...panel,
                   marginBottom: 22,
-                  borderColor: "rgba(85,200,255,.3)",
-                  color: "#c9eaff",
+                  borderColor: "rgba(0,230,160,.25)",
+                  color: "#baf8df",
                   fontSize: 13,
                 }}
               >
@@ -434,7 +437,7 @@ export default function Roadmap() {
                     ...panel,
                     marginBottom: 25,
                     background:
-                      "linear-gradient(145deg, rgba(25,37,70,.94), rgba(10,15,30,.97))",
+                      "linear-gradient(145deg, #14251b, #0b110e)",
                   }}
                 >
                   <div
@@ -469,22 +472,22 @@ export default function Roadmap() {
                         minWidth: 85,
                         padding: 13,
                         borderRadius: 16,
-                        background: "rgba(90,120,255,.1)",
-                        border: "1px solid rgba(110,145,255,.2)",
+                        background: "rgba(0,230,160,.09)",
+                        border: "1px solid rgba(0,230,160,.2)",
                       }}
                     >
                       <div
                         style={{
                           fontSize: 27,
                           fontWeight: 800,
-                          color: "#79caff",
+                          color: emerald,
                         }}
                       >
                         {progress}%
                       </div>
                       <div
                         style={{
-                          color: "#91a5c8",
+                          color: mutedGreen,
                           fontSize: 10,
                           letterSpacing: ".8px",
                         }}
@@ -497,7 +500,7 @@ export default function Roadmap() {
                   <div
                     style={{
                       height: 11,
-                      background: "rgba(130,155,200,.13)",
+                      background: "rgba(130,170,145,.12)",
                       borderRadius: 20,
                       overflow: "hidden",
                       marginTop: 24,
@@ -508,9 +511,10 @@ export default function Roadmap() {
                         width: `${progress}%`,
                         height: "100%",
                         background:
-                          "linear-gradient(90deg, #397dff, #8a6aff)",
+                          "linear-gradient(90deg, #00a875, #00e6a0)",
                         borderRadius: 20,
                         transition: "width .3s ease",
+                        boxShadow: "0 0 15px rgba(0,230,160,.25)",
                       }}
                     />
                   </div>
@@ -550,8 +554,8 @@ export default function Roadmap() {
                         style={{
                           padding: 14,
                           borderRadius: 13,
-                          background: "rgba(120,150,210,.07)",
-                          border: "1px solid rgba(120,150,210,.1)",
+                          background: "rgba(0,230,160,.045)",
+                          border: "1px solid rgba(0,230,160,.1)",
                         }}
                       >
                         <div className="eyebrow">{item.label}</div>
@@ -614,11 +618,11 @@ export default function Roadmap() {
                             padding: 15,
                             borderRadius: 15,
                             border: week === currentWeek
-                              ? "1px solid rgba(95,160,255,.45)"
-                              : "1px solid rgba(120,150,210,.14)",
+                              ? "1px solid rgba(0,230,160,.4)"
+                              : "1px solid rgba(0,230,160,.12)",
                             background: week === currentWeek
-                              ? "rgba(65,110,220,.13)"
-                              : "rgba(120,150,210,.045)",
+                              ? "rgba(0,230,160,.09)"
+                              : "rgba(0,230,160,.025)",
                           }}
                         >
                           <div
@@ -633,7 +637,7 @@ export default function Roadmap() {
                             </span>
                             <span
                               style={{
-                                color: weekFinished ? "#70e5b0" : "#91a5c8",
+                                color: weekFinished ? emerald : mutedGreen,
                                 fontSize: 12,
                               }}
                             >
@@ -711,7 +715,7 @@ export default function Roadmap() {
                           <div
                             style={{
                               height: 5,
-                              background: "rgba(130,155,200,.13)",
+                              background: "rgba(130,170,145,.13)",
                               borderRadius: 10,
                               overflow: "hidden",
                             }}
@@ -720,7 +724,7 @@ export default function Roadmap() {
                               style={{
                                 height: "100%",
                                 width: `${weekProgress}%`,
-                                background: "linear-gradient(90deg, #438bff, #8a6aff)",
+                                background: "linear-gradient(90deg, #00a875, #00e6a0)",
                                 borderRadius: 10,
                               }}
                             />
@@ -743,10 +747,10 @@ export default function Roadmap() {
                               padding: 18,
                               opacity: day.completed ? 0.72 : 1,
                               borderColor: day.completed
-                                ? "rgba(70,210,150,.2)"
-                                : "rgba(115,150,210,.17)",
+                                ? "rgba(0,230,160,.25)"
+                                : "rgba(0,230,160,.13)",
                               background: day.completed
-                                ? "linear-gradient(145deg, rgba(18,45,45,.65), rgba(10,18,30,.94))"
+                                ? "linear-gradient(145deg, #12271d, #0b120e)"
                                 : panel.background,
                               transition: "all .2s ease",
                             }}
@@ -770,10 +774,10 @@ export default function Roadmap() {
                                   borderRadius: 20,
                                   padding: "5px 9px",
                                   background: day.completed
-                                    ? "rgba(50,190,130,.13)"
-                                    : "rgba(100,135,210,.1)",
-                                  color: day.completed ? "#70e5b0" : "#9db1d5",
-                                  border: "1px solid rgba(120,150,210,.13)",
+                                    ? "rgba(0,230,160,.12)"
+                                    : "rgba(130,170,145,.08)",
+                                  color: day.completed ? emerald : mutedGreen,
+                                  border: "1px solid rgba(0,230,160,.13)",
                                 }}
                               >
                                 {day.completed ? "COMPLETED" : "IN PROGRESS"}
@@ -809,8 +813,8 @@ export default function Roadmap() {
                                 gap: 6,
                                 padding: "6px 10px",
                                 borderRadius: 20,
-                                background: "rgba(90,125,220,.1)",
-                                color: "#a9c5f5",
+                                background: "rgba(0,230,160,.08)",
+                                color: "#a8f5d7",
                                 fontSize: 11,
                                 marginBottom: 17,
                               }}
@@ -824,10 +828,10 @@ export default function Roadmap() {
                                 alignItems: "center",
                                 gap: 10,
                                 paddingTop: 13,
-                                borderTop: "1px solid rgba(130,160,210,.13)",
+                                borderTop: "1px solid rgba(0,230,160,.12)",
                                 cursor: "pointer",
                                 fontSize: 12,
-                                color: day.completed ? "#70e5b0" : "#c4d1e8",
+                                color: day.completed ? emerald : "#c3d9cc",
                               }}
                             >
                               <input
@@ -838,7 +842,7 @@ export default function Roadmap() {
                                 style={{
                                   width: 16,
                                   height: 16,
-                                  accentColor: "#65a7ff",
+                                  accentColor: emerald,
                                   cursor: saving ? "wait" : "pointer",
                                 }}
                               />
@@ -861,10 +865,10 @@ export default function Roadmap() {
                     textAlign: "center",
                     padding: 28,
                     background:
-                      "radial-gradient(ellipse at center, rgba(75,100,220,.15), transparent 75%), rgba(12,18,35,.9)",
+                      "radial-gradient(ellipse at center, rgba(0,230,160,.12), transparent 75%), #0c1510",
                   }}
                 >
-                  <div style={{ fontSize: 28, marginBottom: 9 }}>✦</div>
+                  <div style={{ fontSize: 28, marginBottom: 9, color: emerald }}>✦</div>
                   <h2 style={{ fontSize: 21, margin: "0 0 8px" }}>
                     {progress === 100
                       ? "Mission accomplished."
