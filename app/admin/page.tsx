@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
@@ -28,19 +29,20 @@ type Skill = {
 };
 
 const panel: CSSProperties = {
-  background: "linear-gradient(145deg, rgba(17,25,48,0.9), rgba(8,13,27,0.96))",
-  border: "1px solid rgba(110,150,220,0.16)",
+  background: "linear-gradient(145deg, rgba(17,29,23,0.96), rgba(9,15,12,0.98))",
+  border: "1px solid rgba(0,230,160,0.13)",
   borderRadius: 19,
   padding: 22,
+  boxShadow: "0 12px 35px rgba(0,0,0,0.16)",
 };
 
 const inputStyle: CSSProperties = {
   width: "100%",
   padding: "13px 15px",
   borderRadius: 11,
-  border: "1px solid rgba(130,160,220,0.2)",
-  background: "rgba(5,10,24,0.8)",
-  color: "#f1f5ff",
+  border: "1px solid rgba(0,230,160,0.2)",
+  background: "rgba(5,11,8,0.85)",
+  color: "#effff7",
   outline: "none",
   fontSize: 13,
 };
@@ -272,28 +274,24 @@ export default function Admin() {
       value: studentProfiles.length,
       detail: "Student accounts",
       icon: "◈",
-      color: "#65c8ff",
     },
     {
       label: "Completed assessments",
       value: completedAssessments.length,
       detail: "Finished evaluations",
       icon: "✓",
-      color: "#55e2b2",
     },
     {
       label: "In progress",
       value: inProgressAssessments.length,
       detail: "Ongoing evaluations",
       icon: "◷",
-      color: "#b39aff",
     },
     {
       label: "Skills catalogue",
       value: skills.length,
       detail: "Available skill records",
       icon: "✳",
-      color: "#ffca7a",
     },
   ];
 
@@ -308,7 +306,7 @@ export default function Admin() {
             overflow: "hidden",
             padding: "32px 27px",
             background:
-              "radial-gradient(ellipse at 90% 10%, rgba(110,75,255,0.22), transparent 40%), linear-gradient(130deg, #111d3c, #080d1c 75%)",
+              "radial-gradient(ellipse at 90% 10%, rgba(0,230,160,0.16), transparent 42%), linear-gradient(130deg, #14251c, #080e0b 75%)",
           }}
         >
           <div
@@ -319,8 +317,8 @@ export default function Admin() {
               width: 270,
               height: 270,
               borderRadius: "50%",
-              border: "1px solid rgba(130,150,255,0.13)",
-              boxShadow: "0 0 90px rgba(90,100,255,0.08)",
+              border: "1px solid rgba(0,230,160,0.16)",
+              boxShadow: "0 0 90px rgba(0,230,160,0.08)",
               pointerEvents: "none",
             }}
           />
@@ -382,7 +380,7 @@ export default function Admin() {
                 alignItems: "center",
                 gap: 9,
                 marginTop: 23,
-                color: "#9cb4dc",
+                color: "#a4c9b5",
                 fontSize: 11,
                 letterSpacing: "0.08em",
               }}
@@ -392,8 +390,8 @@ export default function Admin() {
                   width: 8,
                   height: 8,
                   borderRadius: "50%",
-                  background: "#55e2b2",
-                  boxShadow: "0 0 12px rgba(85,226,178,0.7)",
+                  background: "#00e6a0",
+                  boxShadow: "0 0 12px rgba(0,230,160,0.7)",
                 }}
               />
               ADMIN SESSION AUTHORISED
@@ -405,8 +403,8 @@ export default function Admin() {
           <div
             style={{
               ...panel,
-              borderColor: "rgba(255,170,90,0.25)",
-              color: "#ffc18c",
+              borderColor: "rgba(255,125,125,0.3)",
+              color: "#ffaaaa",
               fontSize: 13,
             }}
           >
@@ -439,7 +437,7 @@ export default function Admin() {
                   <span className="muted" style={{ fontSize: 12 }}>
                     {item.label}
                   </span>
-                  <span style={{ fontSize: 20, color: item.color }}>
+                  <span style={{ fontSize: 20, color: "#00e6a0" }}>
                     {item.icon}
                   </span>
                 </div>
@@ -516,7 +514,7 @@ export default function Admin() {
                             style={{
                               height: 8,
                               borderRadius: 20,
-                              background: "rgba(130,160,220,0.12)",
+                              background: "rgba(0,230,160,0.09)",
                               overflow: "hidden",
                             }}
                           >
@@ -526,7 +524,7 @@ export default function Admin() {
                                 height: "100%",
                                 borderRadius: 20,
                                 background:
-                                  "linear-gradient(90deg, #4e9cff, #9a7bff)",
+                                  "linear-gradient(90deg, #00b87d, #00e6a0)",
                               }}
                             />
                           </div>
@@ -562,7 +560,7 @@ export default function Admin() {
                         }}
                       >
                         <strong>{skill.name}</strong>
-                        <span style={{ color: "#ffbd84" }}>
+                        <span style={{ color: "#f0bd79" }}>
                           {skill.average.toFixed(1)} / 5
                         </span>
                       </div>
@@ -570,7 +568,7 @@ export default function Admin() {
                       <div
                         style={{
                           height: 7,
-                          background: "rgba(130,160,220,0.12)",
+                          background: "rgba(0,230,160,0.09)",
                           borderRadius: 20,
                           marginTop: 8,
                           overflow: "hidden",
@@ -581,7 +579,7 @@ export default function Admin() {
                             width: `${(skill.average / 5) * 100}%`,
                             height: "100%",
                             background:
-                              "linear-gradient(90deg, #ff9c72, #ffcf82)",
+                              "linear-gradient(90deg, #00b87d, #00e6a0)",
                             borderRadius: 20,
                           }}
                         />
@@ -629,9 +627,9 @@ export default function Admin() {
                 fontSize: 11,
                 padding: "7px 11px",
                 borderRadius: 30,
-                background: "rgba(85,160,255,0.1)",
-                border: "1px solid rgba(85,160,255,0.18)",
-                color: "#9bcaff",
+                background: "rgba(0,230,160,0.09)",
+                border: "1px solid rgba(0,230,160,0.2)",
+                color: "#6fffc4",
               }}
             >
               {filteredStudents.length} MATCHING RECORDS
@@ -681,7 +679,7 @@ export default function Admin() {
               }}
             >
               <thead>
-                <tr style={{ background: "rgba(90,130,210,0.08)" }}>
+                <tr style={{ background: "rgba(0,230,160,0.06)" }}>
                   {[
                     "STUDENT",
                     "ROLL NUMBER",
@@ -694,7 +692,7 @@ export default function Admin() {
                       style={{
                         textAlign: "left",
                         padding: "13px 11px",
-                        color: "#8fa8d0",
+                        color: "#8bcdb0",
                         fontSize: 10,
                         letterSpacing: "0.07em",
                         fontWeight: 700,
@@ -716,7 +714,7 @@ export default function Admin() {
                     <tr
                       key={student.id}
                       style={{
-                        borderTop: "1px solid rgba(120,150,210,0.13)",
+                        borderTop: "1px solid rgba(0,230,160,0.1)",
                       }}
                     >
                       <td style={{ padding: "14px 11px" }}>
@@ -744,8 +742,8 @@ export default function Admin() {
                           style={{
                             padding: "5px 9px",
                             borderRadius: 20,
-                            background: "rgba(85,160,255,0.1)",
-                            color: "#9bcaff",
+                            background: "rgba(0,230,160,0.09)",
+                            color: "#6fffc4",
                             fontSize: 11,
                           }}
                         >
@@ -769,7 +767,7 @@ export default function Admin() {
                       style={{
                         padding: 25,
                         textAlign: "center",
-                        color: "#8fa3c4",
+                        color: "#91aa9c",
                       }}
                     >
                       No matching students found.
@@ -801,8 +799,8 @@ export default function Admin() {
                     gap: 13,
                     padding: "12px 13px",
                     borderRadius: 12,
-                    background: "rgba(255,255,255,0.018)",
-                    border: "1px solid rgba(120,150,210,0.11)",
+                    background: "rgba(0,230,160,0.025)",
+                    border: "1px solid rgba(0,230,160,0.1)",
                   }}
                 >
                   <div
@@ -813,8 +811,8 @@ export default function Admin() {
                       borderRadius: 11,
                       display: "grid",
                       placeItems: "center",
-                      color: "#a7caff",
-                      background: "rgba(85,145,255,0.12)",
+                      color: "#72ffbf",
+                      background: "rgba(0,230,160,0.1)",
                       fontWeight: 700,
                     }}
                   >
@@ -890,7 +888,7 @@ export default function Admin() {
                   transition: "border-color 0.2s ease",
                 }}
               >
-                <div style={{ fontSize: 24, color: "#85baff" }}>
+                <div style={{ fontSize: 24, color: "#00e6a0" }}>
                   {item.icon}
                 </div>
                 <h3 style={{ fontSize: 16, margin: "13px 0 6px" }}>
@@ -901,7 +899,7 @@ export default function Admin() {
                 </p>
                 <div
                   style={{
-                    color: "#85baff",
+                    color: "#00e6a0",
                     fontSize: 12,
                     marginTop: 12,
                   }}
@@ -918,7 +916,7 @@ export default function Admin() {
           style={{
             fontSize: 11,
             lineHeight: 1.8,
-            borderTop: "1px solid rgba(120,150,210,0.13)",
+            borderTop: "1px solid rgba(0,230,160,0.13)",
             paddingTop: 17,
           }}
         >
