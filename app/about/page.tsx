@@ -1,4 +1,6 @@
 
+}
+
 import { Frame } from "@/components/Frame";
 
 const principles = [
@@ -33,6 +35,9 @@ export default function About() {
             overflow: "hidden",
             padding: "65px 35px",
             marginBottom: 35,
+            background:
+              "radial-gradient(ellipse at 90% 10%, rgba(0,230,160,0.16), transparent 42%), linear-gradient(135deg, #14251c, #080e0b 75%)",
+            border: "1px solid rgba(0,230,160,0.16)",
           }}
         >
           <div
@@ -41,7 +46,7 @@ export default function About() {
               width: 280,
               height: 280,
               borderRadius: "50%",
-              background: "rgba(85, 200, 255, 0.12)",
+              background: "rgba(0,230,160,0.13)",
               filter: "blur(90px)",
               right: -70,
               top: -100,
@@ -49,51 +54,59 @@ export default function About() {
             }}
           />
 
-          <div className="eyebrow">ABOUT THE PLATFORM / 001</div>
+          <div style={{ position: "relative" }}>
+            <div className="eyebrow">ABOUT THE PLATFORM / 001</div>
 
-          <h1
-            style={{
-              fontSize: "clamp(2.5rem, 6vw, 4.5rem)",
-              lineHeight: 1.08,
-              maxWidth: 800,
-              margin: "22px 0",
-            }}
-          >
-            Career clarity
-            <br />
-            should be <span className="gradient">accessible.</span>
-          </h1>
+            <h1
+              style={{
+                fontSize: "clamp(2.5rem, 6vw, 4.5rem)",
+                lineHeight: 1.08,
+                maxWidth: 800,
+                margin: "22px 0",
+              }}
+            >
+              Career clarity
+              <br />
+              should be <span className="gradient">accessible.</span>
+            </h1>
 
-          <p
-            className="muted"
-            style={{
-              maxWidth: 680,
-              fontSize: 16,
-              lineHeight: 1.9,
-            }}
-          >
-            Your career journey shouldn't begin with confusion. It should
-            begin with understanding what you know, what you need to learn,
-            and where you want to go.
-          </p>
+            <p
+              className="muted"
+              style={{
+                maxWidth: 680,
+                fontSize: 16,
+                lineHeight: 1.9,
+              }}
+            >
+              Your career journey shouldn't begin with confusion. It should
+              begin with understanding what you know, what you need to learn,
+              and where you want to go.
+            </p>
 
-          <div
-            style={{
-              display: "flex",
-              gap: 12,
-              flexWrap: "wrap",
-              marginTop: 30,
-            }}
-          >
-            <span className="pill">CAREER INTELLIGENCE</span>
-            <span className="pill">SKILL ANALYSIS</span>
-            <span className="pill">LEARNING DIRECTION</span>
+            <div
+              style={{
+                display: "flex",
+                gap: 12,
+                flexWrap: "wrap",
+                marginTop: 30,
+              }}
+            >
+              <span className="pill">CAREER INTELLIGENCE</span>
+              <span className="pill">SKILL ANALYSIS</span>
+              <span className="pill">LEARNING DIRECTION</span>
+            </div>
           </div>
         </section>
 
         <section
           className="card"
-          style={{ padding: 30, marginBottom: 30 }}
+          style={{
+            padding: 30,
+            marginBottom: 30,
+            borderColor: "rgba(0,230,160,0.14)",
+            background:
+              "linear-gradient(145deg, rgba(17,29,23,0.96), rgba(9,15,12,0.98))",
+          }}
         >
           <div className="eyebrow">THE IDEA BEHIND SKILL OS</div>
 
@@ -139,11 +152,17 @@ export default function About() {
               <div
                 className="card"
                 key={item.number}
-                style={{ padding: 24 }}
+                style={{
+                  padding: 24,
+                  background:
+                    "linear-gradient(145deg, rgba(17,29,23,0.96), rgba(9,15,12,0.98))",
+                  border: "1px solid rgba(0,230,160,0.13)",
+                  transition: "transform 0.2s ease, border-color 0.2s ease",
+                }}
               >
                 <div
                   style={{
-                    color: "#55c8ff",
+                    color: "#00e6a0",
                     fontSize: 13,
                     fontWeight: 800,
                     letterSpacing: 2,
@@ -171,9 +190,9 @@ export default function About() {
           className="card"
           style={{
             padding: 30,
-            borderColor: "rgba(85, 200, 255, 0.25)",
+            borderColor: "rgba(0,230,160,0.24)",
             background:
-              "linear-gradient(135deg, rgba(85,200,255,0.08), rgba(121,102,255,0.07))",
+              "radial-gradient(ellipse at 90% 0%, rgba(0,230,160,0.11), transparent 45%), linear-gradient(135deg, #122019, #0a100c)",
           }}
         >
           <div className="eyebrow">OUR PHILOSOPHY</div>
