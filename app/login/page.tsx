@@ -1,7 +1,9 @@
 
+
 "use client";
 
 import { useState } from "react";
+import type { FormEvent, CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { Frame } from "@/components/Frame";
@@ -18,7 +20,7 @@ export default function Login() {
   const [msg, setMsg] = useState("");
   const [loading, setLoading] = useState(false);
 
-  async function submit(e: React.FormEvent) {
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setMsg("");
 
@@ -49,7 +51,9 @@ export default function Login() {
           router.push("/dashboard");
           router.refresh();
         } else {
-          setMsg("Account created! Please log in using your roll number and password.");
+          setMsg(
+            "Account created! Please log in using your roll number and password."
+          );
           setSignup(false);
         }
       } else {
@@ -89,54 +93,65 @@ export default function Login() {
     }
   }
 
-  const inputStyle: React.CSSProperties = {
+  const inputStyle: CSSProperties = {
     width: "100%",
     marginTop: 9,
-    padding: "14px 15px",
+    padding: "15px 16px",
     borderRadius: 12,
     fontSize: 14,
     boxSizing: "border-box",
+    background: "#080f0b",
+    border: "1px solid rgba(0,230,160,0.17)",
+    color: "#f1fff8",
+    outline: "none",
   };
 
-  const labelStyle: React.CSSProperties = {
+  const labelStyle: CSSProperties = {
     display: "block",
-    marginBottom: 19,
-    color: "#dce8fa",
-    fontSize: 13,
-    fontWeight: 600,
+    marginBottom: 20,
+    color: "#c5d9ce",
+    fontSize: 12,
+    fontWeight: 700,
+    letterSpacing: 0.8,
   };
+
+  const mutedText = "#91a69a";
+  const emerald = "#00e6a0";
 
   return (
     <Frame>
       <main
         style={{
-          maxWidth: 1080,
-          margin: "35px auto 70px",
-          padding: "20px",
+          maxWidth: 1120,
+          margin: "35px auto 75px",
+          padding: 20,
         }}
       >
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
-            gap: 25,
+            gridTemplateColumns:
+              "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
+            gap: 24,
             alignItems: "stretch",
           }}
         >
           {/* LEFT: BRAND EXPERIENCE */}
+
           <section
             style={{
               position: "relative",
               overflow: "hidden",
-              border: "1px solid rgba(85,200,255,0.2)",
+              border: "1px solid rgba(0,230,160,0.2)",
               borderRadius: 25,
-              padding: "38px 32px",
-              minHeight: 520,
+              padding: "clamp(28px, 4vw, 40px) 32px",
+              minHeight: 540,
               background:
-                "radial-gradient(circle at 85% 15%, rgba(85,200,255,0.19), transparent 35%), radial-gradient(circle at 10% 90%, rgba(121,102,255,0.2), transparent 40%), linear-gradient(145deg,#101b35,#090d1d 70%)",
+                "radial-gradient(circle at 85% 12%, rgba(0,230,160,0.14), transparent 36%), radial-gradient(circle at 8% 90%, rgba(0,150,95,0.13), transparent 42%), linear-gradient(145deg,#101b14,#080d0a 75%)",
               display: "flex",
               flexDirection: "column",
               justifyContent: "space-between",
+              boxShadow: "0 20px 65px rgba(0,0,0,0.2)",
             }}
           >
             <div>
@@ -145,14 +160,14 @@ export default function Login() {
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 9,
-                  padding: "8px 12px",
-                  border: "1px solid rgba(85,200,255,0.25)",
+                  padding: "9px 13px",
+                  border: "1px solid rgba(0,230,160,0.25)",
                   borderRadius: 30,
-                  background: "rgba(85,200,255,0.07)",
-                  color: "#7bd8ff",
-                  fontSize: 11,
+                  background: "rgba(0,230,160,0.07)",
+                  color: "#70f5c2",
+                  fontSize: 10,
                   letterSpacing: 1.5,
-                  fontWeight: 700,
+                  fontWeight: 800,
                 }}
               >
                 <span
@@ -160,8 +175,8 @@ export default function Login() {
                     width: 7,
                     height: 7,
                     borderRadius: "50%",
-                    background: "#53e6a2",
-                    boxShadow: "0 0 12px #53e6a2",
+                    background: emerald,
+                    boxShadow: "0 0 13px rgba(0,230,160,0.9)",
                   }}
                 />
                 STUDENT INTELLIGENCE SYSTEM
@@ -170,11 +185,11 @@ export default function Login() {
               <div style={{ marginTop: 55 }}>
                 <div
                   style={{
-                    fontSize: 13,
-                    color: "#8ca8ce",
-                    letterSpacing: 3,
-                    fontWeight: 700,
-                    marginBottom: 15,
+                    fontSize: 11,
+                    color: "#8fa99a",
+                    letterSpacing: 2.5,
+                    fontWeight: 800,
+                    marginBottom: 17,
                   }}
                 >
                   YOUR NEXT CHAPTER STARTS HERE
@@ -182,11 +197,12 @@ export default function Login() {
 
                 <h1
                   style={{
-                    fontSize: "clamp(38px, 5vw, 58px)",
-                    lineHeight: 1.05,
-                    letterSpacing: -2.5,
-                    margin: "0 0 20px",
+                    fontSize: "clamp(40px, 5vw, 61px)",
+                    lineHeight: 1.04,
+                    letterSpacing: -2.8,
+                    margin: "0 0 22px",
                     fontWeight: 850,
+                    color: "#f3fff8",
                   }}
                 >
                   Your future.
@@ -194,7 +210,7 @@ export default function Login() {
                   <span
                     style={{
                       background:
-                        "linear-gradient(90deg,#61d5ff,#8b83ff)",
+                        "linear-gradient(90deg,#00e6a0,#8affc9)",
                       WebkitBackgroundClip: "text",
                       WebkitTextFillColor: "transparent",
                     }}
@@ -205,9 +221,9 @@ export default function Login() {
 
                 <p
                   style={{
-                    color: "#a8b8d2",
-                    fontSize: 15,
-                    lineHeight: 1.8,
+                    color: "#a9bdb1",
+                    fontSize: 14,
+                    lineHeight: 1.9,
                     maxWidth: 390,
                   }}
                 >
@@ -218,14 +234,16 @@ export default function Login() {
             </div>
 
             {/* SYSTEM VISUAL */}
+
             <div
               style={{
                 position: "relative",
                 margin: "45px 0 30px",
-                padding: 20,
-                border: "1px solid rgba(130,170,255,0.17)",
-                borderRadius: 18,
-                background: "rgba(5,12,29,0.55)",
+                padding: 21,
+                border: "1px solid rgba(0,230,160,0.16)",
+                borderRadius: 19,
+                background: "rgba(3,12,7,0.65)",
+                boxShadow: "inset 0 0 35px rgba(0,230,160,0.025)",
               }}
             >
               <div
@@ -233,19 +251,27 @@ export default function Login() {
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
-                  marginBottom: 20,
+                  marginBottom: 22,
                 }}
               >
                 <span
                   style={{
-                    fontSize: 11,
-                    color: "#91a8ca",
+                    fontSize: 10,
+                    color: "#91a99a",
                     letterSpacing: 1.5,
+                    fontWeight: 700,
                   }}
                 >
                   YOUR CAREER PROFILE
                 </span>
-                <span style={{ fontSize: 10, color: "#53e6a2" }}>
+
+                <span
+                  style={{
+                    fontSize: 10,
+                    color: emerald,
+                    fontWeight: 700,
+                  }}
+                >
                   ● SYSTEM READY
                 </span>
               </div>
@@ -254,33 +280,33 @@ export default function Login() {
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  gap: 18,
+                  gap: 19,
                 }}
               >
                 <div
                   style={{
-                    width: 75,
-                    height: 75,
+                    width: 78,
+                    height: 78,
                     flexShrink: 0,
                     borderRadius: "50%",
                     display: "grid",
                     placeItems: "center",
                     background:
-                      "conic-gradient(#61d5ff 0deg 270deg,rgba(97,213,255,0.12) 270deg 360deg)",
-                    boxShadow: "0 0 30px rgba(85,200,255,0.13)",
+                      "conic-gradient(#00e6a0 0deg 270deg,rgba(0,230,160,0.12) 270deg 360deg)",
+                    boxShadow: "0 0 28px rgba(0,230,160,0.12)",
                   }}
                 >
                   <div
                     style={{
-                      width: 61,
-                      height: 61,
+                      width: 63,
+                      height: 63,
                       borderRadius: "50%",
-                      background: "#101b35",
+                      background: "#101b14",
                       display: "grid",
                       placeItems: "center",
-                      color: "#7bd8ff",
+                      color: "#70f5c2",
                       fontSize: 20,
-                      fontWeight: 800,
+                      fontWeight: 850,
                     }}
                   >
                     AI
@@ -288,18 +314,26 @@ export default function Login() {
                 </div>
 
                 <div>
-                  <div style={{ fontSize: 15, fontWeight: 700 }}>
+                  <div
+                    style={{
+                      fontSize: 15,
+                      fontWeight: 750,
+                      color: "#edfff4",
+                    }}
+                  >
                     Potential detected.
                   </div>
+
                   <div
                     style={{
                       fontSize: 12,
-                      color: "#8fa5c5",
-                      marginTop: 6,
-                      lineHeight: 1.6,
+                      color: "#91a99a",
+                      marginTop: 7,
+                      lineHeight: 1.7,
                     }}
                   >
-                    Discover where your abilities<br />
+                    Discover where your abilities
+                    <br />
                     can take you next.
                   </div>
                 </div>
@@ -308,8 +342,8 @@ export default function Login() {
               <div
                 style={{
                   height: 1,
-                  background: "rgba(150,180,230,0.13)",
-                  margin: "20px 0",
+                  background: "rgba(0,230,160,0.13)",
+                  margin: "22px 0",
                 }}
               />
 
@@ -328,18 +362,19 @@ export default function Login() {
                   <div key={number}>
                     <div
                       style={{
-                        color: "#6bd4ff",
+                        color: emerald,
                         fontSize: 11,
-                        fontWeight: 800,
+                        fontWeight: 850,
                       }}
                     >
                       {number}
                     </div>
+
                     <div
                       style={{
                         fontSize: 12,
-                        color: "#c3d1e7",
-                        marginTop: 5,
+                        color: "#c5d9ce",
+                        marginTop: 6,
                       }}
                     >
                       {title}
@@ -351,9 +386,10 @@ export default function Login() {
 
             <div
               style={{
-                fontSize: 11,
-                color: "#7389aa",
-                letterSpacing: 1,
+                fontSize: 10,
+                color: "#72877a",
+                letterSpacing: 1.4,
+                fontWeight: 700,
               }}
             >
               SKILL OS / CAREER INTELLIGENCE PLATFORM
@@ -361,25 +397,28 @@ export default function Login() {
           </section>
 
           {/* RIGHT: LOGIN / SIGNUP */}
+
           <section
             className="card"
             style={{
               borderRadius: 25,
-              padding: "clamp(25px, 4vw, 40px)",
+              padding: "clamp(26px, 4vw, 42px)",
               display: "flex",
               flexDirection: "column",
               justifyContent: "center",
-              border: "1px solid rgba(130,170,255,0.15)",
-              background: "rgba(12,18,36,0.88)",
+              border: "1px solid rgba(0,230,160,0.17)",
+              background:
+                "linear-gradient(155deg,rgba(17,27,20,0.98),rgba(9,15,11,0.98))",
+              boxShadow: "0 20px 65px rgba(0,0,0,0.22)",
             }}
           >
             <div
               style={{
-                color: "#70d5ff",
-                fontSize: 11,
-                fontWeight: 800,
+                color: "#70f5c2",
+                fontSize: 10,
+                fontWeight: 850,
                 letterSpacing: 2,
-                marginBottom: 16,
+                marginBottom: 17,
               }}
             >
               CGC UNIVERSITY · STUDENT PORTAL
@@ -388,8 +427,9 @@ export default function Login() {
             <h2
               style={{
                 fontSize: 32,
-                letterSpacing: -1,
-                margin: "0 0 10px",
+                letterSpacing: -1.2,
+                margin: "0 0 11px",
+                color: "#f2fff7",
               }}
             >
               {signup ? "Create your account." : "Welcome back."}
@@ -397,10 +437,10 @@ export default function Login() {
 
             <p
               style={{
-                color: "#91a2bf",
-                fontSize: 14,
-                lineHeight: 1.7,
-                marginBottom: 30,
+                color: mutedText,
+                fontSize: 13,
+                lineHeight: 1.8,
+                marginBottom: 31,
               }}
             >
               {signup
@@ -445,7 +485,9 @@ export default function Login() {
                       type="text"
                       required
                       value={registrationCode}
-                      onChange={(e) => setRegistrationCode(e.target.value)}
+                      onChange={(e) =>
+                        setRegistrationCode(e.target.value)
+                      }
                       placeholder="Enter your unique CGC code"
                     />
                   </label>
@@ -486,12 +528,18 @@ export default function Login() {
                 style={{
                   width: "100%",
                   marginTop: 8,
-                  padding: "15px",
+                  padding: "16px",
                   borderRadius: 12,
-                  fontSize: 14,
-                  fontWeight: 800,
-                  letterSpacing: 0.5,
+                  fontSize: 13,
+                  fontWeight: 850,
+                  letterSpacing: 0.7,
                   opacity: loading ? 0.7 : 1,
+                  background:
+                    "linear-gradient(110deg,#00b87d,#00e6a0)",
+                  color: "#03140c",
+                  border: "1px solid rgba(0,230,160,0.4)",
+                  boxShadow: "0 8px 25px rgba(0,230,160,0.12)",
+                  cursor: loading ? "not-allowed" : "pointer",
                 }}
               >
                 {loading
@@ -507,13 +555,13 @@ export default function Login() {
                 role="status"
                 style={{
                   marginTop: 20,
-                  padding: 13,
+                  padding: 14,
                   borderRadius: 12,
-                  background: "rgba(85,200,255,0.08)",
-                  border: "1px solid rgba(85,200,255,0.2)",
-                  color: "#a9ddff",
-                  fontSize: 13,
-                  lineHeight: 1.6,
+                  background: "rgba(0,230,160,0.07)",
+                  border: "1px solid rgba(0,230,160,0.2)",
+                  color: "#a4f5d1",
+                  fontSize: 12,
+                  lineHeight: 1.7,
                 }}
               >
                 {msg}
@@ -523,13 +571,18 @@ export default function Login() {
             <div
               style={{
                 height: 1,
-                background: "rgba(150,180,230,0.13)",
-                margin: "27px 0 20px",
+                background: "rgba(0,230,160,0.13)",
+                margin: "28px 0 21px",
               }}
             />
 
             <div style={{ textAlign: "center" }}>
-              <p style={{ color: "#879ab8", fontSize: 13 }}>
+              <p
+                style={{
+                  color: mutedText,
+                  fontSize: 12,
+                }}
+              >
                 {signup
                   ? "Already have an account?"
                   : "New to the platform?"}
@@ -544,11 +597,12 @@ export default function Login() {
                 style={{
                   background: "transparent",
                   border: "none",
-                  color: "#71d4ff",
-                  fontSize: 14,
-                  fontWeight: 800,
+                  color: "#70f5c2",
+                  fontSize: 12,
+                  fontWeight: 850,
+                  letterSpacing: 0.4,
                   cursor: "pointer",
-                  padding: "8px 10px",
+                  padding: "9px 10px",
                 }}
               >
                 {signup
@@ -559,11 +613,12 @@ export default function Login() {
 
             <div
               style={{
-                marginTop: 28,
+                marginTop: 29,
                 textAlign: "center",
-                color: "#667b9d",
-                fontSize: 11,
-                lineHeight: 1.7,
+                color: "#718579",
+                fontSize: 10,
+                lineHeight: 1.9,
+                letterSpacing: 0.5,
               }}
             >
               SECURE STUDENT ACCESS
