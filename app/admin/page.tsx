@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
@@ -222,7 +223,9 @@ export default function Admin() {
         <div className="eyebrow">Administration</div>
         <h1>Admin access required</h1>
         <div className="card">
-          <p className="muted">{error || "You are not authorised to view this page."}</p>
+          <p className="muted">
+            {error || "You are not authorised to view this page."}
+          </p>
           <a className="btn" href="/login">Go to login</a>
         </div>
       </Frame>
@@ -233,7 +236,14 @@ export default function Admin() {
     <Frame>
       <div className="eyebrow">Administration · Overview</div>
 
-      <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          gap: 12,
+          flexWrap: "wrap",
+        }}
+      >
         <div>
           <h1>Admin Dashboard</h1>
           <p className="muted">
@@ -241,9 +251,19 @@ export default function Admin() {
           </p>
         </div>
 
-        <button className="btn" onClick={refreshData} disabled={refreshing}>
-          {refreshing ? "Refreshing..." : "Refresh data"}
-        </button>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+          <a className="btn" href="/admin/careers-new">
+            Manage Careers
+          </a>
+
+          <button
+            className="btn"
+            onClick={refreshData}
+            disabled={refreshing}
+          >
+            {refreshing ? "Refreshing..." : "Refresh data"}
+          </button>
+        </div>
       </div>
 
       {error && (
@@ -321,9 +341,17 @@ export default function Admin() {
           ) : (
             skillGaps.slice(0, 8).map((skill) => (
               <div key={skill.name} style={{ marginTop: 14 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    gap: 12,
+                  }}
+                >
                   <strong>{skill.name}</strong>
-                  <span className="muted">{skill.average.toFixed(1)} / 5</span>
+                  <span className="muted">
+                    {skill.average.toFixed(1)} / 5
+                  </span>
                 </div>
 
                 <div
@@ -381,7 +409,9 @@ export default function Admin() {
           >
             <option value="All">All degrees</option>
             {degrees.map((degree) => (
-              <option key={degree} value={degree}>{degree}</option>
+              <option key={degree} value={degree}>
+                {degree}
+              </option>
             ))}
           </select>
         </div>
@@ -391,7 +421,13 @@ export default function Admin() {
         </p>
 
         <div style={{ overflowX: "auto", marginTop: 12 }}>
-          <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 650 }}>
+          <table
+            style={{
+              width: "100%",
+              borderCollapse: "collapse",
+              minWidth: 650,
+            }}
+          >
             <thead>
               <tr>
                 <th style={{ textAlign: "left", padding: 10 }}>Student</th>
@@ -409,9 +445,14 @@ export default function Admin() {
                 );
 
                 return (
-                  <tr key={student.id} style={{ borderTop: "1px solid var(--border)" }}>
+                  <tr
+                    key={student.id}
+                    style={{ borderTop: "1px solid var(--border)" }}
+                  >
                     <td style={{ padding: 10 }}>
-                      <strong>{student.full_name || "Not available"}</strong>
+                      <strong>
+                        {student.full_name || "Not available"}
+                      </strong>
                       <div className="muted" style={{ fontSize: 12 }}>
                         {student.email || "No email"}
                       </div>
@@ -466,7 +507,8 @@ export default function Admin() {
             >
               <strong>{student.full_name || "Not available"}</strong>
               <p className="muted" style={{ fontSize: 13 }}>
-                {student.email || "No email"} · {student.roll_number || "No roll number"}
+                {student.email || "No email"} ·{" "}
+                {student.roll_number || "No roll number"}
               </p>
             </div>
           ))
@@ -479,4 +521,6 @@ export default function Admin() {
       </p>
     </Frame>
   );
+}
+
 }
