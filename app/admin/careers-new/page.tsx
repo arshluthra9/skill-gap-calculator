@@ -47,6 +47,11 @@ export default function CareerManagementPage() {
   const [editingSkillId, setEditingSkillId] = useState<string | null>(null);
   const [savingRequirement, setSavingRequirement] = useState(false);
 
+  // Global Skill Management
+  const [globalSkillName, setGlobalSkillName] = useState("");
+  const [editingGlobalSkillId, setEditingGlobalSkillId] = useState<string | null>(null);
+  const [savingGlobalSkill, setSavingGlobalSkill] = useState(false);
+
   async function loadData(showLoading = true) {
     if (!supabase) {
       setMessage("Supabase is not configured.");
@@ -345,6 +350,122 @@ export default function CareerManagementPage() {
     }
   }
 
+  // Add or rename a skill in the global skills table
+  function resetGlobalSkillForm() {
+    setGlobalSkillName("");
+    setEditingGlobalSkillId(null);
+  }
+
+  function editGlobalSkill(skill: Skill) {
+    setEditingGlobalSkillId(skill.id);
+    setGlobalSkillName(skill.name);
+    setMessage("");
+  }
+
+  async function saveGlobalSkill(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    if (!supabase || !globalSkillName.trim()) {
+      setMessage("Please enter a skill name.");
+      return;
+    }
+
+    const cleanName = globalSkillName.trim();
+
+    const duplicate = skills.some(
+      (skill) =>
+        skill.name.trim().toLowerCase() === cleanName.toLowerCase() &&
+        skill.id !== editingGlobalSkillId
+    );
+
+    if (duplicate) {
+      setMessage("A skill with this name already exists.");
+      return;
+    }
+
+    setSavingGlobalSkill(true);
+    setMessage("");
+
+    const result = editingGlobalSkillId
+      ? await supabase
+          .from("skills")
+          .update({ name: cleanName })
+          .eq("id", editingGlobalSkillId)
+      : await supabase.from("skills").insert({ name: cleanName });
+
+    if (result.error) {
+      setMessage("Could not save skill: " + result.error.message);
+    } else {
+      setMessage(
+        editingGlobalSkillId
+          ? "Skill name updated successfully!"
+          : "New skill added successfully!"
+      );
+
+      resetGlobalSkillForm();
+      await loadData(false);
+    }
+
+    setSavingGlobalSkill(false);
+  }
+
+  // A skill cannot be deleted while career requirements or student ratings use it.
+  async function deleteGlobalSkill(skill: Skill) {
+    if (!supabase) return;
+
+    const confirmed = window.confirm(
+      `Are you sure you want to delete "${skill.name}"? This is only possible if it is not linked to any career or student rating.`
+    );
+
+    if (!confirmed) return;
+
+    setMessage("");
+
+    const [careerUsage, studentUsage] = await Promise.all([
+      supabase
+        .from("career_skill_requirements")
+        .select("skill_id", { count: "exact", head: true })
+        .eq("skill_id", skill.id),
+
+      supabase
+        .from("student_skill_ratings")
+        .select("skill_id", { count: "exact", head: true })
+        .eq("skill_id", skill.id),
+    ]);
+
+    if (careerUsage.error || studentUsage.error) {
+      setMessage(
+        "Could not check where this skill is being used. " +
+          (careerUsage.error?.message || studentUsage.error?.message || "")
+      );
+      return;
+    }
+
+    if ((careerUsage.count || 0) > 0 || (studentUsage.count || 0) > 0) {
+      setMessage(
+        `"${skill.name}" is currently being used by careers or student ratings. Remove those links first before deleting it.`
+      );
+      return;
+    }
+
+    const { error } = await supabase
+      .from("skills")
+      .delete()
+      .eq("id", skill.id);
+
+    if (error) {
+      setMessage("Could not delete skill: " + error.message);
+    } else {
+      setMessage(`"${skill.name}" deleted successfully!`);
+
+      if (editingGlobalSkillId === skill.id) {
+        resetGlobalSkillForm();
+      }
+
+      await loadData(false);
+    }
+  }
+
   const selectedCareer = careers.find(
     (career) => career.id === selectedCareerId
   );
@@ -400,7 +521,7 @@ export default function CareerManagementPage() {
             </p>
             <h1 className="mt-2 text-3xl font-bold">Career Management</h1>
             <p className="mt-2 text-gray-400">
-              Manage careers and the skills required for each role.
+              Manage careers, global skills and the skills required for each role.
             </p>
           </div>
 
@@ -689,6 +810,121 @@ export default function CareerManagementPage() {
               Add a career role before managing its skill requirements.
             </p>
           )}
+        </section>
+
+        {/* GLOBAL SKILL MANAGEMENT */}
+        <section className="rounded-2xl border border-white/10 bg-white/5 p-6">
+          <div className="mb-5">
+            <p className="text-sm font-semibold uppercase tracking-widest text-blue-400">
+              Skill Library
+            </p>
+            <h2 className="mt-2 text-xl font-bold">Global Skill Management</h2>
+            <p className="mt-2 text-sm text-gray-400">
+              Add new skills or rename existing skills used across the platform.
+            </p>
+          </div>
+
+          <form
+            onSubmit={saveGlobalSkill}
+            className="mb-6 rounded-xl border border-white/10 p-5"
+          >
+            <h3 className="mb-4 font-semibold">
+              {editingGlobalSkillId ? "Rename Skill" : "Add New Skill"}
+            </h3>
+
+            <label className="mb-2 block text-sm text-gray-300">
+              Skill Name
+            </label>
+
+            <input
+              value={globalSkillName}
+              onChange={(e) => setGlobalSkillName(e.target.value)}
+              placeholder="e.g. Digital Marketing"
+              required
+              className="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 outline-none focus:border-blue-500"
+            />
+
+            <div className="mt-4 flex flex-wrap gap-3">
+              <button
+                type="submit"
+                disabled={savingGlobalSkill}
+                className="rounded-xl bg-blue-600 px-6 py-3 font-semibold hover:bg-blue-500 disabled:opacity-50"
+              >
+                {savingGlobalSkill
+                  ? "Saving..."
+                  : editingGlobalSkillId
+                  ? "Update Skill"
+                  : "Add Skill"}
+              </button>
+
+              {editingGlobalSkillId && (
+                <button
+                  type="button"
+                  onClick={resetGlobalSkillForm}
+                  className="rounded-xl border border-gray-600 px-6 py-3 hover:bg-white/10"
+                >
+                  Cancel
+                </button>
+              )}
+            </div>
+          </form>
+
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <h3 className="font-semibold">All Available Skills</h3>
+            <span className="rounded-full bg-blue-500/15 px-3 py-1 text-sm text-blue-300">
+              {skills.length} skills
+            </span>
+          </div>
+
+          {skills.length === 0 ? (
+            <p className="rounded-xl border border-white/10 p-5 text-sm text-gray-400">
+              No skills found. Add your first skill above.
+            </p>
+          ) : (
+            <div className="grid gap-3 md:grid-cols-2">
+              {skills.map((skill) => (
+                <article
+                  key={skill.id}
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-black/20 p-4"
+                >
+                  <div>
+                    <h4 className="font-semibold">{skill.name}</h4>
+                    <p className="mt-1 text-xs text-gray-500">
+                      {
+                        requirements.filter(
+                          (requirement) => requirement.skill_id === skill.id
+                        ).length
+                      }{" "}
+                      career link(s)
+                    </p>
+                  </div>
+
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => editGlobalSkill(skill)}
+                      className="rounded-lg border border-blue-500/40 px-3 py-2 text-sm text-blue-300 hover:bg-blue-500/10"
+                    >
+                      Rename
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => deleteGlobalSkill(skill)}
+                      className="rounded-lg border border-red-500/40 px-3 py-2 text-sm text-red-300 hover:bg-red-500/10"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+
+          <p className="mt-5 text-xs text-gray-500">
+            Safety: Skills linked to career requirements or student ratings
+            cannot be deleted. Renaming a skill keeps its existing links.
+          </p>
         </section>
 
         <section>
