@@ -1,6 +1,8 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 import { Frame } from "@/components/Frame";
 import { supabase } from "@/lib/supabase";
 
@@ -46,6 +48,14 @@ const tasks = [
   "Review your work and update your skill rating.",
 ];
 
+const panel: CSSProperties = {
+  background:
+    "linear-gradient(145deg, rgba(20,30,55,.88), rgba(10,15,30,.94))",
+  border: "1px solid rgba(115,150,210,.17)",
+  borderRadius: 20,
+  padding: 22,
+};
+
 export default function Roadmap() {
   const [days, setDays] = useState<RoadmapDay[]>([]);
   const [loading, setLoading] = useState(true);
@@ -80,7 +90,6 @@ export default function Roadmap() {
 
       const userId = userData.user.id;
 
-      // Load an existing roadmap first.
       const { data: existing, error: existingError } =
         await supabase
           .from("roadmaps")
@@ -102,7 +111,6 @@ export default function Roadmap() {
         return;
       }
 
-      // Find the student's latest completed assessment.
       const { data: assessment, error: assessmentError } =
         await supabase
           .from("assessments")
@@ -126,7 +134,6 @@ export default function Roadmap() {
       const ratings =
         (assessment.answers as Record<string, any>)?.ratings || {};
 
-      // Load available skills.
       const { data: skills, error: skillsError } =
         await supabase
           .from("skills")
@@ -134,7 +141,6 @@ export default function Roadmap() {
 
       if (skillsError) throw skillsError;
 
-      // Load career skill requirements.
       const { data: requirements, error: requirementsError } =
         await supabase
           .from("career_skill_requirements")
@@ -193,7 +199,6 @@ export default function Roadmap() {
 
       setCareer(targetCareer);
 
-      // Identify skills that need improvement.
       const priorities = (skills || [])
         .map((skill: { id: string; name: string }) => ({
           name: skill.name,
@@ -207,7 +212,6 @@ export default function Roadmap() {
         ? priorities
         : [{ name: "Practical project work", rating: 3 }];
 
-      // Generate 30 days of learning activities.
       const generatedDays: RoadmapDay[] = Array.from(
         { length: 30 },
         (_, index) => {
@@ -238,7 +242,6 @@ export default function Roadmap() {
         created_at: new Date().toISOString(),
       };
 
-      // Save the generated roadmap.
       const { data: saved, error: saveError } =
         await supabase
           .from("roadmaps")
@@ -314,137 +317,578 @@ export default function Roadmap() {
     ? Math.round((completed / days.length) * 100)
     : 0;
 
+  const currentDay =
+    days.find((day) => !day.completed)?.day || 30;
+
+  const currentWeek = Math.min(
+    Math.floor((currentDay - 1) / 7),
+    3
+  );
+
   return (
     <Frame>
-      <div className="eyebrow">PERSONALISED LEARNING PLAN</div>
+      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
 
-      <h1>Your 30-day learning roadmap</h1>
+        {/* HERO */}
+        <section
+          style={{
+            position: "relative",
+            overflow: "hidden",
+            borderRadius: 25,
+            padding: "34px 28px",
+            background:
+              "radial-gradient(ellipse at 85% 15%, rgba(85,100,255,.27), transparent 42%), linear-gradient(120deg, #111d3c, #090d1d 75%)",
+            border: "1px solid rgba(113,150,255,.2)",
+            marginBottom: 23,
+          }}
+        >
+          <div
+            style={{
+              position: "absolute",
+              width: 240,
+              height: 240,
+              right: -45,
+              top: -90,
+              borderRadius: "50%",
+              border: "1px solid rgba(110,150,255,.17)",
+              boxShadow: "0 0 90px rgba(80,110,255,.13)",
+            }}
+          />
 
-      <p className="muted">
-        Build the skills you need, one day at a time.
-      </p>
-
-      {loading ? (
-        <div className="card" style={{ marginTop: 24 }}>
-          Creating your learning roadmap...
-        </div>
-      ) : (
-        <>
-          {message && (
-            <div className="card" style={{ marginTop: 24 }}>
-              {message}
+          <div style={{ position: "relative", zIndex: 1, maxWidth: 650 }}>
+            <div className="eyebrow">
+              SKILL OS / MISSION CONTROL
             </div>
-          )}
 
-          {days.length > 0 && (
-            <>
-              <div className="card" style={{ marginTop: 24 }}>
-                <div className="eyebrow">YOUR TARGET CAREER</div>
+            <h1
+              style={{
+                fontSize: "clamp(32px, 5vw, 48px)",
+                lineHeight: 1.08,
+                letterSpacing: "-1.8px",
+                margin: "16px 0",
+              }}
+            >
+              Your future isn't
+              <br />
+              random. It's a <span className="gradient">roadmap.</span>
+            </h1>
 
-                <h2>{career}</h2>
+            <p
+              className="muted"
+              style={{
+                fontSize: 15,
+                lineHeight: 1.8,
+                maxWidth: 520,
+              }}
+            >
+              Thirty days. One career direction. A series of small
+              actions that move you closer to the professional
+              you want to become.
+            </p>
 
-                <p className="muted">
-                  {completed} of 30 days completed
-                </p>
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: 9,
+                marginTop: 21,
+              }}
+            >
+              <span className="pill">◈ 30-day plan</span>
+              <span className="pill">✦ Personalised activities</span>
+              <span className="pill">↗ Track your progress</span>
+            </div>
+          </div>
+        </section>
 
-                <div
+        {/* LOADING */}
+        {loading ? (
+          <div style={{ ...panel, textAlign: "center", padding: 45 }}>
+            <div style={{ fontSize: 30, marginBottom: 12 }}>◌</div>
+            <h3>Building your learning path...</h3>
+            <p className="muted">
+              Analysing your career direction and skill priorities.
+            </p>
+          </div>
+        ) : (
+          <>
+            {message && (
+              <div
+                style={{
+                  ...panel,
+                  marginBottom: 22,
+                  borderColor: "rgba(85,200,255,.3)",
+                  color: "#c9eaff",
+                  fontSize: 13,
+                }}
+              >
+                ✦ {message}
+              </div>
+            )}
+
+            {days.length > 0 && (
+              <>
+                {/* PROGRESS OVERVIEW */}
+                <section
                   style={{
-                    height: 10,
-                    background: "var(--line)",
-                    borderRadius: 20,
-                    overflow: "hidden",
-                    marginTop: 14,
+                    ...panel,
+                    marginBottom: 25,
+                    background:
+                      "linear-gradient(145deg, rgba(25,37,70,.94), rgba(10,15,30,.97))",
                   }}
                 >
                   <div
                     style={{
-                      width: `${progress}%`,
-                      height: "100%",
-                      background: "var(--accent)",
-                      borderRadius: 20,
-                      transition: "width 0.3s ease",
-                    }}
-                  />
-                </div>
-
-                <p style={{ marginTop: 10 }}>
-                  {progress}% completed
-                </p>
-
-                {saving && (
-                  <p className="muted">Saving your progress...</p>
-                )}
-              </div>
-
-              {weeklyTitles.map((weekTitle, week) => (
-                <section
-                  key={week}
-                  style={{ marginTop: 32 }}
-                >
-                  <div className="eyebrow">
-                    WEEK {week + 1}
-                  </div>
-
-                  <h2>{weekTitle}</h2>
-
-                  <div
-                    className="grid"
-                    style={{
-                      gridTemplateColumns:
-                        "repeat(auto-fit, minmax(220px, 1fr))",
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "flex-start",
+                      flexWrap: "wrap",
+                      gap: 15,
                     }}
                   >
-                    {days
-                      .filter(
-                        (day) =>
-                          day.day >= week * 7 + 1 &&
-                          day.day <=
-                            (week === 3 ? 30 : (week + 1) * 7)
-                      )
-                      .map((day) => (
+                    <div>
+                      <div className="eyebrow">
+                        YOUR TARGET CAREER
+                      </div>
+                      <h2
+                        style={{
+                          fontSize: 25,
+                          margin: "9px 0 5px",
+                        }}
+                      >
+                        {career}
+                      </h2>
+                      <p className="muted" style={{ fontSize: 13, margin: 0 }}>
+                        Your personalised development mission
+                      </p>
+                    </div>
+
+                    <div
+                      style={{
+                        textAlign: "center",
+                        minWidth: 85,
+                        padding: 13,
+                        borderRadius: 16,
+                        background: "rgba(90,120,255,.1)",
+                        border: "1px solid rgba(110,145,255,.2)",
+                      }}
+                    >
+                      <div
+                        style={{
+                          fontSize: 27,
+                          fontWeight: 800,
+                          color: "#79caff",
+                        }}
+                      >
+                        {progress}%
+                      </div>
+                      <div
+                        style={{
+                          color: "#91a5c8",
+                          fontSize: 10,
+                          letterSpacing: ".8px",
+                        }}
+                      >
+                        COMPLETE
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    style={{
+                      height: 11,
+                      background: "rgba(130,155,200,.13)",
+                      borderRadius: 20,
+                      overflow: "hidden",
+                      marginTop: 24,
+                    }}
+                  >
+                    <div
+                      style={{
+                        width: `${progress}%`,
+                        height: "100%",
+                        background:
+                          "linear-gradient(90deg, #397dff, #8a6aff)",
+                        borderRadius: 20,
+                        transition: "width .3s ease",
+                      }}
+                    />
+                  </div>
+
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      flexWrap: "wrap",
+                      gap: 10,
+                      marginTop: 12,
+                    }}
+                  >
+                    <span className="muted" style={{ fontSize: 12 }}>
+                      {completed} of {days.length} days completed
+                    </span>
+                    <span className="muted" style={{ fontSize: 12 }}>
+                      {days.length - completed} days remaining
+                    </span>
+                  </div>
+
+                  <div
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: "repeat(auto-fit, minmax(125px, 1fr))",
+                      gap: 10,
+                      marginTop: 20,
+                    }}
+                  >
+                    {[
+                      { label: "TOTAL DAYS", value: days.length },
+                      { label: "COMPLETED", value: completed },
+                      { label: "REMAINING", value: days.length - completed },
+                    ].map((item) => (
+                      <div
+                        key={item.label}
+                        style={{
+                          padding: 14,
+                          borderRadius: 13,
+                          background: "rgba(120,150,210,.07)",
+                          border: "1px solid rgba(120,150,210,.1)",
+                        }}
+                      >
+                        <div className="eyebrow">{item.label}</div>
                         <div
-                          className="card"
-                          key={day.day}
                           style={{
-                            opacity: day.completed ? 0.75 : 1,
+                            fontSize: 25,
+                            fontWeight: 750,
+                            marginTop: 7,
                           }}
                         >
-                          <label
+                          {item.value.toString().padStart(2, "0")}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {saving && (
+                    <p
+                      className="muted"
+                      style={{ fontSize: 12, marginTop: 15, marginBottom: 0 }}
+                    >
+                      ◌ Saving your progress...
+                    </p>
+                  )}
+                </section>
+
+                {/* WEEK NAVIGATION */}
+                <div style={{ marginBottom: 23 }}>
+                  <div className="eyebrow">YOUR LEARNING JOURNEY</div>
+                  <h2 style={{ fontSize: 24, margin: "7px 0 15px" }}>
+                    Four stages. Thirty days.
+                  </h2>
+
+                  <div
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: "repeat(auto-fit, minmax(145px, 1fr))",
+                      gap: 10,
+                    }}
+                  >
+                    {weeklyTitles.map((title, week) => {
+                      const weekDays = days.filter(
+                        (day) =>
+                          day.day >= week * 7 + 1 &&
+                          day.day <= (week === 3 ? 30 : (week + 1) * 7)
+                      );
+
+                      const weekCompleted = weekDays.filter(
+                        (day) => day.completed
+                      ).length;
+
+                      const weekFinished =
+                        weekDays.length > 0 &&
+                        weekCompleted === weekDays.length;
+
+                      return (
+                        <div
+                          key={week}
+                          style={{
+                            padding: 15,
+                            borderRadius: 15,
+                            border: week === currentWeek
+                              ? "1px solid rgba(95,160,255,.45)"
+                              : "1px solid rgba(120,150,210,.14)",
+                            background: week === currentWeek
+                              ? "rgba(65,110,220,.13)"
+                              : "rgba(120,150,210,.045)",
+                          }}
+                        >
+                          <div
                             style={{
                               display: "flex",
-                              gap: 12,
-                              alignItems: "flex-start",
-                              cursor: "pointer",
+                              justifyContent: "space-between",
+                              alignItems: "center",
                             }}
                           >
-                            <input
-                              type="checkbox"
-                              checked={day.completed}
-                              onChange={() => toggleDay(day.day)}
-                              style={{ marginTop: 5 }}
-                            />
-
-                            <span>
-                              <strong>{day.title}</strong>
-
-                              <p className="muted">
-                                {day.task}
-                              </p>
-
-                              <small className="muted">
-                                Skill: {day.skill}
-                              </small>
+                            <span className="eyebrow">
+                              WEEK {week + 1}
                             </span>
-                          </label>
+                            <span
+                              style={{
+                                color: weekFinished ? "#70e5b0" : "#91a5c8",
+                                fontSize: 12,
+                              }}
+                            >
+                              {weekFinished ? "✓" : `${weekCompleted}/${weekDays.length}`}
+                            </span>
+                          </div>
+
+                          <div
+                            style={{
+                              fontSize: 13,
+                              fontWeight: 700,
+                              marginTop: 10,
+                              lineHeight: 1.4,
+                            }}
+                          >
+                            {title}
+                          </div>
                         </div>
-                      ))}
+                      );
+                    })}
                   </div>
-                </section>
-              ))}
-            </>
-          )}
-        </>
-      )}
+                </div>
+
+                {/* WEEKLY ACTIVITIES */}
+                {weeklyTitles.map((weekTitle, week) => {
+                  const weekDays = days.filter(
+                    (day) =>
+                      day.day >= week * 7 + 1 &&
+                      day.day <= (week === 3 ? 30 : (week + 1) * 7)
+                  );
+
+                  const weekCompleted = weekDays.filter(
+                    (day) => day.completed
+                  ).length;
+
+                  const weekProgress = weekDays.length
+                    ? Math.round((weekCompleted / weekDays.length) * 100)
+                    : 0;
+
+                  return (
+                    <section
+                      key={week}
+                      style={{ marginTop: 34 }}
+                    >
+                      <div
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "flex-end",
+                          flexWrap: "wrap",
+                          gap: 12,
+                          marginBottom: 16,
+                        }}
+                      >
+                        <div>
+                          <div className="eyebrow">
+                            PHASE 0{week + 1} / WEEK {week + 1}
+                          </div>
+                          <h2 style={{ fontSize: 23, margin: "7px 0 0" }}>
+                            {weekTitle}
+                          </h2>
+                        </div>
+
+                        <div style={{ minWidth: 100 }}>
+                          <div
+                            className="muted"
+                            style={{
+                              fontSize: 11,
+                              textAlign: "right",
+                              marginBottom: 6,
+                            }}
+                          >
+                            {weekCompleted}/{weekDays.length} completed
+                          </div>
+                          <div
+                            style={{
+                              height: 5,
+                              background: "rgba(130,155,200,.13)",
+                              borderRadius: 10,
+                              overflow: "hidden",
+                            }}
+                          >
+                            <div
+                              style={{
+                                height: "100%",
+                                width: `${weekProgress}%`,
+                                background: "linear-gradient(90deg, #438bff, #8a6aff)",
+                                borderRadius: 10,
+                              }}
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div
+                        style={{
+                          display: "grid",
+                          gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+                          gap: 13,
+                        }}
+                      >
+                        {weekDays.map((day) => (
+                          <article
+                            key={day.day}
+                            style={{
+                              ...panel,
+                              padding: 18,
+                              opacity: day.completed ? 0.72 : 1,
+                              borderColor: day.completed
+                                ? "rgba(70,210,150,.2)"
+                                : "rgba(115,150,210,.17)",
+                              background: day.completed
+                                ? "linear-gradient(145deg, rgba(18,45,45,.65), rgba(10,18,30,.94))"
+                                : panel.background,
+                              transition: "all .2s ease",
+                            }}
+                          >
+                            <div
+                              style={{
+                                display: "flex",
+                                justifyContent: "space-between",
+                                alignItems: "center",
+                                gap: 8,
+                                marginBottom: 13,
+                              }}
+                            >
+                              <span className="eyebrow">
+                                DAY {String(day.day).padStart(2, "0")}
+                              </span>
+
+                              <span
+                                style={{
+                                  fontSize: 10,
+                                  borderRadius: 20,
+                                  padding: "5px 9px",
+                                  background: day.completed
+                                    ? "rgba(50,190,130,.13)"
+                                    : "rgba(100,135,210,.1)",
+                                  color: day.completed ? "#70e5b0" : "#9db1d5",
+                                  border: "1px solid rgba(120,150,210,.13)",
+                                }}
+                              >
+                                {day.completed ? "COMPLETED" : "IN PROGRESS"}
+                              </span>
+                            </div>
+
+                            <h3
+                              style={{
+                                fontSize: 16,
+                                lineHeight: 1.4,
+                                margin: "0 0 9px",
+                              }}
+                            >
+                              {day.title}
+                            </h3>
+
+                            <p
+                              className="muted"
+                              style={{
+                                fontSize: 12,
+                                lineHeight: 1.7,
+                                minHeight: 42,
+                                margin: "0 0 14px",
+                              }}
+                            >
+                              {day.task}
+                            </p>
+
+                            <div
+                              style={{
+                                display: "inline-flex",
+                                alignItems: "center",
+                                gap: 6,
+                                padding: "6px 10px",
+                                borderRadius: 20,
+                                background: "rgba(90,125,220,.1)",
+                                color: "#a9c5f5",
+                                fontSize: 11,
+                                marginBottom: 17,
+                              }}
+                            >
+                              ◈ {day.skill}
+                            </div>
+
+                            <label
+                              style={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: 10,
+                                paddingTop: 13,
+                                borderTop: "1px solid rgba(130,160,210,.13)",
+                                cursor: "pointer",
+                                fontSize: 12,
+                                color: day.completed ? "#70e5b0" : "#c4d1e8",
+                              }}
+                            >
+                              <input
+                                type="checkbox"
+                                checked={day.completed}
+                                disabled={saving}
+                                onChange={() => toggleDay(day.day)}
+                                style={{
+                                  width: 16,
+                                  height: 16,
+                                  accentColor: "#65a7ff",
+                                  cursor: saving ? "wait" : "pointer",
+                                }}
+                              />
+                              {day.completed
+                                ? "Mission completed"
+                                : "Mark mission complete"}
+                            </label>
+                          </article>
+                        ))}
+                      </div>
+                    </section>
+                  );
+                })}
+
+                {/* END NOTE */}
+                <div
+                  style={{
+                    ...panel,
+                    marginTop: 35,
+                    textAlign: "center",
+                    padding: 28,
+                    background:
+                      "radial-gradient(ellipse at center, rgba(75,100,220,.15), transparent 75%), rgba(12,18,35,.9)",
+                  }}
+                >
+                  <div style={{ fontSize: 28, marginBottom: 9 }}>✦</div>
+                  <h2 style={{ fontSize: 21, margin: "0 0 8px" }}>
+                    {progress === 100
+                      ? "Mission accomplished."
+                      : "Consistency beats intensity."}
+                  </h2>
+                  <p
+                    className="muted"
+                    style={{
+                      fontSize: 13,
+                      lineHeight: 1.7,
+                      maxWidth: 480,
+                      margin: "0 auto",
+                    }}
+                  >
+                    {progress === 100
+                      ? "You've completed all the activities in your 30-day learning roadmap. Keep building on what you've learned."
+                      : "You don't need to master everything in one day. Complete one activity at a time and keep moving forward."}
+                  </p>
+                </div>
+              </>
+            )}
+          </>
+        )}
+      </div>
     </Frame>
   );
 }
