@@ -1,4 +1,5 @@
 
+
 import { Frame } from "@/components/Frame";
 
 const steps = [
@@ -55,7 +56,7 @@ export default function How() {
               width: 260,
               height: 260,
               borderRadius: "50%",
-              background: "rgba(121, 102, 255, 0.15)",
+              background: "rgba(0, 230, 160, 0.13)",
               filter: "blur(90px)",
               right: -50,
               top: -100,
@@ -86,7 +87,14 @@ export default function How() {
             to building a clearer direction for your professional future.
           </p>
 
-          <div style={{ display: "flex", gap: 12, marginTop: 28 }}>
+          <div
+            style={{
+              display: "flex",
+              gap: 12,
+              marginTop: 28,
+              flexWrap: "wrap",
+            }}
+          >
             <span className="pill">04 STAGES</span>
             <span className="pill">0–5 SKILL SCALE</span>
             <span className="pill">30-DAY ROADMAP</span>
@@ -95,12 +103,13 @@ export default function How() {
 
         <section style={{ marginBottom: 35 }}>
           <div className="eyebrow">THE WORKFLOW</div>
+
           <h2 style={{ fontSize: 27, margin: "12px 0 25px" }}>
             Your journey, mapped out.
           </h2>
 
           <div style={{ display: "grid", gap: 16 }}>
-            {steps.map((step, index) => (
+            {steps.map((step) => (
               <div
                 key={step.number}
                 className="card"
@@ -112,13 +121,14 @@ export default function How() {
                   alignItems: "start",
                   position: "relative",
                   overflow: "hidden",
+                  borderColor: "rgba(0, 230, 160, 0.13)",
                 }}
               >
                 <div
                   style={{
                     fontSize: 30,
                     fontWeight: 800,
-                    color: index % 2 === 0 ? "#55c8ff" : "#9b8aff",
+                    color: "#00e6a0",
                   }}
                 >
                   {step.number}
@@ -143,7 +153,7 @@ export default function How() {
                       marginTop: 17,
                       fontSize: 10,
                       letterSpacing: 1.5,
-                      color: "#55c8ff",
+                      color: "#00e6a0",
                       fontWeight: 800,
                     }}
                   >
@@ -160,7 +170,8 @@ export default function How() {
           style={{
             padding: 28,
             background:
-              "linear-gradient(135deg, rgba(85,200,255,0.08), rgba(121,102,255,0.09))",
+              "linear-gradient(135deg, rgba(0,230,160,0.09), rgba(0,184,125,0.035))",
+            borderColor: "rgba(0, 230, 160, 0.2)",
           }}
         >
           <div className="eyebrow">THE END RESULT</div>
