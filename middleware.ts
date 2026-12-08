@@ -1,8 +1,15 @@
 
-import { createServerClient } from "@supabase/ssr";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function middleware(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+
+  // Allow students to access login and signup without a session.
+  if (pathname === "/login" || pathname === "/api/login") {
+    return NextResponse.next();
+  }
+
   let response = NextResponse.next({
     request,
   });
@@ -22,7 +29,14 @@ export async function middleware(request: NextRequest) {
         getAll() {
           return request.cookies.getAll();
         },
-        setAll(cookiesToSet) {
+
+        setAll(
+          cookiesToSet: {
+            name: string;
+            value: string;
+            options: CookieOptions;
+          }[]
+        ) {
           cookiesToSet.forEach(({ name, value }) => {
             request.cookies.set(name, value);
           });
@@ -41,14 +55,12 @@ export async function middleware(request: NextRequest) {
 
   const {
     data: { user },
+    error,
   } = await supabase.auth.getUser();
 
-  if (!user) {
+  if (error || !user) {
     const loginUrl = new URL("/login", request.url);
-    loginUrl.searchParams.set(
-      "next",
-      request.nextUrl.pathname
-    );
+    loginUrl.searchParams.set("next", pathname);
 
     return NextResponse.redirect(loginUrl);
   }
@@ -60,4 +72,6 @@ export const config = {
   matcher: [
     "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
+};
+
 };
