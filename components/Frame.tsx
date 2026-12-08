@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import Link from "next/link";
@@ -63,12 +62,7 @@ export function Frame({
           padding: "15px 4%",
         }}
       >
-        <div
-          style={{
-            maxWidth: 1500,
-            margin: "auto",
-          }}
-        >
+        <div style={{ maxWidth: 1500, margin: "auto" }}>
           <div
             style={{
               display: "flex",
@@ -94,8 +88,7 @@ export function Frame({
                   width: 43,
                   height: 43,
                   borderRadius: 14,
-                  background:
-                    "linear-gradient(135deg, #00a875, #00e6a0)",
+                  background: "linear-gradient(135deg, #00a875, #00e6a0)",
                   display: "grid",
                   placeItems: "center",
                   boxShadow: "0 0 28px rgba(0, 230, 160, 0.25)",
@@ -183,11 +176,12 @@ export function Frame({
                   const active = isActive(link.href);
 
                   return (
-                    <Link
+                    <a
                       key={link.href}
                       href={link.href}
                       aria-current={active ? "page" : undefined}
                       style={{
+                        display: "inline-block",
                         textDecoration: "none",
                         whiteSpace: "nowrap",
                         padding: "9px 12px",
@@ -205,10 +199,11 @@ export function Frame({
                         boxShadow: active
                           ? "0 0 18px rgba(0, 230, 160, 0.1)"
                           : "none",
+                        cursor: "pointer",
                       }}
                     >
                       {link.name}
-                    </Link>
+                    </a>
                   );
                 })}
               </div>
