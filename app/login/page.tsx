@@ -1,8 +1,7 @@
 
-
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FormEvent, CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
@@ -19,6 +18,39 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [msg, setMsg] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const [nextPath, setNextPath] = useState("/dashboard");
+  const [requestedSection, setRequestedSection] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const requestedPath = params.get("next");
+
+    const safePath =
+      requestedPath &&
+      requestedPath.startsWith("/") &&
+      !requestedPath.startsWith("//")
+        ? requestedPath
+        : "/dashboard";
+
+    setNextPath(safePath);
+
+    const sectionNames: Record<string, string> = {
+      "/": "Home",
+      "/about": "About",
+      "/how-it-works": "How It Works",
+      "/assessment": "Assessment",
+      "/results": "Results",
+      "/dashboard": "Dashboard",
+      "/careers": "Career Explorer",
+      "/courses": "Course Finder",
+      "/roadmap": "Learning Roadmap",
+      "/progress": "Progress Tracker",
+      "/admin": "Admin Dashboard",
+    };
+
+    setRequestedSection(sectionNames[safePath] || "this section");
+  }, []);
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -48,7 +80,7 @@ export default function Login() {
         if (error) throw error;
 
         if (data.session) {
-          router.push("/dashboard");
+          router.push(nextPath);
           router.refresh();
         } else {
           setMsg(
@@ -79,7 +111,7 @@ export default function Login() {
 
         if (error) throw error;
 
-        router.push("/dashboard");
+        router.push(nextPath);
         router.refresh();
       }
     } catch (error) {
@@ -447,6 +479,29 @@ export default function Login() {
                 ? "Set up your student identity and enter the SKILL OS universe."
                 : "Your career intelligence workspace is waiting for you."}
             </p>
+
+            {requestedSection && (
+              <div
+                style={{
+                  marginBottom: 24,
+                  padding: 15,
+                  borderRadius: 12,
+                  background: "rgba(0,230,160,0.07)",
+                  border: "1px solid rgba(0,230,160,0.25)",
+                  color: "#a4f5d1",
+                  fontSize: 12,
+                  lineHeight: 1.8,
+                }}
+              >
+                <strong style={{ color: "#70f5c2" }}>
+                  Student login required
+                </strong>
+                <br />
+                You tried to access{" "}
+                <strong>{requestedSection}</strong>. Please sign in with
+                your student account to continue.
+              </div>
+            )}
 
             <form onSubmit={submit}>
               {signup && (
