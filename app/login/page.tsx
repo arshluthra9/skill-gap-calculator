@@ -49,7 +49,11 @@ export default function Login() {
       "/admin": "Admin Dashboard",
     };
 
-    setRequestedSection(sectionNames[safePath] || "this section");
+    setRequestedSection(
+      requestedPath
+        ? sectionNames[safePath] || "this section"
+        : ""
+    );
   }, []);
 
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -154,285 +158,29 @@ export default function Login() {
     <Frame>
       <main
         style={{
-          maxWidth: 1120,
-          margin: "35px auto 75px",
+          maxWidth: 850,
+          margin: "20px auto 60px",
           padding: 20,
         }}
       >
         <div
           style={{
-            display: "grid",
-            gridTemplateColumns:
-              "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
-            gap: 24,
+            display: "flex",
+            flexDirection: "column",
+            gap: 22,
             alignItems: "stretch",
           }}
         >
-          {/* LEFT: BRAND EXPERIENCE */}
-
-          <section
-            style={{
-              position: "relative",
-              overflow: "hidden",
-              border: "1px solid rgba(0,230,160,0.2)",
-              borderRadius: 25,
-              padding: "clamp(28px, 4vw, 40px) 32px",
-              minHeight: 540,
-              background:
-                "radial-gradient(circle at 85% 12%, rgba(0,230,160,0.14), transparent 36%), radial-gradient(circle at 8% 90%, rgba(0,150,95,0.13), transparent 42%), linear-gradient(145deg,#101b14,#080d0a 75%)",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              boxShadow: "0 20px 65px rgba(0,0,0,0.2)",
-            }}
-          >
-            <div>
-              <div
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 9,
-                  padding: "9px 13px",
-                  border: "1px solid rgba(0,230,160,0.25)",
-                  borderRadius: 30,
-                  background: "rgba(0,230,160,0.07)",
-                  color: "#70f5c2",
-                  fontSize: 10,
-                  letterSpacing: 1.5,
-                  fontWeight: 800,
-                }}
-              >
-                <span
-                  style={{
-                    width: 7,
-                    height: 7,
-                    borderRadius: "50%",
-                    background: emerald,
-                    boxShadow: "0 0 13px rgba(0,230,160,0.9)",
-                  }}
-                />
-                STUDENT INTELLIGENCE SYSTEM
-              </div>
-
-              <div style={{ marginTop: 55 }}>
-                <div
-                  style={{
-                    fontSize: 11,
-                    color: "#8fa99a",
-                    letterSpacing: 2.5,
-                    fontWeight: 800,
-                    marginBottom: 17,
-                  }}
-                >
-                  YOUR NEXT CHAPTER STARTS HERE
-                </div>
-
-                <h1
-                  style={{
-                    fontSize: "clamp(40px, 5vw, 61px)",
-                    lineHeight: 1.04,
-                    letterSpacing: -2.8,
-                    margin: "0 0 22px",
-                    fontWeight: 850,
-                    color: "#f3fff8",
-                  }}
-                >
-                  Your future.
-                  <br />
-                  <span
-                    style={{
-                      background:
-                        "linear-gradient(90deg,#00e6a0,#8affc9)",
-                      WebkitBackgroundClip: "text",
-                      WebkitTextFillColor: "transparent",
-                    }}
-                  >
-                    Decoded.
-                  </span>
-                </h1>
-
-                <p
-                  style={{
-                    color: "#a9bdb1",
-                    fontSize: 14,
-                    lineHeight: 1.9,
-                    maxWidth: 390,
-                  }}
-                >
-                  One space to understand your strengths, discover career
-                  possibilities and build the skills your future demands.
-                </p>
-              </div>
-            </div>
-
-            {/* SYSTEM VISUAL */}
-
-            <div
-              style={{
-                position: "relative",
-                margin: "45px 0 30px",
-                padding: 21,
-                border: "1px solid rgba(0,230,160,0.16)",
-                borderRadius: 19,
-                background: "rgba(3,12,7,0.65)",
-                boxShadow: "inset 0 0 35px rgba(0,230,160,0.025)",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  marginBottom: 22,
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: 10,
-                    color: "#91a99a",
-                    letterSpacing: 1.5,
-                    fontWeight: 700,
-                  }}
-                >
-                  YOUR CAREER PROFILE
-                </span>
-
-                <span
-                  style={{
-                    fontSize: 10,
-                    color: emerald,
-                    fontWeight: 700,
-                  }}
-                >
-                  ● SYSTEM READY
-                </span>
-              </div>
-
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 19,
-                }}
-              >
-                <div
-                  style={{
-                    width: 78,
-                    height: 78,
-                    flexShrink: 0,
-                    borderRadius: "50%",
-                    display: "grid",
-                    placeItems: "center",
-                    background:
-                      "conic-gradient(#00e6a0 0deg 270deg,rgba(0,230,160,0.12) 270deg 360deg)",
-                    boxShadow: "0 0 28px rgba(0,230,160,0.12)",
-                  }}
-                >
-                  <div
-                    style={{
-                      width: 63,
-                      height: 63,
-                      borderRadius: "50%",
-                      background: "#101b14",
-                      display: "grid",
-                      placeItems: "center",
-                      color: "#70f5c2",
-                      fontSize: 20,
-                      fontWeight: 850,
-                    }}
-                  >
-                    AI
-                  </div>
-                </div>
-
-                <div>
-                  <div
-                    style={{
-                      fontSize: 15,
-                      fontWeight: 750,
-                      color: "#edfff4",
-                    }}
-                  >
-                    Potential detected.
-                  </div>
-
-                  <div
-                    style={{
-                      fontSize: 12,
-                      color: "#91a99a",
-                      marginTop: 7,
-                      lineHeight: 1.7,
-                    }}
-                  >
-                    Discover where your abilities
-                    <br />
-                    can take you next.
-                  </div>
-                </div>
-              </div>
-
-              <div
-                style={{
-                  height: 1,
-                  background: "rgba(0,230,160,0.13)",
-                  margin: "22px 0",
-                }}
-              />
-
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(3,1fr)",
-                  gap: 10,
-                }}
-              >
-                {[
-                  ["01", "Discover"],
-                  ["02", "Analyse"],
-                  ["03", "Improve"],
-                ].map(([number, title]) => (
-                  <div key={number}>
-                    <div
-                      style={{
-                        color: emerald,
-                        fontSize: 11,
-                        fontWeight: 850,
-                      }}
-                    >
-                      {number}
-                    </div>
-
-                    <div
-                      style={{
-                        fontSize: 12,
-                        color: "#c5d9ce",
-                        marginTop: 6,
-                      }}
-                    >
-                      {title}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div
-              style={{
-                fontSize: 10,
-                color: "#72877a",
-                letterSpacing: 1.4,
-                fontWeight: 700,
-              }}
-            >
-              SKILL OS / CAREER INTELLIGENCE PLATFORM
-            </div>
-          </section>
-
-          {/* RIGHT: LOGIN / SIGNUP */}
+          {/* LOGIN / SIGNUP FIRST */}
 
           <section
             className="card"
             style={{
+              order: 1,
+              width: "100%",
+              maxWidth: 620,
+              alignSelf: "center",
+              boxSizing: "border-box",
               borderRadius: 25,
               padding: "clamp(26px, 4vw, 42px)",
               display: "flex",
@@ -679,6 +427,267 @@ export default function Login() {
               SECURE STUDENT ACCESS
               <br />
               Your journey. Your skills. Your future.
+            </div>
+          </section>
+
+          {/* BRAND GRAPHICS BELOW LOGIN */}
+
+          <section
+            style={{
+              order: 2,
+              position: "relative",
+              overflow: "hidden",
+              border: "1px solid rgba(0,230,160,0.2)",
+              borderRadius: 25,
+              padding: "clamp(28px, 4vw, 40px) 32px",
+              minHeight: "auto",
+              background:
+                "radial-gradient(circle at 85% 12%, rgba(0,230,160,0.14), transparent 36%), radial-gradient(circle at 8% 90%, rgba(0,150,95,0.13), transparent 42%), linear-gradient(145deg,#101b14,#080d0a 75%)",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              boxShadow: "0 20px 65px rgba(0,0,0,0.2)",
+            }}
+          >
+            <div>
+              <div
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 9,
+                  padding: "9px 13px",
+                  border: "1px solid rgba(0,230,160,0.25)",
+                  borderRadius: 30,
+                  background: "rgba(0,230,160,0.07)",
+                  color: "#70f5c2",
+                  fontSize: 10,
+                  letterSpacing: 1.5,
+                  fontWeight: 800,
+                }}
+              >
+                <span
+                  style={{
+                    width: 7,
+                    height: 7,
+                    borderRadius: "50%",
+                    background: emerald,
+                    boxShadow: "0 0 13px rgba(0,230,160,0.9)",
+                  }}
+                />
+                STUDENT INTELLIGENCE SYSTEM
+              </div>
+
+              <div style={{ marginTop: 30 }}>
+                <div
+                  style={{
+                    fontSize: 11,
+                    color: "#8fa99a",
+                    letterSpacing: 2.5,
+                    fontWeight: 800,
+                    marginBottom: 17,
+                  }}
+                >
+                  YOUR NEXT CHAPTER STARTS HERE
+                </div>
+
+                <h1
+                  style={{
+                    fontSize: "clamp(40px, 5vw, 61px)",
+                    lineHeight: 1.04,
+                    letterSpacing: -2.8,
+                    margin: "0 0 22px",
+                    fontWeight: 850,
+                    color: "#f3fff8",
+                  }}
+                >
+                  Your future.
+                  <br />
+                  <span
+                    style={{
+                      background:
+                        "linear-gradient(90deg,#00e6a0,#8affc9)",
+                      WebkitBackgroundClip: "text",
+                      WebkitTextFillColor: "transparent",
+                    }}
+                  >
+                    Decoded.
+                  </span>
+                </h1>
+
+                <p
+                  style={{
+                    color: "#a9bdb1",
+                    fontSize: 14,
+                    lineHeight: 1.9,
+                    maxWidth: 390,
+                  }}
+                >
+                  One space to understand your strengths, discover career
+                  possibilities and build the skills your future demands.
+                </p>
+              </div>
+            </div>
+
+            {/* SYSTEM VISUAL */}
+
+            <div
+              style={{
+                position: "relative",
+                margin: "30px 0",
+                padding: 21,
+                border: "1px solid rgba(0,230,160,0.16)",
+                borderRadius: 19,
+                background: "rgba(3,12,7,0.65)",
+                boxShadow: "inset 0 0 35px rgba(0,230,160,0.025)",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  marginBottom: 22,
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: 10,
+                    color: "#91a99a",
+                    letterSpacing: 1.5,
+                    fontWeight: 700,
+                  }}
+                >
+                  YOUR CAREER PROFILE
+                </span>
+
+                <span
+                  style={{
+                    fontSize: 10,
+                    color: emerald,
+                    fontWeight: 700,
+                  }}
+                >
+                  ● SYSTEM READY
+                </span>
+              </div>
+
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 19,
+                }}
+              >
+                <div
+                  style={{
+                    width: 78,
+                    height: 78,
+                    flexShrink: 0,
+                    borderRadius: "50%",
+                    display: "grid",
+                    placeItems: "center",
+                    background:
+                      "conic-gradient(#00e6a0 0deg 270deg,rgba(0,230,160,0.12) 270deg 360deg)",
+                    boxShadow: "0 0 28px rgba(0,230,160,0.12)",
+                  }}
+                >
+                  <div
+                    style={{
+                      width: 63,
+                      height: 63,
+                      borderRadius: "50%",
+                      background: "#101b14",
+                      display: "grid",
+                      placeItems: "center",
+                      color: "#70f5c2",
+                      fontSize: 20,
+                      fontWeight: 850,
+                    }}
+                  >
+                    AI
+                  </div>
+                </div>
+
+                <div>
+                  <div
+                    style={{
+                      fontSize: 15,
+                      fontWeight: 750,
+                      color: "#edfff4",
+                    }}
+                  >
+                    Potential detected.
+                  </div>
+
+                  <div
+                    style={{
+                      fontSize: 12,
+                      color: "#91a99a",
+                      marginTop: 7,
+                      lineHeight: 1.7,
+                    }}
+                  >
+                    Discover where your abilities
+                    <br />
+                    can take you next.
+                  </div>
+                </div>
+              </div>
+
+              <div
+                style={{
+                  height: 1,
+                  background: "rgba(0,230,160,0.13)",
+                  margin: "22px 0",
+                }}
+              />
+
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(3,1fr)",
+                  gap: 10,
+                }}
+              >
+                {[
+                  ["01", "Discover"],
+                  ["02", "Analyse"],
+                  ["03", "Improve"],
+                ].map(([number, title]) => (
+                  <div key={number}>
+                    <div
+                      style={{
+                        color: emerald,
+                        fontSize: 11,
+                        fontWeight: 850,
+                      }}
+                    >
+                      {number}
+                    </div>
+
+                    <div
+                      style={{
+                        fontSize: 12,
+                        color: "#c5d9ce",
+                        marginTop: 6,
+                      }}
+                    >
+                      {title}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div
+              style={{
+                fontSize: 10,
+                color: "#72877a",
+                letterSpacing: 1.4,
+                fontWeight: 700,
+              }}
+            >
+              SKILL OS / CAREER INTELLIGENCE PLATFORM
             </div>
           </section>
         </div>
