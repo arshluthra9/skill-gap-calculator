@@ -6,6 +6,9 @@ export const metadata = {
   title: "Skill Gap Calculator | Career clarity, built around you",
   description:
     "A student-first skill assessment and career planning platform.",
+  verification: {
+    google: "MambgbW0AMKo62U4mOiaJYKoTcbfFlMcjIafSuQwNuk",
+  },
 };
 
 export default function RootLayout({
