@@ -1,5 +1,6 @@
 
 import "./globals.css";
+import { Intro } from "@/components/Intro";
 
 export const metadata = {
   title: "Skill Gap Calculator | Career clarity, built around you",
@@ -14,7 +15,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <Intro />
+        {children}
+      </body>
     </html>
   );
 }
