@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import { useEffect, useState, type FormEvent, type CSSProperties } from "react";
@@ -27,57 +26,69 @@ type Requirement = {
 };
 
 const panel: CSSProperties = {
-  background: "rgba(255,255,255,0.035)",
-  border: "1px solid rgba(255,255,255,0.09)",
+  background: "linear-gradient(145deg, rgba(17,29,23,0.96), rgba(10,18,14,0.96))",
+  border: "1px solid rgba(0,230,160,0.14)",
   borderRadius: 20,
   padding: 25,
+  boxShadow: "0 12px 40px rgba(0,0,0,0.16)",
 };
 
 const field: CSSProperties = {
   width: "100%",
-  background: "rgba(0,0,0,0.3)",
-  border: "1px solid rgba(255,255,255,0.12)",
+  background: "#0a110d",
+  border: "1px solid rgba(0,230,160,0.18)",
   borderRadius: 12,
   padding: "13px 15px",
-  color: "white",
+  color: "#effff7",
   outline: "none",
   fontSize: 14,
+  accentColor: "#00e6a0",
 };
 
 const primaryButton: CSSProperties = {
-  background: "linear-gradient(135deg,#168bd4,#6259dc)",
-  color: "white",
+  background: "linear-gradient(135deg,#00e6a0,#00a875)",
+  color: "#04130d",
   padding: "12px 19px",
   borderRadius: 11,
-  fontWeight: 700,
+  fontWeight: 800,
   fontSize: 13,
-  border: "none",
+  border: "1px solid rgba(0,230,160,0.35)",
   cursor: "pointer",
+  boxShadow: "0 5px 18px rgba(0,230,160,0.12)",
 };
 
 const secondaryButton: CSSProperties = {
-  background: "rgba(255,255,255,0.045)",
-  color: "#cbd5e1",
+  background: "rgba(0,230,160,0.055)",
+  color: "#c5f5df",
   padding: "10px 14px",
   borderRadius: 10,
-  border: "1px solid rgba(255,255,255,0.12)",
+  border: "1px solid rgba(0,230,160,0.18)",
   cursor: "pointer",
   fontSize: 12,
-  fontWeight: 600,
+  fontWeight: 650,
 };
 
 const dangerButton: CSSProperties = {
   ...secondaryButton,
-  color: "#fb8585",
-  borderColor: "rgba(248,113,113,0.3)",
+  color: "#ff929e",
+  borderColor: "rgba(255,110,130,0.28)",
+  background: "rgba(255,110,130,0.06)",
 };
 
 const labelStyle: CSSProperties = {
   display: "block",
-  color: "#a8b3c7",
-  fontSize: 12,
-  fontWeight: 600,
+  color: "#a8cabb",
+  fontSize: 11,
+  fontWeight: 750,
+  letterSpacing: "0.07em",
   marginBottom: 9,
+};
+
+const innerPanel: CSSProperties = {
+  padding: 20,
+  borderRadius: 14,
+  background: "rgba(0,0,0,0.2)",
+  border: "1px solid rgba(0,230,160,0.1)",
 };
 
 export default function CareerManagementPage() {
@@ -508,6 +519,7 @@ export default function CareerManagementPage() {
             position: "relative",
             overflow: "hidden",
             marginBottom: 25,
+            border: "1px solid rgba(0,230,160,0.18)",
           }}
         >
           <div
@@ -516,7 +528,7 @@ export default function CareerManagementPage() {
               width: 300,
               height: 300,
               borderRadius: "50%",
-              background: "rgba(85,200,255,0.12)",
+              background: "rgba(0,230,160,0.13)",
               filter: "blur(90px)",
               right: -80,
               top: -130,
@@ -555,9 +567,9 @@ export default function CareerManagementPage() {
             { label: "GLOBAL SKILLS", value: skills.length, detail: "Central skill library" },
             { label: "SKILL CONNECTIONS", value: requirements.length, detail: "Career requirements" },
           ].map((item) => (
-            <div className="card" key={item.label} style={{ padding: 20 }}>
+            <div className="card" key={item.label} style={{ padding: 20, borderColor: "rgba(0,230,160,0.13)" }}>
               <div className="eyebrow">{item.label}</div>
-              <div style={{ fontSize: 32, fontWeight: 800, margin: "12px 0 4px" }}>
+              <div style={{ fontSize: 32, fontWeight: 800, margin: "12px 0 4px", color: "#eafff4" }}>
                 {item.value}
               </div>
               <p className="muted" style={{ fontSize: 12 }}>{item.detail}</p>
@@ -572,14 +584,14 @@ export default function CareerManagementPage() {
               marginBottom: 22,
               padding: "14px 17px",
               borderRadius: 12,
-              border: "1px solid rgba(85,200,255,0.25)",
-              background: "rgba(85,200,255,0.07)",
-              color: "#b9e8ff",
+              border: "1px solid rgba(0,230,160,0.24)",
+              background: "rgba(0,230,160,0.07)",
+              color: "#baf5da",
               fontSize: 13,
               lineHeight: 1.6,
             }}
           >
-            <strong style={{ marginRight: 8 }}>SYSTEM MESSAGE</strong>
+            <strong style={{ marginRight: 8, color: "#00e6a0" }}>SYSTEM MESSAGE</strong>
             {message}
           </div>
         )}
@@ -677,12 +689,12 @@ export default function CareerManagementPage() {
                   marginTop: 20,
                   padding: 18,
                   borderRadius: 14,
-                  background: "rgba(85,200,255,0.06)",
-                  border: "1px solid rgba(85,200,255,0.17)",
+                  background: "rgba(0,230,160,0.055)",
+                  border: "1px solid rgba(0,230,160,0.18)",
                 }}
               >
                 <div className="eyebrow">ACTIVE CAREER PROFILE</div>
-                <h3 style={{ fontSize: 19, marginTop: 8 }}>{selectedCareer.title}</h3>
+                <h3 style={{ fontSize: 19, marginTop: 8, color: "#eafff4" }}>{selectedCareer.title}</h3>
                 <p className="muted" style={{ fontSize: 12, marginTop: 5 }}>
                   {selectedRequirements.length} skill requirement(s) configured
                 </p>
@@ -690,7 +702,7 @@ export default function CareerManagementPage() {
 
               <form
                 onSubmit={saveRequirement}
-                style={{ ...panel, marginTop: 20, background: "rgba(0,0,0,0.14)" }}
+                style={{ ...innerPanel, marginTop: 20 }}
               >
                 <h3 style={{ fontSize: 17, marginBottom: 18 }}>
                   {editingSkillId ? "Edit Skill Requirement" : "Add Required Skill"}
@@ -785,8 +797,8 @@ export default function CareerManagementPage() {
                         style={{
                           padding: 16,
                           borderRadius: 13,
-                          border: "1px solid rgba(255,255,255,0.09)",
-                          background: "rgba(0,0,0,0.16)",
+                          border: "1px solid rgba(0,230,160,0.12)",
+                          background: "rgba(0,0,0,0.2)",
                           display: "flex",
                           flexWrap: "wrap",
                           justifyContent: "space-between",
@@ -834,7 +846,7 @@ export default function CareerManagementPage() {
 
           <form
             onSubmit={saveGlobalSkill}
-            style={{ padding: 20, borderRadius: 14, background: "rgba(0,0,0,0.16)", border: "1px solid rgba(255,255,255,0.08)" }}
+            style={innerPanel}
           >
             <h3 style={{ fontSize: 16, marginBottom: 15 }}>
               {editingGlobalSkillId ? "Rename Skill" : "Add New Skill"}
@@ -879,9 +891,9 @@ export default function CareerManagementPage() {
                   key={skill.id}
                   style={{
                     padding: 15,
-                    border: "1px solid rgba(255,255,255,0.09)",
+                    border: "1px solid rgba(0,230,160,0.12)",
                     borderRadius: 13,
-                    background: "rgba(0,0,0,0.16)",
+                    background: "rgba(0,0,0,0.2)",
                   }}
                 >
                   <h4 style={{ fontWeight: 700 }}>{skill.name}</h4>
@@ -929,7 +941,7 @@ export default function CareerManagementPage() {
                 ).length;
 
                 return (
-                  <article key={career.id} className="card" style={{ padding: 21 }}>
+                  <article key={career.id} className="card" style={{ padding: 21, borderColor: "rgba(0,230,160,0.13)" }}>
                     <div className="eyebrow">CAREER PROFILE</div>
                     <h3 style={{ fontSize: 19, fontWeight: 750, margin: "10px 0" }}>
                       {career.title}
@@ -963,7 +975,7 @@ export default function CareerManagementPage() {
                       }}
                     >
                       <span className="muted" style={{ fontSize: 12 }}>Skill requirements</span>
-                      <strong style={{ color: "#55c8ff" }}>{requirementCount}</strong>
+                      <strong style={{ color: "#00e6a0" }}>{requirementCount}</strong>
                     </div>
 
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 17 }}>
@@ -975,7 +987,7 @@ export default function CareerManagementPage() {
                           setMessage("");
                           window.scrollTo({ top: 0, behavior: "smooth" });
                         }}
-                        style={{ ...secondaryButton, color: "#77d8ff", borderColor: "rgba(85,200,255,0.3)" }}
+                        style={secondaryButton}
                       >
                         Manage Skills
                       </button>
