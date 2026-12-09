@@ -236,6 +236,7 @@ export default function Assessment() {
         setStep(next);
         setErrors({});
         setMsg("");
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
     } catch {
       setMsg("Unable to save your progress. Please try again.");
@@ -268,6 +269,7 @@ export default function Assessment() {
     setStep((old) => Math.max(0, old - 1));
     setErrors({});
     setMsg("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   const panelStyle: CSSProperties = {
@@ -275,9 +277,10 @@ export default function Assessment() {
     borderRadius: 22,
     background:
       "linear-gradient(145deg,rgba(0,230,160,0.045),#111b14 45%,#0b110d)",
-    padding: "clamp(20px, 4vw, 34px)",
+    padding: "clamp(18px, 4vw, 34px)",
     boxShadow:
       "0 15px 45px rgba(0,0,0,0.18), inset 0 1px 0 rgba(0,230,160,0.07)",
+    minWidth: 0,
   };
 
   const labelStyle: CSSProperties = {
@@ -304,157 +307,52 @@ export default function Assessment() {
 
   return (
     <Frame>
-      <main
-        style={{
-          maxWidth: 1050,
-          margin: "35px auto 70px",
-          padding: "16px",
-        }}
-      >
+      <main className="assessment-page">
         {/* PAGE IDENTITY */}
-
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            gap: 24,
-            flexWrap: "wrap",
-            marginBottom: 30,
-          }}
-        >
-          <div style={{ flex: "1 1 390px" }}>
-            <div
-              style={{
-                color: "#70f5c2",
-                fontSize: 10,
-                fontWeight: 850,
-                letterSpacing: 2,
-                marginBottom: 13,
-              }}
-            >
+        <div className="assessment-heading">
+          <div className="heading-copy">
+            <div className="section-label">
               SKILL OS / INTELLIGENCE LAB
             </div>
 
-            <h1
-              style={{
-                fontSize: "clamp(30px, 5vw, 45px)",
-                letterSpacing: -1.8,
-                margin: "0 0 12px",
-                color: "#f2fff7",
-              }}
-            >
+            <h1 className="main-heading">
               Discover your{" "}
-              <span
-                style={{
-                  background: "linear-gradient(90deg,#00e6a0,#8affc9)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                }}
-              >
-                potential.
-              </span>
+              <span className="gradient-text">potential.</span>
             </h1>
 
-            <p
-              style={{
-                color: muted,
-                fontSize: 14,
-                lineHeight: 1.8,
-                maxWidth: 620,
-                margin: 0,
-              }}
-            >
+            <p className="intro-text">
               Complete your personal skill assessment. We'll use your
               responses to help identify your strengths and career
               development areas.
             </p>
           </div>
 
-          {/* COMPACT MODULE IDENTITY */}
+          <div className="diagnostic-card">
+            <div className="diagnostic-label">DIAGNOSTIC INDEX</div>
 
-          <div
-            style={{
-              flex: "0 0 180px",
-              padding: "17px",
-              borderRadius: 15,
-              background: "rgba(0,230,160,0.045)",
-              border: "1px solid rgba(0,230,160,0.17)",
-              position: "relative",
-              overflow: "hidden",
-            }}
-          >
-            <div
-              style={{
-                position: "absolute",
-                left: 0,
-                top: 0,
-                bottom: 0,
-                width: 3,
-                background: emerald,
-              }}
-            />
-
-            <div
-              style={{
-                color: "#82998b",
-                fontSize: 9,
-                letterSpacing: 1.5,
-                fontWeight: 800,
-              }}
-            >
-              DIAGNOSTIC INDEX
-            </div>
-
-            <div
-              style={{
-                color: "#f0fff6",
-                fontSize: 25,
-                fontWeight: 850,
-                letterSpacing: -1,
-                margin: "8px 0 12px",
-              }}
-            >
+            <div className="diagnostic-number">
               0{step + 1}
-              <span style={{ color: "#71877a", fontSize: 15 }}> / 06</span>
+              <span> / 06</span>
             </div>
 
-            <div style={{ display: "flex", gap: 4 }}>
+            <div className="progress-bars">
               {stages.map((item, index) => (
                 <div
                   key={item.icon}
-                  style={{
-                    height: 4,
-                    flex: 1,
-                    borderRadius: 5,
-                    background:
-                      index <= step
-                        ? emerald
-                        : "rgba(0,230,160,0.14)",
-                    boxShadow:
-                      index === step
-                        ? "0 0 9px rgba(0,230,160,0.45)"
-                        : "none",
-                  }}
+                  className={`progress-segment ${
+                    index <= step ? "filled" : ""
+                  }`}
                 />
               ))}
             </div>
 
-            <div
-              style={{
-                color: "#82998b",
-                fontSize: 9,
-                marginTop: 10,
-                letterSpacing: 1,
-              }}
-            >
+            <div className="progress-caption">
               {Math.round(progress)}% COMPLETE
             </div>
           </div>
         </div>
 
         {/* SIX-STAGE TRACKER */}
-
         <section
           style={{
             ...panelStyle,
@@ -462,61 +360,23 @@ export default function Assessment() {
             padding: "22px clamp(15px, 3vw, 28px)",
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: 12,
-              flexWrap: "wrap",
-              marginBottom: 20,
-            }}
-          >
+          <div className="tracker-heading">
             <div>
-              <div
-                style={{
-                  fontSize: 10,
-                  color: "#70f5c2",
-                  letterSpacing: 1.6,
-                  fontWeight: 850,
-                }}
-              >
+              <div className="section-label">
                 YOUR ASSESSMENT PATH
               </div>
 
-              <div
-                style={{
-                  fontSize: 15,
-                  fontWeight: 750,
-                  marginTop: 5,
-                  color: "#f0fff6",
-                }}
-              >
+              <div className="tracker-current">
                 {stage.title}
               </div>
             </div>
 
-            <div
-              style={{
-                fontSize: 10,
-                color: "#91a69a",
-                padding: "7px 11px",
-                border: "1px solid rgba(0,230,160,0.15)",
-                borderRadius: 8,
-                letterSpacing: 0.7,
-              }}
-            >
+            <div className="module-label">
               MODULE {String(step + 1).padStart(2, "0")} OF 06
             </div>
           </div>
 
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-              gap: 9,
-            }}
-          >
+          <div className="stage-grid">
             {stages.map((item, index) => {
               const active = index === step;
               const completed = index < step;
@@ -524,54 +384,15 @@ export default function Assessment() {
               return (
                 <div
                   key={item.title}
-                  style={{
-                    minWidth: 0,
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 10,
-                    padding: "11px 10px",
-                    borderRadius: 11,
-                    border: active
-                      ? "1px solid rgba(0,230,160,0.5)"
-                      : "1px solid rgba(0,230,160,0.09)",
-                    background: active
-                      ? "rgba(0,230,160,0.10)"
-                      : completed
-                        ? "rgba(0,230,160,0.045)"
-                        : "rgba(0,0,0,0.10)",
-                    transition: "all 0.2s ease",
-                  }}
+                  className={`stage-item ${
+                    active ? "active" : ""
+                  } ${completed ? "completed" : ""}`}
                 >
-                  <div
-                    style={{
-                      width: 29,
-                      height: 29,
-                      flexShrink: 0,
-                      display: "grid",
-                      placeItems: "center",
-                      borderRadius: 9,
-                      fontSize: 10,
-                      fontWeight: 900,
-                      color: active || completed ? "#03140c" : "#819387",
-                      background:
-                        active || completed
-                          ? "linear-gradient(135deg,#00b87d,#00e6a0)"
-                          : "rgba(0,230,160,0.07)",
-                    }}
-                  >
+                  <div className="stage-number">
                     {completed ? "✓" : item.icon}
                   </div>
 
-                  <div
-                    style={{
-                      minWidth: 0,
-                      fontSize: 10,
-                      lineHeight: 1.4,
-                      color: active ? "#70f5c2" : "#91a69a",
-                      fontWeight: active ? 800 : 550,
-                      overflowWrap: "anywhere",
-                    }}
-                  >
+                  <div className="stage-name">
                     {item.title}
                   </div>
                 </div>
@@ -581,7 +402,6 @@ export default function Assessment() {
         </section>
 
         {/* CURRENT STAGE PANEL */}
-
         <section
           style={{
             ...panelStyle,
@@ -591,106 +411,34 @@ export default function Assessment() {
               "0 15px 45px rgba(0,0,0,0.2), 0 0 24px rgba(0,230,160,0.035)",
           }}
         >
-          {/* DISTINCT STAGE HEADER */}
-
-          <div
-            style={{
-              padding: "25px clamp(20px, 4vw, 34px)",
-              background:
-                "linear-gradient(100deg,rgba(0,230,160,0.09),rgba(0,230,160,0.015) 75%)",
-              borderBottom: "1px solid rgba(0,230,160,0.13)",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: 15,
-              flexWrap: "wrap",
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 15,
-              }}
-            >
-              <div
-                style={{
-                  width: 52,
-                  height: 52,
-                  flexShrink: 0,
-                  display: "grid",
-                  placeItems: "center",
-                  borderRadius: 15,
-                  background: "linear-gradient(135deg,#00b87d,#00e6a0)",
-                  color: "#03140c",
-                  fontSize: 16,
-                  fontWeight: 900,
-                  boxShadow: "0 0 25px rgba(0,230,160,0.15)",
-                }}
-              >
+          <div className="current-stage-header">
+            <div className="current-stage-title">
+              <div className="current-stage-number">
                 {stage.icon}
               </div>
 
               <div>
-                <div
-                  style={{
-                    color: "#70f5c2",
-                    fontSize: 9,
-                    fontWeight: 850,
-                    letterSpacing: 1.7,
-                    marginBottom: 6,
-                  }}
-                >
+                <div className="section-label small-label">
                   CURRENT MODULE / {String(step + 1).padStart(2, "0")}
                 </div>
 
-                <h2
-                  style={{
-                    margin: 0,
-                    fontSize: "clamp(21px, 3vw, 28px)",
-                    letterSpacing: -0.7,
-                    color: "#f2fff7",
-                  }}
-                >
+                <h2 className="stage-heading">
                   {stage.title}
                 </h2>
               </div>
             </div>
 
-            <div
-              style={{
-                color: "#70f5c2",
-                fontSize: 10,
-                fontWeight: 800,
-                letterSpacing: 1,
-                border: "1px solid rgba(0,230,160,0.2)",
-                padding: "9px 12px",
-                borderRadius: 9,
-                background: "rgba(0,230,160,0.05)",
-              }}
-            >
+            <div className="step-label">
               STEP {String(step + 1).padStart(2, "0")} / 06
             </div>
           </div>
 
-          {/* STAGE CONTENT */}
-
-          <div style={{ padding: "25px clamp(20px, 4vw, 34px) 30px" }}>
-            <p
-              style={{
-                color: muted,
-                fontSize: 13,
-                lineHeight: 1.7,
-                margin: "0 0 25px",
-                paddingLeft: 13,
-                borderLeft: "2px solid rgba(0,230,160,0.4)",
-              }}
-            >
+          <div className="stage-content">
+            <p className="stage-subtitle">
               {stage.subtitle}
             </p>
 
             {/* TEXT FIELDS */}
-
             {stage.fields?.map(([key, label], index) => (
               <label
                 key={key}
@@ -700,14 +448,7 @@ export default function Assessment() {
                   marginBottom: 23,
                 }}
               >
-                <span
-                  style={{
-                    color: "#82998b",
-                    fontSize: 9,
-                    letterSpacing: 1,
-                    marginRight: 8,
-                  }}
-                >
+                <span className="field-number">
                   FIELD 0{index + 1}
                 </span>
 
@@ -733,14 +474,7 @@ export default function Assessment() {
                 />
 
                 {errors[key] && (
-                  <small
-                    style={{
-                      display: "block",
-                      color: "#ff8295",
-                      marginTop: 7,
-                      fontWeight: 500,
-                    }}
-                  >
+                  <small className="error-text">
                     {errors[key]}
                   </small>
                 )}
@@ -748,54 +482,22 @@ export default function Assessment() {
             ))}
 
             {/* SKILL RATINGS */}
-
             {stage.skills && (
               <div>
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    gap: 10,
-                    flexWrap: "wrap",
-                    marginBottom: 14,
-                  }}
-                >
-                  <div
-                    style={{
-                      color: "#70f5c2",
-                      fontSize: 10,
-                      letterSpacing: 1.5,
-                      fontWeight: 850,
-                    }}
-                  >
+                <div className="rating-heading">
+                  <div className="section-label">
                     SKILL CALIBRATION
                   </div>
 
-                  <div
-                    style={{
-                      color: "#82998b",
-                      fontSize: 10,
-                    }}
-                  >
+                  <div className="rating-instruction">
                     RATE EACH SKILL FROM 0–5
                   </div>
                 </div>
 
-                <div
-                  style={{
-                    padding: 14,
-                    borderRadius: 13,
-                    background: "rgba(0,230,160,0.055)",
-                    border: "1px solid rgba(0,230,160,0.14)",
-                    marginBottom: 20,
-                    color: "#a8c9b7",
-                    fontSize: 12,
-                    lineHeight: 1.7,
-                  }}
-                >
-                  Rate yourself honestly. There are no right or wrong answers.
-                  Your ratings help us understand your current skill level.
+                <div className="rating-help">
+                  Rate yourself honestly. There are no right or wrong
+                  answers. Your ratings help us understand your current
+                  skill level.
                 </div>
 
                 {stage.skills.map((skill, index) => {
@@ -805,40 +507,23 @@ export default function Assessment() {
                   return (
                     <div
                       key={skill}
+                      className="skill-rating"
                       style={{
-                        padding: "18px 0",
                         borderBottom:
                           index === stage.skills!.length - 1
                             ? "none"
                             : "1px solid rgba(0,230,160,0.1)",
                       }}
                     >
-                      <div
-                        style={{
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "center",
-                          gap: 10,
-                          flexWrap: "wrap",
-                          marginBottom: 13,
-                        }}
-                      >
-                        <div
-                          style={{
-                            fontSize: 14,
-                            fontWeight: 700,
-                            color: "#e5f5eb",
-                          }}
-                        >
+                      <div className="skill-rating-heading">
+                        <div className="skill-name">
                           {skill}
                         </div>
 
                         <div
-                          style={{
-                            fontSize: 11,
-                            color:
-                              selected !== undefined ? "#70f5c2" : "#82958a",
-                          }}
+                          className={`selected-rating ${
+                            selected !== undefined ? "selected" : ""
+                          }`}
                         >
                           {selected !== undefined
                             ? ratingLabels[selected]
@@ -846,13 +531,7 @@ export default function Assessment() {
                         </div>
                       </div>
 
-                      <div
-                        style={{
-                          display: "grid",
-                          gridTemplateColumns: "repeat(6, minmax(0, 1fr))",
-                          gap: 8,
-                        }}
-                      >
+                      <div className="rating-buttons">
                         {ratingLabels.map((ratingLabel, rating) => {
                           const active = selected === rating;
 
@@ -875,25 +554,9 @@ export default function Assessment() {
 
                                 setMsg("");
                               }}
-                              style={{
-                                minWidth: 0,
-                                padding: "11px 3px",
-                                borderRadius: 11,
-                                border: active
-                                  ? "1px solid #00e6a0"
-                                  : "1px solid rgba(0,230,160,0.15)",
-                                background: active
-                                  ? "linear-gradient(135deg,rgba(0,230,160,0.2),rgba(0,184,125,0.14))"
-                                  : "rgba(0,230,160,0.035)",
-                                color: active ? "#70f5c2" : "#a1b6a8",
-                                cursor: "pointer",
-                                fontSize: 16,
-                                fontWeight: 800,
-                                boxShadow: active
-                                  ? "0 0 15px rgba(0,230,160,0.1)"
-                                  : "none",
-                                transition: "all 0.15s ease",
-                              }}
+                              className={`rating-button ${
+                                active ? "rating-active" : ""
+                              }`}
                             >
                               {rating}
                             </button>
@@ -902,13 +565,7 @@ export default function Assessment() {
                       </div>
 
                       {error && (
-                        <small
-                          style={{
-                            display: "block",
-                            color: "#ff8295",
-                            marginTop: 9,
-                          }}
-                        >
+                        <small className="error-text">
                           {error}
                         </small>
                       )}
@@ -916,17 +573,7 @@ export default function Assessment() {
                   );
                 })}
 
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    gap: 8,
-                    flexWrap: "wrap",
-                    marginTop: 13,
-                    color: "#81958a",
-                    fontSize: 10,
-                  }}
-                >
+                <div className="rating-scale">
                   <span>0 · No experience</span>
                   <span>5 · Strong / can teach</span>
                 </div>
@@ -934,24 +581,9 @@ export default function Assessment() {
             )}
 
             {/* ACTIONS */}
+            <div className="action-divider" />
 
-            <div
-              style={{
-                height: 1,
-                background: "rgba(0,230,160,0.13)",
-                margin: "28px 0 22px",
-              }}
-            />
-
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                gap: 12,
-                flexWrap: "wrap",
-              }}
-            >
+            <div className="assessment-actions">
               <button
                 className="btn secondary"
                 type="button"
@@ -992,37 +624,544 @@ export default function Assessment() {
             </div>
 
             {msg && (
-              <div
-                role="status"
-                style={{
-                  marginTop: 20,
-                  padding: 13,
-                  borderRadius: 12,
-                  background: "rgba(0,230,160,0.06)",
-                  border: "1px solid rgba(0,230,160,0.17)",
-                  color: "#a4f5d1",
-                  fontSize: 13,
-                  lineHeight: 1.6,
-                }}
-              >
+              <div className="status-message" role="status">
                 {msg}
               </div>
             )}
           </div>
         </section>
 
-        <div
-          style={{
-            textAlign: "center",
-            color: "#718579",
-            fontSize: 10,
-            marginTop: 20,
-            letterSpacing: 0.8,
-          }}
-        >
+        <div className="assessment-footer-note">
           YOUR ANSWERS HELP BUILD YOUR PERSONAL CAREER ROADMAP
         </div>
       </main>
+
+      <style jsx>{`
+        .assessment-page {
+          width: 100%;
+          max-width: 1050px;
+          box-sizing: border-box;
+          margin: 35px auto 70px;
+          padding: 16px;
+          min-width: 0;
+        }
+
+        .assessment-heading {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 24px;
+          flex-wrap: wrap;
+          margin-bottom: 30px;
+        }
+
+        .heading-copy {
+          flex: 1 1 390px;
+          min-width: 0;
+        }
+
+        .section-label {
+          color: #70f5c2;
+          font-size: 10px;
+          font-weight: 850;
+          letter-spacing: 2px;
+          margin-bottom: 13px;
+        }
+
+        .main-heading {
+          font-size: clamp(30px, 5vw, 45px);
+          letter-spacing: -1.8px;
+          line-height: 1.12;
+          margin: 0 0 12px;
+          color: #f2fff7;
+        }
+
+        .gradient-text {
+          background: linear-gradient(90deg, #00e6a0, #8affc9);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+        }
+
+        .intro-text {
+          color: ${muted};
+          font-size: 14px;
+          line-height: 1.8;
+          max-width: 620px;
+          margin: 0;
+        }
+
+        .diagnostic-card {
+          flex: 0 1 220px;
+          min-width: 0;
+          box-sizing: border-box;
+          padding: 19px;
+          border-radius: 17px;
+          background: rgba(0, 230, 160, 0.045);
+          border: 1px solid rgba(0, 230, 160, 0.17);
+          position: relative;
+          overflow: hidden;
+        }
+
+        .diagnostic-card:before {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 0;
+          bottom: 0;
+          width: 4px;
+          background: ${emerald};
+        }
+
+        .diagnostic-label {
+          color: #82998b;
+          font-size: 9px;
+          letter-spacing: 1.5px;
+          font-weight: 800;
+        }
+
+        .diagnostic-number {
+          color: #f0fff6;
+          font-size: 27px;
+          font-weight: 850;
+          margin: 9px 0 13px;
+        }
+
+        .diagnostic-number span {
+          color: #71877a;
+          font-size: 15px;
+        }
+
+        .progress-bars {
+          display: flex;
+          gap: 5px;
+        }
+
+        .progress-segment {
+          height: 5px;
+          flex: 1;
+          border-radius: 5px;
+          background: rgba(0, 230, 160, 0.14);
+        }
+
+        .progress-segment.filled {
+          background: ${emerald};
+        }
+
+        .progress-caption {
+          color: #82998b;
+          font-size: 9px;
+          margin-top: 11px;
+          letter-spacing: 1px;
+        }
+
+        .tracker-heading {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 12px;
+          flex-wrap: wrap;
+          margin-bottom: 20px;
+        }
+
+        .tracker-heading .section-label {
+          margin-bottom: 0;
+          letter-spacing: 1.6px;
+        }
+
+        .tracker-current {
+          font-size: 17px;
+          font-weight: 750;
+          margin-top: 7px;
+          color: #f0fff6;
+        }
+
+        .module-label {
+          font-size: 10px;
+          color: #91a69a;
+          padding: 9px 12px;
+          border: 1px solid rgba(0, 230, 160, 0.15);
+          border-radius: 8px;
+          letter-spacing: 0.7px;
+          white-space: nowrap;
+        }
+
+        .stage-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 10px;
+        }
+
+        .stage-item {
+          min-width: 0;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 12px;
+          border-radius: 12px;
+          border: 1px solid rgba(0, 230, 160, 0.09);
+          background: rgba(0, 0, 0, 0.1);
+          transition: all 0.2s ease;
+        }
+
+        .stage-item.active {
+          border-color: rgba(0, 230, 160, 0.5);
+          background: rgba(0, 230, 160, 0.1);
+        }
+
+        .stage-item.completed {
+          background: rgba(0, 230, 160, 0.045);
+        }
+
+        .stage-number {
+          width: 31px;
+          height: 31px;
+          flex: 0 0 31px;
+          display: grid;
+          place-items: center;
+          border-radius: 9px;
+          font-size: 10px;
+          font-weight: 900;
+          color: #819387;
+          background: rgba(0, 230, 160, 0.07);
+        }
+
+        .stage-item.active .stage-number,
+        .stage-item.completed .stage-number {
+          color: #03140c;
+          background: linear-gradient(135deg, #00b87d, #00e6a0);
+        }
+
+        .stage-name {
+          min-width: 0;
+          color: #91a69a;
+          font-size: 12px;
+          line-height: 1.4;
+          font-weight: 600;
+          overflow-wrap: normal;
+          word-break: normal;
+        }
+
+        .stage-item.active .stage-name {
+          color: #70f5c2;
+          font-weight: 800;
+        }
+
+        .current-stage-header {
+          padding: 25px clamp(20px, 4vw, 34px);
+          background: linear-gradient(
+            100deg,
+            rgba(0, 230, 160, 0.09),
+            rgba(0, 230, 160, 0.015) 75%
+          );
+          border-bottom: 1px solid rgba(0, 230, 160, 0.13);
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 15px;
+          flex-wrap: wrap;
+        }
+
+        .current-stage-title {
+          display: flex;
+          align-items: center;
+          gap: 15px;
+          min-width: 0;
+        }
+
+        .current-stage-number {
+          width: 52px;
+          height: 52px;
+          flex: 0 0 52px;
+          display: grid;
+          place-items: center;
+          border-radius: 15px;
+          background: linear-gradient(135deg, #00b87d, #00e6a0);
+          color: #03140c;
+          font-size: 16px;
+          font-weight: 900;
+        }
+
+        .small-label {
+          font-size: 9px;
+          letter-spacing: 1.7px;
+          margin-bottom: 6px;
+        }
+
+        .stage-heading {
+          margin: 0;
+          font-size: clamp(21px, 3vw, 28px);
+          letter-spacing: -0.7px;
+          color: #f2fff7;
+        }
+
+        .step-label {
+          color: #70f5c2;
+          font-size: 10px;
+          font-weight: 800;
+          letter-spacing: 1px;
+          border: 1px solid rgba(0, 230, 160, 0.2);
+          padding: 9px 12px;
+          border-radius: 9px;
+          background: rgba(0, 230, 160, 0.05);
+          white-space: nowrap;
+        }
+
+        .stage-content {
+          padding: 25px clamp(20px, 4vw, 34px) 30px;
+          min-width: 0;
+        }
+
+        .stage-subtitle {
+          color: ${muted};
+          font-size: 13px;
+          line-height: 1.7;
+          margin: 0 0 25px;
+          padding-left: 13px;
+          border-left: 2px solid rgba(0, 230, 160, 0.4);
+        }
+
+        .field-number {
+          color: #82998b;
+          font-size: 9px;
+          letter-spacing: 1px;
+          margin-right: 8px;
+        }
+
+        .error-text {
+          display: block;
+          color: #ff8295;
+          margin-top: 8px;
+          font-weight: 500;
+        }
+
+        .rating-heading {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 10px;
+          flex-wrap: wrap;
+          margin-bottom: 14px;
+        }
+
+        .rating-heading .section-label {
+          margin-bottom: 0;
+          letter-spacing: 1.5px;
+        }
+
+        .rating-instruction {
+          color: #82998b;
+          font-size: 10px;
+        }
+
+        .rating-help {
+          padding: 14px;
+          border-radius: 13px;
+          background: rgba(0, 230, 160, 0.055);
+          border: 1px solid rgba(0, 230, 160, 0.14);
+          margin-bottom: 20px;
+          color: #a8c9b7;
+          font-size: 12px;
+          line-height: 1.7;
+        }
+
+        .skill-rating {
+          padding: 18px 0;
+        }
+
+        .skill-rating-heading {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 10px;
+          flex-wrap: wrap;
+          margin-bottom: 13px;
+        }
+
+        .skill-name {
+          font-size: 14px;
+          font-weight: 700;
+          color: #e5f5eb;
+        }
+
+        .selected-rating {
+          font-size: 11px;
+          color: #82958a;
+        }
+
+        .selected-rating.selected {
+          color: #70f5c2;
+        }
+
+        .rating-buttons {
+          display: grid;
+          grid-template-columns: repeat(6, minmax(0, 1fr));
+          gap: 8px;
+        }
+
+        .rating-button {
+          min-width: 0;
+          min-height: 44px;
+          padding: 10px 3px;
+          border-radius: 11px;
+          border: 1px solid rgba(0, 230, 160, 0.15);
+          background: rgba(0, 230, 160, 0.035);
+          color: #a1b6a8;
+          cursor: pointer;
+          font-size: 16px;
+          font-weight: 800;
+        }
+
+        .rating-button.rating-active {
+          border-color: #00e6a0;
+          background: linear-gradient(
+            135deg,
+            rgba(0, 230, 160, 0.2),
+            rgba(0, 184, 125, 0.14)
+          );
+          color: #70f5c2;
+          box-shadow: 0 0 15px rgba(0, 230, 160, 0.1);
+        }
+
+        .rating-scale {
+          display: flex;
+          justify-content: space-between;
+          gap: 8px;
+          flex-wrap: wrap;
+          margin-top: 13px;
+          color: #81958a;
+          font-size: 10px;
+        }
+
+        .action-divider {
+          height: 1px;
+          background: rgba(0, 230, 160, 0.13);
+          margin: 28px 0 22px;
+        }
+
+        .assessment-actions {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 12px;
+          flex-wrap: wrap;
+        }
+
+        .status-message {
+          margin-top: 20px;
+          padding: 13px;
+          border-radius: 12px;
+          background: rgba(0, 230, 160, 0.06);
+          border: 1px solid rgba(0, 230, 160, 0.17);
+          color: #a4f5d1;
+          font-size: 13px;
+          line-height: 1.6;
+        }
+
+        .assessment-footer-note {
+          text-align: center;
+          color: #718579;
+          font-size: 10px;
+          margin-top: 20px;
+          letter-spacing: 0.8px;
+        }
+
+        @media (max-width: 600px) {
+          .assessment-page {
+            margin-top: 18px;
+            padding: 10px;
+          }
+
+          .assessment-heading {
+            gap: 18px;
+            margin-bottom: 22px;
+          }
+
+          .heading-copy {
+            flex-basis: 100%;
+          }
+
+          .diagnostic-card {
+            flex: 1 1 100%;
+            max-width: 100%;
+          }
+
+          .stage-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px;
+          }
+
+          .stage-item {
+            padding: 12px 10px;
+            gap: 9px;
+          }
+
+          .stage-name {
+            font-size: 12px;
+            line-height: 1.4;
+          }
+
+          .current-stage-header {
+            padding: 21px 17px;
+          }
+
+          .stage-content {
+            padding: 22px 17px 25px;
+          }
+
+          .assessment-actions {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+
+          .assessment-actions button {
+            width: 100%;
+            min-height: 44px;
+            padding-left: 8px;
+            padding-right: 8px;
+            font-size: 12px;
+          }
+
+          .assessment-actions button:last-child {
+            grid-column: 1 / -1;
+          }
+
+          .rating-buttons {
+            gap: 6px;
+          }
+
+          .rating-button {
+            min-height: 43px;
+          }
+
+          .module-label {
+            font-size: 9px;
+          }
+        }
+
+        @media (max-width: 360px) {
+          .stage-grid {
+            grid-template-columns: 1fr;
+          }
+
+          .stage-item {
+            padding: 11px 12px;
+          }
+
+          .stage-name {
+            font-size: 13px;
+          }
+
+          .current-stage-number {
+            width: 44px;
+            height: 44px;
+            flex-basis: 44px;
+          }
+
+          .rating-buttons {
+            gap: 4px;
+          }
+        }
+      `}</style>
     </Frame>
   );
 }
