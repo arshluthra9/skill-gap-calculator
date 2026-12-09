@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import Link from "next/link";
@@ -6,21 +7,15 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 
-export function Frame({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export function Frame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [loggingOut, setLoggingOut] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleLogout = async () => {
     if (!supabase || loggingOut) return;
 
     setLoggingOut(true);
-
     const { error } = await supabase.auth.signOut();
 
     if (error) {
@@ -97,114 +92,31 @@ export function Frame({
 
   return (
     <>
-      <header
-        style={{
-          position: "sticky",
-          top: 0,
-          zIndex: 100,
-          background: "rgba(8, 13, 10, 0.96)",
-          backdropFilter: "blur(22px)",
-          WebkitBackdropFilter: "blur(22px)",
-          borderBottom: "1px solid rgba(0, 230, 160, 0.16)",
-          padding: "15px 4%",
-        }}
-      >
-        <div style={{ maxWidth: 1500, margin: "auto" }}>
+      <header className="frame-header">
+        <div className="frame-container">
           <div className="frame-top">
-            <Link
-              href="/"
-              onClick={() => setMobileMenuOpen(false)}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 12,
-                textDecoration: "none",
-                color: "#ffffff",
-                flexShrink: 0,
-              }}
-            >
-              <div
-                className="frame-logo"
-                style={{
-                  width: 43,
-                  height: 43,
-                  borderRadius: 14,
-                  background: "linear-gradient(135deg, #00a875, #00e6a0)",
-                  display: "grid",
-                  placeItems: "center",
-                  boxShadow: "0 0 28px rgba(0, 230, 160, 0.25)",
-                  fontSize: 19,
-                  fontWeight: 900,
-                  color: "#04140d",
-                }}
-              >
-                S
-              </div>
-
+            <Link href="/" className="frame-brand">
+              <div className="frame-logo">S</div>
               <div>
-                <div
-                  style={{
-                    fontSize: 18,
-                    fontWeight: 900,
-                    letterSpacing: 1.5,
-                  }}
-                >
-                  SKILL<span style={{ color: "#00e6a0" }}>OS</span>
+                <div className="frame-brand-name">
+                  SKILL<span>OS</span>
                 </div>
-
-                <div
-                  className="frame-tagline"
-                  style={{
-                    fontSize: 9,
-                    letterSpacing: 2.2,
-                    color: "#91a99b",
-                    marginTop: 3,
-                  }}
-                >
+                <div className="frame-tagline">
                   CAREER INTELLIGENCE SYSTEM
                 </div>
               </div>
             </Link>
 
             <div className="frame-actions">
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 8,
-                  color: "#a9c5b4",
-                  fontSize: 11,
-                  letterSpacing: 1.2,
-                  fontWeight: 700,
-                }}
-              >
-                <span
-                  style={{
-                    width: 7,
-                    height: 7,
-                    borderRadius: "50%",
-                    background: "#00e6a0",
-                    boxShadow: "0 0 12px #00e6a0",
-                  }}
-                />
+              <div className="frame-status">
+                <span className="status-dot" />
                 SYSTEM ONLINE
               </div>
 
               <button
                 onClick={handleLogout}
                 disabled={loggingOut}
-                style={{
-                  padding: "9px 15px",
-                  borderRadius: 9,
-                  border: "1px solid rgba(255, 100, 100, 0.35)",
-                  background: "rgba(255, 70, 70, 0.08)",
-                  color: "#ff9999",
-                  fontSize: 11,
-                  fontWeight: 800,
-                  letterSpacing: 1,
-                  cursor: loggingOut ? "wait" : "pointer",
-                  opacity: loggingOut ? 0.6 : 1,
-                }}
+                className="logout-button"
               >
                 {loggingOut ? "LOGGING OUT..." : "LOG OUT ↗"}
               </button>
@@ -212,29 +124,14 @@ export function Frame({
           </div>
 
           {/* Desktop navigation */}
-          <nav
-            className="desktop-navigation"
-            aria-label="Main navigation"
-          >
+          <nav className="desktop-navigation" aria-label="Main navigation">
             {groups.map((group) => (
-              <div
-                key={group.label}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 5,
-                  flexShrink: 0,
-                  paddingRight: 12,
-                  borderRight: "1px solid rgba(0, 230, 160, 0.16)",
-                }}
-              >
+              <div className="desktop-nav-group" key={group.label}>
                 {group.links.map((link) => (
                   <a
                     key={link.href}
                     href={link.href}
-                    aria-current={
-                      isActive(link.href) ? "page" : undefined
-                    }
+                    aria-current={isActive(link.href) ? "page" : undefined}
                     style={linkStyle(link.href)}
                   >
                     {link.name}
@@ -244,56 +141,30 @@ export function Frame({
             ))}
           </nav>
 
-          {/* Mobile menu button */}
-          <button
-            className="mobile-menu-button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-navigation"
-          >
-            <span>
-              {mobileMenuOpen ? "CLOSE MENU" : "OPEN NAVIGATION"}
-            </span>
-            <span className="menu-icon">
-              {mobileMenuOpen ? "−" : "+"}
-            </span>
-          </button>
+          {/* Always-visible mobile navigation */}
+          <nav className="mobile-navigation" aria-label="Main navigation">
+            {groups.map((group) => (
+              <div className="mobile-nav-group" key={group.label}>
+                <div className="mobile-nav-heading">{group.label}</div>
 
-          {/* Mobile navigation */}
-          {mobileMenuOpen && (
-            <nav
-              id="mobile-navigation"
-              className="mobile-navigation"
-              aria-label="Mobile navigation"
-            >
-              {groups.map((group) => (
-                <div key={group.label} className="mobile-nav-group">
-                  <div className="mobile-nav-heading">
-                    {group.label}
-                  </div>
-
-                  <div className="mobile-nav-links">
-                    {group.links.map((link) => (
-                      <a
-                        key={link.href}
-                        href={link.href}
-                        aria-current={
-                          isActive(link.href) ? "page" : undefined
-                        }
-                        onClick={() => setMobileMenuOpen(false)}
-                        style={linkStyle(link.href)}
-                      >
-                        {link.name}
-                        {isActive(link.href) && (
-                          <span className="active-indicator">●</span>
-                        )}
-                      </a>
-                    ))}
-                  </div>
+                <div className="mobile-nav-links">
+                  {group.links.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      aria-current={isActive(link.href) ? "page" : undefined}
+                      style={linkStyle(link.href)}
+                    >
+                      {link.name}
+                      {isActive(link.href) && (
+                        <span className="mobile-active-dot">●</span>
+                      )}
+                    </a>
+                  ))}
                 </div>
-              ))}
-            </nav>
-          )}
+              </div>
+            ))}
+          </nav>
         </div>
       </header>
 
@@ -355,14 +226,20 @@ export function Frame({
       </main>
 
       <style jsx global>{`
-        .desktop-navigation {
-          display: flex;
-          align-items: center;
-          gap: 9px;
-          margin-top: 17px;
-          overflow-x: auto;
-          padding-bottom: 3px;
-          scrollbar-width: thin;
+        .frame-header {
+          position: sticky;
+          top: 0;
+          z-index: 100;
+          background: rgba(8, 13, 10, 0.96);
+          backdrop-filter: blur(22px);
+          -webkit-backdrop-filter: blur(22px);
+          border-bottom: 1px solid rgba(0, 230, 160, 0.16);
+          padding: 15px 4%;
+        }
+
+        .frame-container {
+          max-width: 1500px;
+          margin: auto;
         }
 
         .frame-top {
@@ -373,6 +250,45 @@ export function Frame({
           flex-wrap: wrap;
         }
 
+        .frame-brand {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          text-decoration: none;
+          color: #fff;
+          flex-shrink: 0;
+        }
+
+        .frame-logo {
+          width: 43px;
+          height: 43px;
+          border-radius: 14px;
+          background: linear-gradient(135deg, #00a875, #00e6a0);
+          display: grid;
+          place-items: center;
+          box-shadow: 0 0 28px rgba(0, 230, 160, 0.25);
+          font-size: 19px;
+          font-weight: 900;
+          color: #04140d;
+        }
+
+        .frame-brand-name {
+          font-size: 18px;
+          font-weight: 900;
+          letter-spacing: 1.5px;
+        }
+
+        .frame-brand-name span {
+          color: #00e6a0;
+        }
+
+        .frame-tagline {
+          font-size: 9px;
+          letter-spacing: 2.2px;
+          color: #91a99b;
+          margin-top: 3px;
+        }
+
         .frame-actions {
           display: flex;
           align-items: center;
@@ -380,14 +296,62 @@ export function Frame({
           flex-wrap: wrap;
         }
 
-        .mobile-menu-button,
+        .frame-status {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          color: #a9c5b4;
+          font-size: 11px;
+          letter-spacing: 1.2px;
+          font-weight: 700;
+        }
+
+        .status-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: #00e6a0;
+          box-shadow: 0 0 12px #00e6a0;
+        }
+
+        .logout-button {
+          padding: 9px 15px;
+          border-radius: 9px;
+          border: 1px solid rgba(255, 100, 100, 0.35);
+          background: rgba(255, 70, 70, 0.08);
+          color: #ff9999;
+          font-size: 11px;
+          font-weight: 800;
+          letter-spacing: 1px;
+          cursor: pointer;
+        }
+
+        .desktop-navigation {
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          margin-top: 17px;
+          overflow-x: auto;
+          padding-bottom: 3px;
+          scrollbar-width: thin;
+        }
+
+        .desktop-nav-group {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+          flex-shrink: 0;
+          padding-right: 12px;
+          border-right: 1px solid rgba(0, 230, 160, 0.16);
+        }
+
         .mobile-navigation {
           display: none;
         }
 
         @media (max-width: 760px) {
           .frame-top {
-            gap: 15px;
+            gap: 14px;
           }
 
           .frame-actions {
@@ -396,105 +360,80 @@ export function Frame({
             gap: 10px;
           }
 
-          .frame-logo {
-            width: 43px !important;
-            height: 43px !important;
-          }
-
           .desktop-navigation {
             display: none;
           }
 
-          .mobile-menu-button {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-top: 16px;
-            padding: 13px 15px;
-            border: 1px solid rgba(0, 230, 160, 0.28);
-            border-radius: 11px;
-            background: rgba(0, 230, 160, 0.07);
-            color: #00e6a0;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            cursor: pointer;
-          }
-
-          .menu-icon {
-            font-size: 23px;
-            line-height: 14px;
-          }
-
           .mobile-navigation {
-            display: block;
-            margin-top: 12px;
-            padding: 15px;
-            border: 1px solid rgba(0, 230, 160, 0.2);
-            border-radius: 13px;
-            background: rgba(10, 22, 15, 0.98);
-            animation: mobileMenuAppear 0.2s ease-out;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 18px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(0, 230, 160, 0.13);
           }
 
           .mobile-nav-group {
-            padding: 8px 0 13px;
-          }
-
-          .mobile-nav-group + .mobile-nav-group {
-            border-top: 1px solid rgba(0, 230, 160, 0.12);
-            padding-top: 15px;
+            min-width: 0;
+            padding: 10px;
+            border: 1px solid rgba(0, 230, 160, 0.13);
+            border-radius: 11px;
+            background: rgba(0, 230, 160, 0.025);
           }
 
           .mobile-nav-heading {
-            margin-bottom: 9px;
             color: #00e6a0;
             font-size: 9px;
-            font-weight: 800;
-            letter-spacing: 2px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
           }
 
           .mobile-nav-links {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 7px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
           }
 
           .mobile-nav-links a {
             display: flex !important;
             align-items: center;
             justify-content: space-between;
-            min-width: 0;
-            padding: 12px 10px !important;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 8px !important;
             white-space: normal !important;
-            font-size: 12px !important;
+            font-size: 11px !important;
+            line-height: 1.4;
           }
 
-          .active-indicator {
+          .mobile-active-dot {
             color: #00e6a0;
             font-size: 7px;
             margin-left: 5px;
           }
         }
 
-        @keyframes mobileMenuAppear {
-          from {
-            opacity: 0;
-            transform: translateY(-6px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
+        @media (max-width: 380px) {
           .mobile-navigation {
-            animation: none;
+            gap: 7px;
+          }
+
+          .mobile-nav-group {
+            padding: 7px;
+          }
+
+          .mobile-nav-links a {
+            font-size: 10px !important;
+            padding: 9px 6px !important;
+          }
+
+          .frame-tagline {
+            font-size: 8px;
+            letter-spacing: 1.5px;
           }
         }
       `}</style>
     </>
   );
 }
-
