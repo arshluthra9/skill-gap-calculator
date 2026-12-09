@@ -544,30 +544,183 @@ hr {
   animation: fadeUp 0.7s ease both;
 }
 
-/* RESPONSIVE */
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
 
 @media (max-width: 760px) {
   .shell {
+    width: 100%;
+    max-width: 100%;
     padding: 25px 17px;
   }
 
   .hero {
-    grid-template-columns: 1fr;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     padding: 50px 0 35px;
     gap: 25px;
   }
 
   .hero h1 {
-    font-size: clamp(40px, 11vw, 60px);
+    font-size: clamp(36px, 9vw, 54px);
   }
 
   .card {
+    width: 100%;
+    max-width: 100%;
     padding: 19px;
     border-radius: 16px;
   }
 
   .footer {
     margin-top: 50px;
+  }
+}
+
+/* =========================================
+   MOBILE OPTIMIZATION
+========================================= */
+
+@media (max-width: 760px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Prevent grid and flex children from forcing
+     the screen into narrow columns */
+  .shell,
+  main,
+  section,
+  article {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Navigation: wrap links instead of hiding them */
+  header nav {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    overflow: visible !important;
+    gap: 6px !important;
+  }
+
+  header nav > div {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    max-width: 100%;
+    padding-right: 7px !important;
+  }
+
+  header nav a {
+    white-space: nowrap !important;
+    padding: 8px 10px !important;
+    font-size: 11px !important;
+  }
+
+  /* Flexible grids */
+  .grid {
+    grid-template-columns:
+      repeat(auto-fit, minmax(min(100%, 240px), 1fr)) !important;
+    gap: 14px;
+  }
+
+  /* Keep cards readable */
+  .card {
+    width: 100%;
+    min-width: 0;
+    padding: 18px;
+  }
+
+  /* Text wrapping */
+  h1,
+  h2,
+  h3,
+  h4,
+  p {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  /* Forms */
+  input,
+  textarea,
+  select,
+  .field {
+    width: 100%;
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  /* Buttons */
+  button,
+  .btn {
+    max-width: 100%;
+  }
+
+  /* Tables remain readable and scroll horizontally */
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  th,
+  td {
+    padding: 10px;
+  }
+
+  /* Media */
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+
+  .footer {
+    margin-top: 45px;
+    padding-bottom: 25px;
+  }
+}
+
+/* =========================================
+   SMALL PHONE OPTIMIZATION
+========================================= */
+
+@media (max-width: 420px) {
+  .shell {
+    padding: 20px 13px;
+  }
+
+  .hero {
+    padding-top: 30px;
+    gap: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(33px, 9vw, 42px);
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  .btn {
+    padding: 12px 15px;
+    font-size: 13px;
+  }
+
+  header nav {
+    gap: 4px !important;
+  }
+
+  header nav a {
+    padding: 7px 8px !important;
+    font-size: 10px !important;
   }
 }
 
