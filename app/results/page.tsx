@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -180,17 +179,17 @@ export default function Results() {
   const panelStyle: CSSProperties = {
     background: "rgba(16,23,19,0.92)",
     border: "1px solid rgba(0,230,160,0.14)",
-    borderRadius: 22,
-    padding: "clamp(20px, 4vw, 30px)",
+    borderRadius: 20,
+    padding: "clamp(20px, 4vw, 27px)",
     boxShadow: "0 12px 35px rgba(0,0,0,0.16)",
   };
 
   const headingStyle: CSSProperties = {
-    fontSize: 11,
+    fontSize: 10,
     color: "#7eaa98",
-    letterSpacing: 1.8,
+    letterSpacing: 2,
     fontWeight: 800,
-    marginBottom: 10,
+    marginBottom: 11,
   };
 
   function renderSkillTags(items: string[], color: string) {
@@ -229,70 +228,130 @@ export default function Results() {
       <main
         style={{
           maxWidth: 1050,
-          margin: "35px auto 70px",
+          margin: "35px auto 75px",
           padding: 16,
         }}
       >
-        {/* INTRO */}
-        <div style={{ marginBottom: 28 }}>
+        {/* REPORT IDENTITY */}
+        <header
+          style={{
+            borderBottom: "1px solid rgba(0,230,160,0.18)",
+            paddingBottom: 23,
+            marginBottom: 27,
+          }}
+        >
           <div
             style={{
-              color: "#00e6a0",
-              fontSize: 11,
-              fontWeight: 800,
-              letterSpacing: 2,
-              marginBottom: 13,
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              flexWrap: "wrap",
+              gap: 12,
+              marginBottom: 22,
             }}
           >
-            SKILL OS / CAREER INTELLIGENCE REPORT
-          </div>
-
-          <h1
-            style={{
-              fontSize: "clamp(30px, 5vw, 45px)",
-              letterSpacing: -1.8,
-              margin: "0 0 10px",
-            }}
-          >
-            Your next step,{" "}
-            <span
+            <div
               style={{
-                background: "linear-gradient(90deg,#00e6a0,#8affc9)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
+                color: "#00e6a0",
+                fontSize: 10,
+                fontWeight: 850,
+                letterSpacing: 2.2,
               }}
             >
-              made clearer.
-            </span>
-          </h1>
+              SKILL OS / INTELLIGENCE DIVISION
+            </div>
+
+            <div
+              style={{
+                border: "1px solid rgba(0,230,160,0.2)",
+                background: "rgba(0,230,160,0.05)",
+                color: "#8eaa9c",
+                borderRadius: 7,
+                padding: "7px 11px",
+                fontSize: 9,
+                fontWeight: 750,
+                letterSpacing: 1.2,
+              }}
+            >
+              CAREER REPORT / 01
+            </div>
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              alignItems: "flex-end",
+              justifyContent: "space-between",
+              flexWrap: "wrap",
+              gap: 18,
+            }}
+          >
+            <div>
+              <div
+                style={{
+                  color: "#81968a",
+                  fontSize: 10,
+                  letterSpacing: 2,
+                  fontWeight: 750,
+                  marginBottom: 10,
+                }}
+              >
+                YOUR PERSONAL ANALYSIS
+              </div>
+
+              <h1
+                style={{
+                  fontSize: "clamp(31px, 5vw, 46px)",
+                  letterSpacing: -1.9,
+                  lineHeight: 1.08,
+                  margin: 0,
+                }}
+              >
+                Career{" "}
+                <span
+                  style={{
+                    color: "#00e6a0",
+                  }}
+                >
+                  intelligence.
+                </span>
+              </h1>
+            </div>
+
+            <div
+              style={{
+                color: "#789184",
+                fontSize: 10,
+                lineHeight: 1.8,
+                letterSpacing: 1,
+              }}
+            >
+              SKILL ANALYSIS
+              <br />
+              CAREER COMPATIBILITY
+              <br />
+              DEVELOPMENT PROFILE
+            </div>
+          </div>
 
           <p
             style={{
               color: "#9aada3",
-              fontSize: 14,
+              fontSize: 13,
               lineHeight: 1.8,
-              maxWidth: 650,
-              margin: 0,
+              maxWidth: 640,
+              margin: "17px 0 0",
             }}
           >
-            Your assessment has been translated into a career-focused
-            snapshot of your current strengths and development opportunities.
+            Your assessment, translated into a career-focused report of your
+            current strengths, career compatibility and development areas.
           </p>
-        </div>
+        </header>
 
         {/* LOADING */}
         {loading && (
           <section style={panelStyle}>
-            <div
-              style={{
-                color: "#00e6a0",
-                fontSize: 11,
-                fontWeight: 800,
-                letterSpacing: 1.5,
-              }}
-            >
-              ANALYSING YOUR PROFILE
-            </div>
+            <div style={headingStyle}>ANALYSIS IN PROGRESS</div>
 
             <h2 style={{ fontSize: 23, marginTop: 14 }}>
               Building your career report...
@@ -304,7 +363,7 @@ export default function Results() {
 
             <div
               style={{
-                height: 6,
+                height: 5,
                 background: "rgba(0,230,160,0.10)",
                 borderRadius: 20,
                 overflow: "hidden",
@@ -325,7 +384,12 @@ export default function Results() {
 
         {/* ERROR */}
         {!loading && error && (
-          <section style={panelStyle}>
+          <section
+            style={{
+              ...panelStyle,
+              borderColor: "rgba(255,139,155,0.3)",
+            }}
+          >
             <div
               style={{
                 fontSize: 35,
@@ -355,7 +419,7 @@ export default function Results() {
           </section>
         )}
 
-        {/* RESULTS */}
+        {/* EMPTY RESULTS */}
         {!loading && !error && matches.length === 0 && (
           <section style={panelStyle}>
             <div style={headingStyle}>CAREER ANALYSIS</div>
@@ -369,201 +433,240 @@ export default function Results() {
 
         {!loading && !error && topMatch && (
           <>
-            {/* TOP CAREER MATCH */}
+            {/* TOP MATCH REPORT */}
             <section
               style={{
                 position: "relative",
                 overflow: "hidden",
-                borderRadius: 25,
-                padding: "clamp(25px, 5vw, 42px)",
-                border: "1px solid rgba(0,230,160,0.25)",
+                borderRadius: 23,
+                border: "1px solid rgba(0,230,160,0.27)",
                 background:
-                  "radial-gradient(circle at 90% 10%,rgba(0,230,160,0.16),transparent 35%),radial-gradient(circle at 5% 100%,rgba(0,184,125,0.12),transparent 40%),linear-gradient(135deg,#14251c,#0a100d 75%)",
-                marginBottom: 28,
+                  "linear-gradient(120deg,#14271d 0%,#101a14 55%,#0b110d 100%)",
+                marginBottom: 32,
                 boxShadow: "0 20px 55px rgba(0,0,0,0.22)",
               }}
             >
               <div
                 style={{
-                  color: "#00e6a0",
-                  fontSize: 11,
-                  fontWeight: 800,
-                  letterSpacing: 2,
-                  marginBottom: 25,
+                  height: 3,
+                  background:
+                    "linear-gradient(90deg,#00e6a0,rgba(0,230,160,0.08))",
                 }}
-              >
-                <span style={{ marginRight: 8 }}>✦</span>
-                YOUR TOP CAREER MATCH
-              </div>
+              />
 
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: 30,
-                  flexWrap: "wrap",
-                }}
-              >
-                <div style={{ flex: "1 1 260px" }}>
-                  <div
-                    style={{
-                      color: "#8eaa9c",
-                      fontSize: 12,
-                      marginBottom: 10,
-                    }}
-                  >
-                    BEST MATCH BASED ON YOUR CURRENT SKILLS
+              <div style={{ padding: "clamp(23px,5vw,39px)" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    flexWrap: "wrap",
+                    gap: 12,
+                    marginBottom: 28,
+                  }}
+                >
+                  <div style={headingStyle}>
+                    <span style={{ color: "#00e6a0" }}>✦ </span>
+                    PRIMARY CAREER RECOMMENDATION
                   </div>
 
-                  <h2
+                  <span
                     style={{
-                      fontSize: "clamp(27px, 4vw, 39px)",
-                      letterSpacing: -1.2,
-                      margin: "0 0 15px",
+                      fontSize: 9,
+                      color: "#00e6a0",
+                      letterSpacing: 1.2,
+                      fontWeight: 800,
+                      border: "1px solid rgba(0,230,160,0.25)",
+                      borderRadius: 6,
+                      padding: "7px 10px",
                     }}
                   >
-                    {topMatch.career.title}
-                  </h2>
+                    RANK 01
+                  </span>
+                </div>
 
-                  <p
-                    style={{
-                      color: "#b1c5b9",
-                      fontSize: 14,
-                      lineHeight: 1.8,
-                      maxWidth: 530,
-                      margin: "0 0 16px",
-                    }}
-                  >
-                    {topMatch.career.description ||
-                      "A career option based on your current skill ratings."}
-                  </p>
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "minmax(0,1fr) auto",
+                    alignItems: "center",
+                    gap: 25,
+                  }}
+                >
+                  <div style={{ minWidth: 0 }}>
+                    <div
+                      style={{
+                        color: "#8eaa9c",
+                        fontSize: 10,
+                        letterSpacing: 1.4,
+                        marginBottom: 10,
+                      }}
+                    >
+                      BEST MATCH BASED ON YOUR CURRENT SKILLS
+                    </div>
+
+                    <h2
+                      style={{
+                        fontSize: "clamp(26px,4vw,40px)",
+                        letterSpacing: -1.3,
+                        lineHeight: 1.15,
+                        margin: "0 0 14px",
+                      }}
+                    >
+                      {topMatch.career.title}
+                    </h2>
+
+                    <p
+                      style={{
+                        color: "#b1c5b9",
+                        fontSize: 13,
+                        lineHeight: 1.9,
+                        maxWidth: 520,
+                        margin: "0 0 18px",
+                      }}
+                    >
+                      {topMatch.career.description ||
+                        "A career option based on your current skill ratings."}
+                    </p>
+
+                    <div
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 8,
+                        color: "#00e6a0",
+                        fontSize: 10,
+                        fontWeight: 800,
+                        letterSpacing: 0.8,
+                      }}
+                    >
+                      <span>✓</span>
+                      HIGHEST COMPATIBILITY
+                    </div>
+                  </div>
 
                   <div
                     style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 8,
-                      border: "1px solid rgba(0,230,160,0.3)",
-                      background: "rgba(0,230,160,0.08)",
-                      borderRadius: 30,
-                      padding: "8px 13px",
-                      color: "#00e6a0",
-                      fontSize: 11,
-                      fontWeight: 700,
+                      width: "clamp(112px,17vw,155px)",
+                      height: "clamp(112px,17vw,155px)",
+                      flexShrink: 0,
+                      borderRadius: "50%",
+                      display: "grid",
+                      placeItems: "center",
+                      background: `conic-gradient(#00e6a0 ${topMatch.score * 3.6}deg,rgba(0,230,160,0.10) 0deg)`,
+                      boxShadow: "0 0 35px rgba(0,230,160,0.12)",
                     }}
                   >
-                    <span>✓</span>
-                    TOP RANKED CAREER MATCH
+                    <div
+                      style={{
+                        width: "85%",
+                        height: "85%",
+                        borderRadius: "50%",
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        background: "#101b14",
+                      }}
+                    >
+                      <div
+                        style={{
+                          fontSize: "clamp(27px,4vw,37px)",
+                          fontWeight: 900,
+                          letterSpacing: -2,
+                          color: "#00e6a0",
+                        }}
+                      >
+                        {topMatch.score}%
+                      </div>
+
+                      <div
+                        style={{
+                          fontSize: 9,
+                          color: "#8eaa9c",
+                          letterSpacing: 1,
+                        }}
+                      >
+                        MATCH SCORE
+                      </div>
+                    </div>
                   </div>
                 </div>
 
                 <div
                   style={{
-                    width: 160,
-                    height: 160,
-                    flexShrink: 0,
-                    borderRadius: "50%",
-                    display: "grid",
-                    placeItems: "center",
-                    background: `conic-gradient(#00e6a0 ${topMatch.score * 3.6}deg,rgba(0,230,160,0.10) 0deg)`,
-                    boxShadow: "0 0 35px rgba(0,230,160,0.12)",
+                    height: 1,
+                    background: "rgba(0,230,160,0.14)",
+                    margin: "27px 0 17px",
+                  }}
+                />
+
+                <p
+                  style={{
+                    color: "#8eaa9c",
+                    fontSize: 10,
+                    lineHeight: 1.8,
+                    margin: 0,
                   }}
                 >
-                  <div
+                  INDICATIVE SKILL MATCH — NOT A GUARANTEE OF CAREER
+                  SUITABILITY OR EMPLOYMENT.
+                </p>
+              </div>
+            </section>
+
+            {/* CAREER RANKINGS */}
+            <section style={{ marginBottom: 35 }}>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "flex-end",
+                  flexWrap: "wrap",
+                  gap: 12,
+                  marginBottom: 18,
+                }}
+              >
+                <div>
+                  <div style={headingStyle}>01 / COMPATIBILITY INDEX</div>
+
+                  <h2
                     style={{
-                      width: 137,
-                      height: 137,
-                      borderRadius: "50%",
-                      display: "flex",
-                      flexDirection: "column",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      background: "#101b14",
+                      fontSize: 25,
+                      letterSpacing: -0.7,
+                      margin: 0,
                     }}
                   >
-                    <div
-                      style={{
-                        fontSize: 38,
-                        fontWeight: 900,
-                        letterSpacing: -2,
-                        color: "#00e6a0",
-                      }}
-                    >
-                      {topMatch.score}%
-                    </div>
+                    Career rankings
+                  </h2>
+                </div>
 
-                    <div
-                      style={{
-                        fontSize: 10,
-                        color: "#8eaa9c",
-                        letterSpacing: 1,
-                      }}
-                    >
-                      MATCH SCORE
-                    </div>
-                  </div>
+                <div
+                  style={{
+                    color: "#789184",
+                    fontSize: 10,
+                    letterSpacing: 1,
+                  }}
+                >
+                  {matches.length} CAREER PATHS ANALYSED
                 </div>
               </div>
 
-              <div
-                style={{
-                  height: 1,
-                  background: "rgba(0,230,160,0.13)",
-                  margin: "27px 0 18px",
-                }}
-              />
-
-              <p
-                style={{
-                  color: "#8eaa9c",
-                  fontSize: 11,
-                  lineHeight: 1.7,
-                  margin: 0,
-                }}
-              >
-                This is an indicative skill-match score, not a guarantee of
-                career suitability or employment.
-              </p>
-            </section>
-
-            {/* CAREER MATCHES */}
-            <section style={{ marginBottom: 32 }}>
-              <div style={headingStyle}>01 / CAREER COMPATIBILITY</div>
-
-              <h2
-                style={{
-                  fontSize: 25,
-                  letterSpacing: -0.6,
-                  margin: "0 0 8px",
-                }}
-              >
-                Your career matches
-              </h2>
-
-              <p
-                style={{
-                  color: "#8eaa9c",
-                  fontSize: 13,
-                  lineHeight: 1.7,
-                  margin: "0 0 18px",
-                }}
-              >
-                Explore how your current skills compare with the requirements
-                of different career paths.
-              </p>
-
-              <div style={{ display: "grid", gap: 13 }}>
+              <div style={{ display: "grid", gap: 12 }}>
                 {matches.map((match, index) => (
                   <article
                     key={match.career.id}
                     style={{
                       ...panelStyle,
-                      padding: "22px",
+                      padding: "20px 22px",
                       border:
                         index === 0
                           ? "1px solid rgba(0,230,160,0.32)"
-                          : panelStyle.border,
+                          : "1px solid rgba(0,230,160,0.10)",
+                      background:
+                        index === 0
+                          ? "linear-gradient(110deg,rgba(0,230,160,0.07),rgba(16,23,19,0.95) 55%)"
+                          : "rgba(16,23,19,0.82)",
                     }}
                   >
                     <div
@@ -579,23 +682,26 @@ export default function Results() {
                         style={{
                           display: "flex",
                           alignItems: "center",
-                          gap: 13,
+                          gap: 14,
+                          minWidth: 0,
                         }}
                       >
                         <div
                           style={{
-                            width: 39,
-                            height: 39,
+                            width: 42,
+                            height: 42,
+                            flexShrink: 0,
                             display: "grid",
                             placeItems: "center",
-                            borderRadius: 12,
+                            borderRadius: 11,
                             background:
                               index === 0
-                                ? "rgba(0,230,160,0.13)"
-                                : "rgba(0,230,160,0.06)",
-                            color: index === 0 ? "#00e6a0" : "#9ab9a8",
+                                ? "rgba(0,230,160,0.14)"
+                                : "rgba(0,230,160,0.055)",
+                            border: "1px solid rgba(0,230,160,0.12)",
+                            color: index === 0 ? "#00e6a0" : "#8eaa9c",
                             fontWeight: 850,
-                            fontSize: 13,
+                            fontSize: 12,
                           }}
                         >
                           {String(index + 1).padStart(2, "0")}
@@ -604,7 +710,7 @@ export default function Results() {
                         <div>
                           <h3
                             style={{
-                              fontSize: 16,
+                              fontSize: 15,
                               margin: 0,
                               fontWeight: 750,
                             }}
@@ -612,26 +718,25 @@ export default function Results() {
                             {match.career.title}
                           </h3>
 
-                          {index === 0 && (
-                            <div
-                              style={{
-                                color: "#00e6a0",
-                                fontSize: 10,
-                                fontWeight: 750,
-                                marginTop: 5,
-                              }}
-                            >
-                              HIGHEST MATCH
-                            </div>
-                          )}
+                          <div
+                            style={{
+                              color: "#789184",
+                              fontSize: 9,
+                              letterSpacing: 1,
+                              marginTop: 5,
+                            }}
+                          >
+                            {index === 0 ? "TOP MATCH" : "CAREER ALTERNATIVE"}
+                          </div>
                         </div>
                       </div>
 
                       <div
                         style={{
                           color: "#00e6a0",
-                          fontSize: 22,
+                          fontSize: 23,
                           fontWeight: 850,
+                          letterSpacing: -0.8,
                         }}
                       >
                         {match.score}%
@@ -640,8 +745,8 @@ export default function Results() {
 
                     <div
                       style={{
-                        height: 7,
-                        background: "rgba(0,230,160,0.10)",
+                        height: 6,
+                        background: "rgba(0,230,160,0.09)",
                         borderRadius: 20,
                         overflow: "hidden",
                         margin: "18px 0",
@@ -653,104 +758,121 @@ export default function Results() {
                           height: "100%",
                           borderRadius: 20,
                           background:
-                            "linear-gradient(90deg,#00b87d,#00e6a0)",
+                            "linear-gradient(90deg,#00a970,#00e6a0)",
+                          transition: "width 0.5s ease",
                         }}
                       />
                     </div>
 
-                    {match.gaps.length > 0 ? (
-                      <div>
-                        <div
+                    <div
+                      style={{
+                        borderTop: "1px solid rgba(0,230,160,0.09)",
+                        paddingTop: 14,
+                      }}
+                    >
+                      {match.gaps.length > 0 ? (
+                        <>
+                          <div
+                            style={{
+                              color: "#a5b9ad",
+                              fontSize: 9,
+                              fontWeight: 800,
+                              letterSpacing: 1.3,
+                              marginBottom: 10,
+                            }}
+                          >
+                            SKILLS TO DEVELOP
+                          </div>
+
+                          {renderSkillTags(match.gaps, "#ffbd78")}
+                        </>
+                      ) : (
+                        <p
                           style={{
-                            color: "#a5b9ad",
+                            color: "#00e6a0",
                             fontSize: 11,
-                            fontWeight: 700,
-                            marginBottom: 10,
+                            margin: 0,
                           }}
                         >
-                          DEVELOPMENT AREAS
-                        </div>
-
-                        {renderSkillTags(match.gaps, "#ffbd78")}
-                      </div>
-                    ) : (
-                      <p
-                        style={{
-                          color: "#00e6a0",
-                          fontSize: 12,
-                          margin: 0,
-                        }}
-                      >
-                        ✓ You meet all listed skill requirements.
-                      </p>
-                    )}
+                          ✓ You meet all listed skill requirements.
+                        </p>
+                      )}
+                    </div>
                   </article>
                 ))}
               </div>
             </section>
 
             {/* SKILL PROFILE */}
-            <section style={{ marginBottom: 32 }}>
+            <section style={{ marginBottom: 35 }}>
               <div style={headingStyle}>02 / PERSONAL SKILL PROFILE</div>
 
               <h2
                 style={{
                   fontSize: 25,
-                  letterSpacing: -0.6,
+                  letterSpacing: -0.7,
                   margin: "0 0 8px",
                 }}
               >
-                Know your strengths.
+                Your skill landscape.
               </h2>
 
               <p
                 style={{
                   color: "#8eaa9c",
-                  fontSize: 13,
-                  lineHeight: 1.7,
-                  margin: "0 0 18px",
+                  fontSize: 12,
+                  lineHeight: 1.8,
+                  margin: "0 0 19px",
                 }}
               >
-                Your self-reported skill ratings, grouped by current level.
+                A breakdown of your self-reported skills by current rating.
               </p>
 
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))",
-                  gap: 15,
+                  gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))",
+                  gap: 14,
                 }}
               >
-                <div style={panelStyle}>
+                <div
+                  style={{
+                    ...panelStyle,
+                    borderTop: "2px solid #00e6a0",
+                  }}
+                >
                   <div
                     style={{
-                      color: "#00e6a0",
-                      fontSize: 11,
-                      fontWeight: 800,
-                      letterSpacing: 1.4,
-                      marginBottom: 13,
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      marginBottom: 18,
                     }}
                   >
-                    ✦ STRONG SKILLS
+                    <div style={headingStyle}>STRONG SKILLS</div>
+                    <span style={{ color: "#00e6a0", fontSize: 18 }}>✦</span>
                   </div>
 
                   <div
                     style={{
-                      fontSize: 25,
-                      fontWeight: 850,
-                      marginBottom: 15,
+                      fontSize: 37,
+                      fontWeight: 900,
+                      letterSpacing: -2,
+                      color: "#00e6a0",
+                      marginBottom: 16,
                     }}
                   >
                     {strong.length}
                     <span
                       style={{
                         color: "#82948b",
-                        fontSize: 12,
+                        fontSize: 11,
                         fontWeight: 500,
-                        marginLeft: 7,
+                        letterSpacing: 0,
+                        marginLeft: 8,
                       }}
                     >
-                      identified
+                      IDENTIFIED
                     </span>
                   </div>
 
@@ -759,44 +881,52 @@ export default function Results() {
                   <p
                     style={{
                       color: "#82948b",
-                      fontSize: 11,
-                      margin: "18px 0 0",
+                      fontSize: 10,
+                      margin: "19px 0 0",
                     }}
                   >
                     Ratings of 4 or 5.
                   </p>
                 </div>
 
-                <div style={panelStyle}>
+                <div
+                  style={{
+                    ...panelStyle,
+                    borderTop: "2px solid #ffbd78",
+                  }}
+                >
                   <div
                     style={{
-                      color: "#ffbd78",
-                      fontSize: 11,
-                      fontWeight: 800,
-                      letterSpacing: 1.4,
-                      marginBottom: 13,
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      marginBottom: 18,
                     }}
                   >
-                    ↗ SKILLS TO IMPROVE
+                    <div style={headingStyle}>SKILLS TO IMPROVE</div>
+                    <span style={{ color: "#ffbd78", fontSize: 18 }}>↗</span>
                   </div>
 
                   <div
                     style={{
-                      fontSize: 25,
-                      fontWeight: 850,
-                      marginBottom: 15,
+                      fontSize: 37,
+                      fontWeight: 900,
+                      letterSpacing: -2,
+                      color: "#ffbd78",
+                      marginBottom: 16,
                     }}
                   >
                     {improving.length}
                     <span
                       style={{
                         color: "#82948b",
-                        fontSize: 12,
+                        fontSize: 11,
                         fontWeight: 500,
-                        marginLeft: 7,
+                        letterSpacing: 0,
+                        marginLeft: 8,
                       }}
                     >
-                      development areas
+                      TO DEVELOP
                     </span>
                   </div>
 
@@ -805,8 +935,8 @@ export default function Results() {
                   <p
                     style={{
                       color: "#82948b",
-                      fontSize: 11,
-                      margin: "18px 0 0",
+                      fontSize: 10,
+                      margin: "19px 0 0",
                     }}
                   >
                     Ratings below 4.
@@ -815,14 +945,16 @@ export default function Results() {
               </div>
             </section>
 
-            {/* REPORT NOTE */}
+            {/* REPORT INTERPRETATION */}
             <section
               style={{
                 ...panelStyle,
-                background: "rgba(0,230,160,0.035)",
+                background:
+                  "linear-gradient(110deg,rgba(0,230,160,0.055),rgba(16,23,19,0.92))",
+                borderLeft: "3px solid #00b87d",
               }}
             >
-              <div style={headingStyle}>03 / UNDERSTANDING YOUR REPORT</div>
+              <div style={headingStyle}>03 / REPORT INTERPRETATION</div>
 
               <h3 style={{ fontSize: 17, margin: "0 0 10px" }}>
                 Your results are a starting point, not a limitation.
