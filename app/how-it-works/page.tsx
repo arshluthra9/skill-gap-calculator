@@ -1,6 +1,12 @@
 
-
+import type { Metadata } from "next";
 import { Frame } from "@/components/Frame";
+
+export const metadata: Metadata = {
+  title: "How It Works – Skill Assessment and Career Roadmap",
+  description:
+    "Learn how SKILL OS helps college students assess technical and soft skills, discover suitable career paths, identify skill gaps and build a 30-day learning roadmap.",
+};
 
 const steps = [
   {
@@ -8,7 +14,7 @@ const steps = [
     phase: "YOUR PROFILE",
     title: "Start with yourself.",
     description:
-      "Tell us about your degree, academic background, specialisation and the career areas that interest you.",
+      "Tell us about your degree, academic background, specialisation and the career areas that interest you. SKILL OS uses this information to understand your starting point.",
     detail: "ACADEMIC PROFILE + CAREER INTERESTS",
   },
   {
@@ -16,7 +22,7 @@ const steps = [
     phase: "SKILL DISCOVERY",
     title: "Measure what you know.",
     description:
-      "Rate your technical skills, people skills and practical experience on a scale of 0 to 5.",
+      "Rate your technical skills, people skills and practical experience on a scale of 0 to 5. This helps create a clearer picture of your current abilities and areas for improvement.",
     detail: "TECHNICAL + PEOPLE SKILLS",
   },
   {
@@ -24,7 +30,7 @@ const steps = [
     phase: "CAREER INTELLIGENCE",
     title: "Discover your compatibility.",
     description:
-      "Your skill profile is compared with career skill requirements to identify potential matches and development areas.",
+      "Your skill profile is compared with career skill requirements to identify potential career matches, strengths and skill gaps that may need attention.",
     detail: "WEIGHTED CAREER MATCHING",
   },
   {
@@ -32,7 +38,7 @@ const steps = [
     phase: "YOUR NEXT MOVE",
     title: "Turn insights into action.",
     description:
-      "Review your skill gaps, explore relevant learning resources and follow a structured 30-day learning roadmap.",
+      "Review your skill gaps, explore relevant learning resources and follow a structured 30-day learning roadmap to work towards your career goals.",
     detail: "COURSES + LEARNING ROADMAP",
   },
 ];
@@ -83,8 +89,10 @@ export default function How() {
             className="muted"
             style={{ maxWidth: 650, lineHeight: 1.9, fontSize: 16 }}
           >
-            Four stages take you from understanding your current abilities
-            to building a clearer direction for your professional future.
+            Discover how our free skill assessment and career guidance
+            platform takes college students from understanding their
+            current abilities to building a clearer direction for their
+            professional future.
           </p>
 
           <div
@@ -181,9 +189,11 @@ export default function How() {
           </h2>
 
           <p className="muted" style={{ lineHeight: 1.9, maxWidth: 760 }}>
-            The platform brings your assessment, career matches, skill
-            development priorities and learning activities together so
-            you can make more informed decisions about your next steps.
+            SKILL OS brings your skill assessment, career matches,
+            development priorities and learning activities together.
+            Whether you are studying BBA, BCom, BCA, MBA or another
+            degree, you can use these insights to make more informed
+            decisions about your next steps.
           </p>
 
           <p className="muted" style={{ fontSize: 12, marginTop: 18 }}>
