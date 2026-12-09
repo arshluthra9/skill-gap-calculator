@@ -1,6 +1,4 @@
 
-
-
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Frame } from "@/components/Frame";
@@ -61,7 +59,157 @@ const modules = [
 export default function Home() {
   return (
     <Frame>
-      <div style={{ overflow: "hidden" }}>
+      <style>{`
+        .skill-home {
+          width: 100%;
+          min-width: 0;
+          overflow: hidden;
+        }
+
+        .home-hero-grid {
+          display: grid;
+          grid-template-columns: 1.05fr 0.95fr;
+          align-items: center;
+          gap: 45px;
+          position: relative;
+          min-width: 0;
+        }
+
+        .home-hero-copy,
+        .home-visual {
+          min-width: 0;
+          width: 100%;
+        }
+
+        .home-visual {
+          position: relative;
+          padding: 15px 0;
+        }
+
+        @media (max-width: 760px) {
+          .skill-home {
+            width: 100%;
+            max-width: 100%;
+            overflow: hidden;
+          }
+
+          .home-hero-grid {
+            grid-template-columns: minmax(0, 1fr) !important;
+            gap: 32px !important;
+          }
+
+          .home-hero-copy {
+            width: 100%;
+            max-width: 100%;
+          }
+
+          .home-hero-copy .pill {
+            max-width: 100%;
+            white-space: normal;
+            flex-wrap: wrap;
+            line-height: 1.6;
+          }
+
+          .home-hero-copy h1 {
+            font-size: clamp(43px, 11vw, 64px) !important;
+            line-height: 1.02 !important;
+            overflow-wrap: normal;
+          }
+
+          .home-hero-copy > p {
+            font-size: 15px !important;
+            line-height: 1.8 !important;
+          }
+
+          .home-visual {
+            width: 100%;
+            padding: 10px 0 0 !important;
+          }
+
+          .home-visual > .card {
+            width: 100%;
+            padding: 19px !important;
+            border-radius: 19px !important;
+          }
+
+          .home-visual .home-match-circle {
+            width: 190px !important;
+            height: 190px !important;
+          }
+
+          .home-visual .home-match-score {
+            font-size: 43px !important;
+          }
+
+          .home-visual .home-status {
+            top: -7px !important;
+            right: 8px !important;
+            z-index: 2;
+            font-size: 9px !important;
+            padding: 8px 10px !important;
+          }
+
+          .home-introduction {
+            margin-bottom: 45px !important;
+          }
+
+          .home-seo {
+            padding: 25px 19px !important;
+            margin-bottom: 50px !important;
+          }
+
+          .home-modules {
+            margin-bottom: 55px !important;
+          }
+
+          .home-modules-heading {
+            align-items: flex-start !important;
+          }
+
+          .home-modules-heading h2 {
+            font-size: 28px !important;
+          }
+
+          .home-final-cta {
+            padding: 42px 19px !important;
+          }
+
+          .home-final-cta h2 {
+            font-size: clamp(30px, 8vw, 43px) !important;
+          }
+        }
+
+        @media (max-width: 420px) {
+          .home-hero-copy h1 {
+            font-size: 43px !important;
+          }
+
+          .home-hero-copy > div[style*="display: flex"] {
+            gap: 9px !important;
+          }
+
+          .home-hero-copy .btn {
+            width: 100%;
+            text-align: center;
+            justify-content: center;
+          }
+
+          .home-visual > .card {
+            padding: 16px !important;
+          }
+
+          .home-visual .home-match-circle {
+            width: 175px !important;
+            height: 175px !important;
+          }
+
+          .home-visual .home-match-score {
+            font-size: 39px !important;
+          }
+        }
+      `}</style>
+
+      <div className="skill-home">
         {/* HERO */}
         <section
           style={{
@@ -84,16 +232,8 @@ export default function Home() {
             }}
           />
 
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1.05fr 0.95fr",
-              alignItems: "center",
-              gap: 45,
-              position: "relative",
-            }}
-          >
-            <div className="fade-up">
+          <div className="home-hero-grid">
+            <div className="home-hero-copy fade-up">
               <div
                 className="pill"
                 style={{
@@ -186,13 +326,7 @@ export default function Home() {
             </div>
 
             {/* CAREER INTELLIGENCE VISUAL */}
-            <div
-              style={{
-                position: "relative",
-                minWidth: 0,
-                padding: "15px 0",
-              }}
-            >
+            <div className="home-visual">
               <div
                 className="card"
                 style={{
@@ -212,6 +346,7 @@ export default function Home() {
                     justifyContent: "space-between",
                     alignItems: "center",
                     gap: 10,
+                    flexWrap: "wrap",
                   }}
                 >
                   <div>
@@ -246,7 +381,7 @@ export default function Home() {
                   }}
                 >
                   <div
-                    className="float"
+                    className="float home-match-circle"
                     style={{
                       position: "relative",
                       width: 215,
@@ -307,6 +442,7 @@ export default function Home() {
 
                     <div style={{ textAlign: "center", zIndex: 1 }}>
                       <div
+                        className="home-match-score"
                         style={{
                           fontSize: 49,
                           fontWeight: 900,
@@ -345,6 +481,7 @@ export default function Home() {
                     paddingBottom: 14,
                     borderBottom:
                       "1px solid rgba(0,230,160,0.13)",
+                    gap: 8,
                   }}
                 >
                   <span style={{ fontSize: 13, fontWeight: 700 }}>
@@ -374,6 +511,7 @@ export default function Home() {
                         justifyContent: "space-between",
                         fontSize: 12,
                         marginBottom: 7,
+                        gap: 10,
                       }}
                     >
                       <span style={{ color: "#c5d9cc" }}>
@@ -433,6 +571,7 @@ export default function Home() {
               </div>
 
               <div
+                className="home-status"
                 style={{
                   position: "absolute",
                   top: 0,
@@ -464,7 +603,10 @@ export default function Home() {
         />
 
         {/* INTRODUCTION */}
-        <section style={{ marginBottom: 65 }}>
+        <section
+          className="home-introduction"
+          style={{ marginBottom: 65 }}
+        >
           <div className="eyebrow">THE PROBLEM / THE POSSIBILITY</div>
 
           <h2
@@ -497,6 +639,7 @@ export default function Home() {
 
         {/* SEO CONTENT */}
         <section
+          className="home-seo"
           aria-labelledby="skill-assessment-heading"
           style={{
             marginBottom: 75,
@@ -602,8 +745,12 @@ export default function Home() {
         </section>
 
         {/* MODULES */}
-        <section style={{ marginBottom: 85 }}>
+        <section
+          className="home-modules"
+          style={{ marginBottom: 85 }}
+        >
           <div
+            className="home-modules-heading"
             style={{
               display: "flex",
               justifyContent: "space-between",
@@ -735,7 +882,7 @@ export default function Home() {
 
         {/* FINAL CTA */}
         <section
-          className="card"
+          className="card home-final-cta"
           style={{
             position: "relative",
             overflow: "hidden",
