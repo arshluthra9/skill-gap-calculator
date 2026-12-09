@@ -1,6 +1,15 @@
 
+
+
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Frame } from "@/components/Frame";
+
+export const metadata: Metadata = {
+  title: "Free Skill Gap Calculator for Students | SKILL OS",
+  description:
+    "Use SKILL OS, a free skill gap calculator for college students, to assess your technical and soft skills, explore career options, identify skill gaps and build a personalised learning roadmap.",
+};
 
 const modules = [
   {
@@ -794,4 +803,3 @@ export default function Home() {
     </Frame>
   );
 }
-
