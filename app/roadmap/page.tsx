@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -330,10 +329,135 @@ export default function Roadmap() {
 
   return (
     <Frame>
-      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+      <style jsx global>{`
+        @keyframes roadmapFadeUp {
+          from {
+            opacity: 0;
+            transform: translateY(18px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes roadmapRotate {
+          from {
+            transform: rotate(0deg);
+          }
+          to {
+            transform: rotate(360deg);
+          }
+        }
+
+        @keyframes roadmapPulse {
+          0%, 100% {
+            box-shadow: 0 0 0 rgba(0, 230, 160, 0);
+          }
+          50% {
+            box-shadow: 0 0 22px rgba(0, 230, 160, 0.22);
+          }
+        }
+
+        @keyframes roadmapShimmer {
+          0% {
+            background-position: 150% 0;
+          }
+          100% {
+            background-position: -150% 0;
+          }
+        }
+
+        .roadmap-hero {
+          animation: roadmapFadeUp 0.65s ease both;
+        }
+
+        .roadmap-orbit {
+          animation: roadmapRotate 28s linear infinite;
+        }
+
+        .roadmap-progress {
+          transition: width 0.7s cubic-bezier(.2,.8,.2,1);
+        }
+
+        .roadmap-week {
+          animation: roadmapFadeUp 0.5s ease both;
+          transition: transform 0.22s ease, border-color 0.22s ease,
+            background 0.22s ease;
+        }
+
+        .roadmap-week:hover {
+          transform: translateY(-3px);
+          border-color: rgba(0, 230, 160, 0.4) !important;
+        }
+
+        .roadmap-day {
+          animation: roadmapFadeUp 0.5s ease both;
+          transition: transform 0.22s ease, border-color 0.22s ease,
+            box-shadow 0.22s ease, opacity 0.22s ease;
+        }
+
+        .roadmap-day:hover {
+          transform: translateY(-4px);
+          border-color: rgba(0, 230, 160, 0.38) !important;
+          box-shadow: 0 13px 30px rgba(0, 0, 0, 0.2),
+            0 0 18px rgba(0, 230, 160, 0.045);
+        }
+
+        .roadmap-day-completed {
+          animation: roadmapPulse 1.1s ease;
+        }
+
+        .roadmap-phase-line {
+          background: linear-gradient(
+            90deg,
+            #00e6a0,
+            rgba(0, 230, 160, 0.12)
+          );
+        }
+
+        .roadmap-check {
+          transition: transform 0.18s ease;
+        }
+
+        .roadmap-check:checked {
+          transform: scale(1.12);
+        }
+
+        .roadmap-loading-dot {
+          display: inline-block;
+          animation: roadmapPulse 1.2s ease infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .roadmap-hero,
+          .roadmap-orbit,
+          .roadmap-week,
+          .roadmap-day,
+          .roadmap-day-completed,
+          .roadmap-loading-dot {
+            animation: none !important;
+          }
+
+          .roadmap-week,
+          .roadmap-day,
+          .roadmap-progress,
+          .roadmap-check {
+            transition: none !important;
+          }
+
+          .roadmap-week:hover,
+          .roadmap-day:hover {
+            transform: none;
+          }
+        }
+      `}</style>
+
+      <div style={{ maxWidth: 1100, margin: "0 auto", paddingBottom: 60 }}>
 
         {/* HERO */}
         <section
+          className="roadmap-hero"
           style={{
             position: "relative",
             overflow: "hidden",
@@ -346,6 +470,7 @@ export default function Roadmap() {
           }}
         >
           <div
+            className="roadmap-orbit"
             style={{
               position: "absolute",
               width: 240,
@@ -355,6 +480,21 @@ export default function Roadmap() {
               borderRadius: "50%",
               border: "1px solid rgba(0,230,160,.17)",
               boxShadow: "0 0 90px rgba(0,230,160,.12)",
+            }}
+          />
+
+          <div
+            className="roadmap-orbit"
+            style={{
+              position: "absolute",
+              width: 175,
+              height: 175,
+              right: -12,
+              top: -57,
+              borderRadius: "50%",
+              border: "1px dashed rgba(0,230,160,.13)",
+              animationDirection: "reverse",
+              animationDuration: "38s",
             }}
           />
 
@@ -373,7 +513,7 @@ export default function Roadmap() {
             >
               Your future isn't
               <br />
-              random. It's a <span className="gradient">roadmap.</span>
+              random. It's <span className="gradient">a roadmap.</span>
             </h1>
 
             <p
@@ -406,8 +546,23 @@ export default function Roadmap() {
 
         {/* LOADING */}
         {loading ? (
-          <div style={{ ...panel, textAlign: "center", padding: 45 }}>
-            <div style={{ fontSize: 30, marginBottom: 12, color: emerald }}>◌</div>
+          <div
+            style={{
+              ...panel,
+              textAlign: "center",
+              padding: 45,
+            }}
+          >
+            <div
+              className="roadmap-loading-dot"
+              style={{
+                fontSize: 34,
+                marginBottom: 12,
+                color: emerald,
+              }}
+            >
+              ◌
+            </div>
             <h3>Building your learning path...</h3>
             <p className="muted">
               Analysing your career direction and skill priorities.
@@ -423,6 +578,7 @@ export default function Roadmap() {
                   borderColor: "rgba(0,230,160,.25)",
                   color: "#baf8df",
                   fontSize: 13,
+                  animation: "roadmapFadeUp .4s ease both",
                 }}
               >
                 ✦ {message}
@@ -438,6 +594,7 @@ export default function Roadmap() {
                     marginBottom: 25,
                     background:
                       "linear-gradient(145deg, #14251b, #0b110e)",
+                    animation: "roadmapFadeUp .55s ease both",
                   }}
                 >
                   <div
@@ -507,13 +664,13 @@ export default function Roadmap() {
                     }}
                   >
                     <div
+                      className="roadmap-progress"
                       style={{
                         width: `${progress}%`,
                         height: "100%",
                         background:
                           "linear-gradient(90deg, #00a875, #00e6a0)",
                         borderRadius: 20,
-                        transition: "width .3s ease",
                         boxShadow: "0 0 15px rgba(0,230,160,.25)",
                       }}
                     />
@@ -539,7 +696,8 @@ export default function Roadmap() {
                   <div
                     style={{
                       display: "grid",
-                      gridTemplateColumns: "repeat(auto-fit, minmax(125px, 1fr))",
+                      gridTemplateColumns:
+                        "repeat(auto-fit, minmax(125px, 1fr))",
                       gap: 10,
                       marginTop: 20,
                     }}
@@ -548,7 +706,7 @@ export default function Roadmap() {
                       { label: "TOTAL DAYS", value: days.length },
                       { label: "COMPLETED", value: completed },
                       { label: "REMAINING", value: days.length - completed },
-                    ].map((item) => (
+                    ].map((item, index) => (
                       <div
                         key={item.label}
                         style={{
@@ -556,6 +714,7 @@ export default function Roadmap() {
                           borderRadius: 13,
                           background: "rgba(0,230,160,.045)",
                           border: "1px solid rgba(0,230,160,.1)",
+                          animation: `roadmapFadeUp .45s ease ${index * 0.1}s both`,
                         }}
                       >
                         <div className="eyebrow">{item.label}</div>
@@ -575,24 +734,30 @@ export default function Roadmap() {
                   {saving && (
                     <p
                       className="muted"
-                      style={{ fontSize: 12, marginTop: 15, marginBottom: 0 }}
+                      style={{
+                        fontSize: 12,
+                        marginTop: 15,
+                        marginBottom: 0,
+                      }}
                     >
                       ◌ Saving your progress...
                     </p>
                   )}
                 </section>
 
-                {/* WEEK NAVIGATION */}
-                <div style={{ marginBottom: 23 }}>
+                {/* WEEKLY TIMELINE */}
+                <div style={{ marginBottom: 27 }}>
                   <div className="eyebrow">YOUR LEARNING JOURNEY</div>
-                  <h2 style={{ fontSize: 24, margin: "7px 0 15px" }}>
+                  <h2 style={{ fontSize: 24, margin: "7px 0 17px" }}>
                     Four stages. Thirty days.
                   </h2>
 
                   <div
                     style={{
+                      position: "relative",
                       display: "grid",
-                      gridTemplateColumns: "repeat(auto-fit, minmax(145px, 1fr))",
+                      gridTemplateColumns:
+                        "repeat(auto-fit, minmax(145px, 1fr))",
                       gap: 10,
                     }}
                   >
@@ -611,18 +776,23 @@ export default function Roadmap() {
                         weekDays.length > 0 &&
                         weekCompleted === weekDays.length;
 
+                      const isCurrent = week === currentWeek;
+
                       return (
                         <div
                           key={week}
+                          className="roadmap-week"
                           style={{
-                            padding: 15,
+                            position: "relative",
+                            padding: 16,
                             borderRadius: 15,
-                            border: week === currentWeek
+                            border: isCurrent
                               ? "1px solid rgba(0,230,160,.4)"
                               : "1px solid rgba(0,230,160,.12)",
-                            background: week === currentWeek
+                            background: isCurrent
                               ? "rgba(0,230,160,.09)"
                               : "rgba(0,230,160,.025)",
+                            animationDelay: `${week * 0.09}s`,
                           }}
                         >
                           <div
@@ -633,7 +803,7 @@ export default function Roadmap() {
                             }}
                           >
                             <span className="eyebrow">
-                              WEEK {week + 1}
+                              WEEK 0{week + 1}
                             </span>
                             <span
                               style={{
@@ -641,7 +811,9 @@ export default function Roadmap() {
                                 fontSize: 12,
                               }}
                             >
-                              {weekFinished ? "✓" : `${weekCompleted}/${weekDays.length}`}
+                              {weekFinished
+                                ? "✓"
+                                : `${weekCompleted}/${weekDays.length}`}
                             </span>
                           </div>
 
@@ -655,6 +827,43 @@ export default function Roadmap() {
                           >
                             {title}
                           </div>
+
+                          <div
+                            style={{
+                              height: 3,
+                              borderRadius: 10,
+                              background: "rgba(0,230,160,.1)",
+                              overflow: "hidden",
+                              marginTop: 13,
+                            }}
+                          >
+                            <div
+                              className="roadmap-progress"
+                              style={{
+                                height: "100%",
+                                width: `${
+                                  weekDays.length
+                                    ? (weekCompleted / weekDays.length) * 100
+                                    : 0
+                                }%`,
+                                background: emerald,
+                              }}
+                            />
+                          </div>
+
+                          {isCurrent && (
+                            <div
+                              style={{
+                                color: emerald,
+                                fontSize: 9,
+                                fontWeight: 800,
+                                letterSpacing: 1,
+                                marginTop: 10,
+                              }}
+                            >
+                              CURRENT PHASE
+                            </div>
+                          )}
                         </div>
                       );
                     })}
@@ -680,7 +889,11 @@ export default function Roadmap() {
                   return (
                     <section
                       key={week}
-                      style={{ marginTop: 34 }}
+                      style={{
+                        marginTop: 35,
+                        animation: "roadmapFadeUp .5s ease both",
+                        animationDelay: `${week * 0.08}s`,
+                      }}
                     >
                       <div
                         style={{
@@ -721,10 +934,12 @@ export default function Roadmap() {
                             }}
                           >
                             <div
+                              className="roadmap-progress"
                               style={{
                                 height: "100%",
                                 width: `${weekProgress}%`,
-                                background: "linear-gradient(90deg, #00a875, #00e6a0)",
+                                background:
+                                  "linear-gradient(90deg, #00a875, #00e6a0)",
                                 borderRadius: 10,
                               }}
                             />
@@ -735,24 +950,28 @@ export default function Roadmap() {
                       <div
                         style={{
                           display: "grid",
-                          gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+                          gridTemplateColumns:
+                            "repeat(auto-fit, minmax(240px, 1fr))",
                           gap: 13,
                         }}
                       >
-                        {weekDays.map((day) => (
+                        {weekDays.map((day, dayIndex) => (
                           <article
                             key={day.day}
+                            className={`roadmap-day ${
+                              day.completed ? "roadmap-day-completed" : ""
+                            }`}
                             style={{
                               ...panel,
                               padding: 18,
-                              opacity: day.completed ? 0.72 : 1,
+                              opacity: day.completed ? 0.78 : 1,
                               borderColor: day.completed
                                 ? "rgba(0,230,160,.25)"
                                 : "rgba(0,230,160,.13)",
                               background: day.completed
                                 ? "linear-gradient(145deg, #12271d, #0b120e)"
                                 : panel.background,
-                              transition: "all .2s ease",
+                              animationDelay: `${dayIndex * 0.055}s`,
                             }}
                           >
                             <div
@@ -770,7 +989,7 @@ export default function Roadmap() {
 
                               <span
                                 style={{
-                                  fontSize: 10,
+                                  fontSize: 9,
                                   borderRadius: 20,
                                   padding: "5px 9px",
                                   background: day.completed
@@ -778,9 +997,11 @@ export default function Roadmap() {
                                     : "rgba(130,170,145,.08)",
                                   color: day.completed ? emerald : mutedGreen,
                                   border: "1px solid rgba(0,230,160,.13)",
+                                  letterSpacing: 0.5,
+                                  fontWeight: 750,
                                 }}
                               >
-                                {day.completed ? "COMPLETED" : "IN PROGRESS"}
+                                {day.completed ? "COMPLETED" : "PENDING"}
                               </span>
                             </div>
 
@@ -829,12 +1050,13 @@ export default function Roadmap() {
                                 gap: 10,
                                 paddingTop: 13,
                                 borderTop: "1px solid rgba(0,230,160,.12)",
-                                cursor: "pointer",
+                                cursor: saving ? "wait" : "pointer",
                                 fontSize: 12,
                                 color: day.completed ? emerald : "#c3d9cc",
                               }}
                             >
                               <input
+                                className="roadmap-check"
                                 type="checkbox"
                                 checked={day.completed}
                                 disabled={saving}
@@ -847,7 +1069,7 @@ export default function Roadmap() {
                                 }}
                               />
                               {day.completed
-                                ? "Mission completed"
+                                ? "✓ Mission completed"
                                 : "Mark mission complete"}
                             </label>
                           </article>
@@ -866,9 +1088,18 @@ export default function Roadmap() {
                     padding: 28,
                     background:
                       "radial-gradient(ellipse at center, rgba(0,230,160,.12), transparent 75%), #0c1510",
+                    animation: "roadmapFadeUp .65s ease both",
                   }}
                 >
-                  <div style={{ fontSize: 28, marginBottom: 9, color: emerald }}>✦</div>
+                  <div
+                    style={{
+                      fontSize: 28,
+                      marginBottom: 9,
+                      color: emerald,
+                    }}
+                  >
+                    ✦
+                  </div>
                   <h2 style={{ fontSize: 21, margin: "0 0 8px" }}>
                     {progress === 100
                       ? "Mission accomplished."
