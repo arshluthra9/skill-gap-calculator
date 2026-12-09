@@ -467,7 +467,9 @@ export default function Home() {
             }}
           >
             A degree tells people what you studied.
-            <span className="gradient"> Your skills show what you can do.</span>
+            <span className="gradient">
+              {" "}Your skills show what you can do.
+            </span>
           </h2>
 
           <p
@@ -481,6 +483,112 @@ export default function Home() {
             Understanding your abilities, identifying what needs
             improvement and taking action can help you make more
             informed career decisions.
+          </p>
+        </section>
+
+        {/* SEO CONTENT */}
+        <section
+          aria-labelledby="skill-assessment-heading"
+          style={{
+            marginBottom: 75,
+            padding: "35px 30px",
+            borderRadius: 20,
+            background: "rgba(15,28,20,0.65)",
+            border: "1px solid rgba(0,230,160,0.14)",
+          }}
+        >
+          <div className="eyebrow">
+            SKILL GAP CALCULATOR / BUILT FOR STUDENTS
+          </div>
+
+          <h2
+            id="skill-assessment-heading"
+            style={{
+              fontSize: "clamp(27px, 4vw, 40px)",
+              lineHeight: 1.2,
+              letterSpacing: "-0.045em",
+              margin: "15px 0",
+              maxWidth: 850,
+            }}
+          >
+            Free Skill Gap Calculator and Career Assessment for College Students
+          </h2>
+
+          <p
+            style={{
+              color: "#a9bfb0",
+              lineHeight: 1.9,
+              maxWidth: 850,
+              fontSize: 14,
+            }}
+          >
+            SKILL OS is a student-focused skill gap calculator that helps
+            college students understand their current abilities and explore
+            potential career paths. Whether you are studying BBA, BCom, BCA,
+            MBA or another degree, you can assess your skills and identify
+            areas that may need improvement.
+          </p>
+
+          <h3 style={{ fontSize: 19, marginTop: 28 }}>
+            What can you do with SKILL OS?
+          </h3>
+
+          <ul
+            style={{
+              color: "#a9bfb0",
+              lineHeight: 2,
+              paddingLeft: 22,
+              fontSize: 14,
+            }}
+          >
+            <li>
+              <strong style={{ color: "#d5e8dc" }}>
+                Skill assessment:
+              </strong>{" "}
+              Evaluate technical skills, communication, teamwork,
+              problem-solving and other abilities.
+            </li>
+            <li>
+              <strong style={{ color: "#d5e8dc" }}>
+                Career exploration:
+              </strong>{" "}
+              Explore professional roles and compare your current skill
+              profile with career requirements.
+            </li>
+            <li>
+              <strong style={{ color: "#d5e8dc" }}>
+                Skill gap analysis:
+              </strong>{" "}
+              Identify skills that need improvement and understand where
+              to focus your learning efforts.
+            </li>
+            <li>
+              <strong style={{ color: "#d5e8dc" }}>
+                Learning roadmap:
+              </strong>{" "}
+              Build a practical plan to work towards your career goals.
+            </li>
+            <li>
+              <strong style={{ color: "#d5e8dc" }}>
+                Progress tracking:
+              </strong>{" "}
+              Monitor learning activities and track your development.
+            </li>
+          </ul>
+
+          <p
+            style={{
+              color: "#a9bfb0",
+              lineHeight: 1.9,
+              maxWidth: 850,
+              fontSize: 14,
+              marginTop: 22,
+              marginBottom: 0,
+            }}
+          >
+            The goal is simple: help students move beyond choosing a career
+            based only on their degree. Understand your strengths, recognise
+            skill gaps and take practical steps towards becoming career-ready.
           </p>
         </section>
 
@@ -686,3 +794,4 @@ export default function Home() {
     </Frame>
   );
 }
+
