@@ -1,8 +1,7 @@
 
-
 "use client";
 
-import { useState, type CSSProperties, type FormEvent } from "react";
+import { useState, type CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 import { Frame } from "@/components/Frame";
 import { supabase } from "@/lib/supabase";
@@ -274,9 +273,11 @@ export default function Assessment() {
   const panelStyle: CSSProperties = {
     border: "1px solid rgba(0,230,160,0.15)",
     borderRadius: 22,
-    background: "linear-gradient(145deg,#111b14,#0b110d)",
+    background:
+      "linear-gradient(145deg,rgba(0,230,160,0.045),#111b14 45%,#0b110d)",
     padding: "clamp(20px, 4vw, 34px)",
-    boxShadow: "0 15px 45px rgba(0,0,0,0.18)",
+    boxShadow:
+      "0 15px 45px rgba(0,0,0,0.18), inset 0 1px 0 rgba(0,230,160,0.07)",
   };
 
   const labelStyle: CSSProperties = {
@@ -322,7 +323,7 @@ export default function Assessment() {
               marginBottom: 13,
             }}
           >
-            SKILL OS / INTELLIGENCE LAB
+            SKILL OS / ASSESSMENT MODULE
           </div>
 
           <h1
@@ -451,7 +452,10 @@ export default function Assessment() {
               const completed = index < step;
 
               return (
-                <div key={item.title} style={{ textAlign: "center", minWidth: 0 }}>
+                <div
+                  key={item.title}
+                  style={{ textAlign: "center", minWidth: 0 }}
+                >
                   <div
                     style={{
                       width: 34,
@@ -472,7 +476,7 @@ export default function Assessment() {
                         ? "1px solid rgba(0,230,160,0.8)"
                         : "1px solid rgba(0,230,160,0.12)",
                       boxShadow: active
-                        ? "0 0 17px rgba(0,230,160,0.18)"
+                        ? "0 0 17px rgba(0,230,160,0.24)"
                         : "none",
                     }}
                   >
@@ -498,7 +502,14 @@ export default function Assessment() {
 
         {/* CURRENT STAGE */}
 
-        <section style={panelStyle}>
+        <section
+          style={{
+            ...panelStyle,
+            borderTop: "2px solid rgba(0,230,160,0.55)",
+            boxShadow:
+              "0 15px 45px rgba(0,0,0,0.2), 0 0 24px rgba(0,230,160,0.035)",
+          }}
+        >
           <div
             style={{
               display: "flex",
@@ -667,7 +678,8 @@ export default function Assessment() {
                       <div
                         style={{
                           fontSize: 11,
-                          color: selected !== undefined ? "#70f5c2" : "#82958a",
+                          color:
+                            selected !== undefined ? "#70f5c2" : "#82958a",
                         }}
                       >
                         {selected !== undefined
