@@ -5,14 +5,22 @@ import { NextResponse, type NextRequest } from "next/server";
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
-  // Allow students to access login and signup without a session.
-  if (pathname === "/login" || pathname === "/api/login") {
+  // Public information pages and files required by Google.
+  const publicPaths = [
+    "/",
+    "/about",
+    "/how-it-works",
+    "/login",
+    "/api/login",
+    "/robots.txt",
+    "/sitemap.xml",
+  ];
+
+  if (publicPaths.includes(pathname)) {
     return NextResponse.next();
   }
 
-  let response = NextResponse.next({
-    request,
-  });
+  let response = NextResponse.next({ request });
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -41,9 +49,7 @@ export async function middleware(request: NextRequest) {
             request.cookies.set(name, value);
           });
 
-          response = NextResponse.next({
-            request,
-          });
+          response = NextResponse.next({ request });
 
           cookiesToSet.forEach(({ name, value, options }) => {
             response.cookies.set(name, value, options);
@@ -73,5 +79,3 @@ export const config = {
     "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };
-
-
