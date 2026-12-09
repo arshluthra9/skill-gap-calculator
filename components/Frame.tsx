@@ -2,7 +2,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
+import { supabase } from "@/lib/supabase";
 
 export function Frame({
   children,
@@ -10,6 +12,25 @@ export function Frame({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  const handleLogout = async () => {
+    if (!supabase || loggingOut) return;
+
+    setLoggingOut(true);
+
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+      alert("Logout failed. Please try again.");
+      setLoggingOut(false);
+      return;
+    }
+
+    router.replace("/login");
+    router.refresh();
+  };
 
   const groups = [
     {
@@ -128,23 +149,51 @@ export function Frame({
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: 8,
-                color: "#a9c5b4",
-                fontSize: 11,
-                letterSpacing: 1.2,
-                fontWeight: 700,
+                gap: 14,
+                flexWrap: "wrap",
               }}
             >
-              <span
+              <div
                 style={{
-                  width: 7,
-                  height: 7,
-                  borderRadius: "50%",
-                  background: "#00e6a0",
-                  boxShadow: "0 0 12px #00e6a0",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 8,
+                  color: "#a9c5b4",
+                  fontSize: 11,
+                  letterSpacing: 1.2,
+                  fontWeight: 700,
                 }}
-              />
-              SYSTEM ONLINE
+              >
+                <span
+                  style={{
+                    width: 7,
+                    height: 7,
+                    borderRadius: "50%",
+                    background: "#00e6a0",
+                    boxShadow: "0 0 12px #00e6a0",
+                  }}
+                />
+                SYSTEM ONLINE
+              </div>
+
+              <button
+                onClick={handleLogout}
+                disabled={loggingOut}
+                style={{
+                  padding: "9px 15px",
+                  borderRadius: 9,
+                  border: "1px solid rgba(255, 100, 100, 0.35)",
+                  background: "rgba(255, 70, 70, 0.08)",
+                  color: "#ff9999",
+                  fontSize: 11,
+                  fontWeight: 800,
+                  letterSpacing: 1,
+                  cursor: loggingOut ? "wait" : "pointer",
+                  opacity: loggingOut ? 0.6 : 1,
+                }}
+              >
+                {loggingOut ? "LOGGING OUT..." : "LOG OUT ↗"}
+              </button>
             </div>
           </div>
 
