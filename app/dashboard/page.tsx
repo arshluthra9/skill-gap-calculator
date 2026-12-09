@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -335,63 +334,106 @@ export default function Dashboard() {
   return (
     <Frame>
       <div style={{ paddingBottom: 30 }}>
-        {/* HEADER */}
+
+        {/* DASHBOARD COMMAND HEADER */}
         <div
           style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: 14,
-            marginBottom: 30,
+            display: "grid",
+            gridTemplateColumns: "1fr auto",
+            alignItems: "stretch",
+            gap: 18,
+            marginBottom: 26,
+            padding: 24,
+            borderRadius: 20,
+            border: "1px solid rgba(0,230,160,0.18)",
+            background:
+              "linear-gradient(115deg,rgba(0,230,160,0.09),rgba(16,23,19,0.96) 48%,rgba(16,23,19,0.96))",
+            position: "relative",
+            overflow: "hidden",
           }}
         >
-          <div>
+          <div style={{ position: "relative", zIndex: 1 }}>
             <div style={eyebrowStyle}>
-              SKILL OS / PERSONAL WORKSPACE
+              SKILL OS / PERSONAL INTELLIGENCE
             </div>
+
             <h1
               style={{
-                fontSize: "clamp(30px, 5vw, 46px)",
+                fontSize: "clamp(30px,5vw,44px)",
                 letterSpacing: "-1.8px",
-                margin: "12px 0 8px",
+                margin: "13px 0 9px",
                 lineHeight: 1.1,
               }}
             >
               Your command center
               <span style={{ color: "#00e6a0" }}>.</span>
             </h1>
-            <p className="muted" style={{ margin: 0, maxWidth: 580 }}>
-              Your skills, career direction and learning progress —
-              all in one place.
+
+            <p
+              className="muted"
+              style={{
+                margin: 0,
+                maxWidth: 520,
+                fontSize: 13,
+              }}
+            >
+              One overview of your skills, career direction and learning progress.
             </p>
           </div>
 
           <div
             style={{
               display: "flex",
-              alignItems: "center",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "flex-end",
               gap: 9,
-              border: "1px solid rgba(0,230,160,0.22)",
-              background: "rgba(0,230,160,0.07)",
-              padding: "10px 14px",
-              borderRadius: 30,
-              color: "#00e6a0",
-              fontSize: 11,
-              fontWeight: 800,
-              letterSpacing: "1px",
+              minWidth: 125,
+              position: "relative",
+              zIndex: 1,
             }}
           >
-            <span
+            <div
               style={{
-                width: 7,
-                height: 7,
-                background: "#00e6a0",
-                borderRadius: "50%",
-                boxShadow: "0 0 10px #00e6a0",
+                color: "#789889",
+                fontSize: 9,
+                letterSpacing: "1.5px",
+                fontWeight: 800,
               }}
-            />
-            SYSTEM ACTIVE
+            >
+              WORKSPACE STATUS
+            </div>
+
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+                padding: "9px 12px",
+                border: "1px solid rgba(0,230,160,0.25)",
+                borderRadius: 9,
+                background: "rgba(0,230,160,0.08)",
+                color: "#00e6a0",
+                fontSize: 10,
+                fontWeight: 800,
+                letterSpacing: "1px",
+              }}
+            >
+              <span
+                style={{
+                  width: 7,
+                  height: 7,
+                  borderRadius: "50%",
+                  background: "#00e6a0",
+                  boxShadow: "0 0 10px #00e6a0",
+                }}
+              />
+              ACTIVE
+            </div>
+
+            <span style={{ color: "#789889", fontSize: 10 }}>
+              STUDENT OVERVIEW / 01
+            </span>
           </div>
         </div>
 
@@ -399,9 +441,11 @@ export default function Dashboard() {
         {loading ? (
           <div style={panelStyle}>
             <div style={eyebrowStyle}>INITIALISING WORKSPACE</div>
+
             <h2 style={{ color: "#e5f3ea", marginTop: 16 }}>
               Loading your intelligence data...
             </h2>
+
             <div
               style={{
                 height: 5,
@@ -443,16 +487,42 @@ export default function Dashboard() {
               </div>
             )}
 
+            {/* PERFORMANCE OVERVIEW */}
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 12,
+                flexWrap: "wrap",
+                marginBottom: 12,
+              }}
+            >
+              <div style={eyebrowStyle}>
+                OVERVIEW / PERFORMANCE METRICS
+              </div>
+
+              <div
+                style={{
+                  color: "#789889",
+                  fontSize: 10,
+                  letterSpacing: "1px",
+                }}
+              >
+                LIVE ACCOUNT DATA
+              </div>
+            </div>
+
             {/* STAT CARDS */}
             <div
               style={{
                 display: "grid",
                 gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
                 gap: 14,
-                marginBottom: 18,
+                marginBottom: 25,
               }}
             >
-              {stats.map((item) => (
+              {stats.map((item, index) => (
                 <div
                   key={item.label}
                   style={{
@@ -460,6 +530,10 @@ export default function Dashboard() {
                     padding: 20,
                     position: "relative",
                     overflow: "hidden",
+                    borderRadius: 14,
+                    border: "1px solid rgba(0,230,160,0.12)",
+                    background:
+                      "linear-gradient(145deg,rgba(19,31,24,0.98),rgba(12,18,15,0.98))",
                   }}
                 >
                   <div
@@ -474,7 +548,19 @@ export default function Dashboard() {
                   >
                     {item.icon}
                   </div>
-                  <div style={eyebrowStyle}>{item.label}</div>
+
+                  <div
+                    style={{
+                      ...eyebrowStyle,
+                      fontSize: 9,
+                      letterSpacing: "1.3px",
+                      maxWidth: 130,
+                      lineHeight: 1.6,
+                    }}
+                  >
+                    {item.label}
+                  </div>
+
                   <div
                     style={{
                       fontSize: 38,
@@ -486,15 +572,33 @@ export default function Dashboard() {
                   >
                     {item.value}
                   </div>
+
                   <div
                     style={{
-                      width: 34,
-                      height: 3,
-                      background: "linear-gradient(90deg,#00b87d,#00e6a0)",
-                      borderRadius: 10,
-                      marginTop: 12,
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 8,
+                      marginTop: 13,
                     }}
-                  />
+                  >
+                    <div
+                      style={{
+                        width: 30,
+                        height: 3,
+                        background: "linear-gradient(90deg,#00b87d,#00e6a0)",
+                        borderRadius: 10,
+                      }}
+                    />
+                    <span
+                      style={{
+                        color: "#789889",
+                        fontSize: 9,
+                        letterSpacing: "1px",
+                      }}
+                    >
+                      METRIC 0{index + 1}
+                    </span>
+                  </div>
                 </div>
               ))}
             </div>
@@ -505,7 +609,7 @@ export default function Dashboard() {
                 display: "grid",
                 gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))",
                 gap: 18,
-                marginBottom: 18,
+                marginBottom: 25,
               }}
             >
               <div
@@ -513,9 +617,14 @@ export default function Dashboard() {
                   ...panelStyle,
                   background:
                     "radial-gradient(circle at 90% 10%,rgba(0,230,160,0.14),transparent 40%),rgba(16,23,19,0.94)",
+                  borderRadius: 18,
+                  borderTop: "2px solid rgba(0,230,160,0.55)",
                 }}
               >
-                <div style={eyebrowStyle}>01 / CAREER INTELLIGENCE</div>
+                <div style={eyebrowStyle}>
+                  01 / CAREER INTELLIGENCE
+                </div>
+
                 <h2
                   style={{
                     color: "#effaf3",
@@ -525,6 +634,7 @@ export default function Dashboard() {
                 >
                   Your top career match
                 </h2>
+
                 <div
                   style={{
                     color: "#a8c6b5",
@@ -572,6 +682,7 @@ export default function Dashboard() {
                         {data.careerMatch}%
                       </div>
                     </div>
+
                     <p
                       className="muted"
                       style={{
@@ -586,7 +697,10 @@ export default function Dashboard() {
                     </p>
                   </div>
                 ) : (
-                  <p className="muted" style={{ fontSize: 13, lineHeight: 1.7 }}>
+                  <p
+                    className="muted"
+                    style={{ fontSize: 13, lineHeight: 1.7 }}
+                  >
                     Your career intelligence report is waiting.
                     Complete your assessment to discover potential
                     career matches.
@@ -600,8 +714,17 @@ export default function Dashboard() {
                 </div>
               </div>
 
-              <div style={panelStyle}>
-                <div style={eyebrowStyle}>02 / LEARNING SYSTEM</div>
+              <div
+                style={{
+                  ...panelStyle,
+                  borderRadius: 18,
+                  borderTop: "2px solid rgba(0,230,160,0.30)",
+                }}
+              >
+                <div style={eyebrowStyle}>
+                  02 / LEARNING SYSTEM
+                </div>
+
                 <h2
                   style={{
                     color: "#effaf3",
@@ -611,6 +734,7 @@ export default function Dashboard() {
                 >
                   Your learning roadmap
                 </h2>
+
                 <p className="muted" style={{ fontSize: 13 }}>
                   Consistency turns potential into progress.
                 </p>
@@ -633,6 +757,7 @@ export default function Dashboard() {
                   >
                     {roadmapProgress}%
                   </span>
+
                   <span className="muted" style={{ fontSize: 12 }}>
                     completed
                   </span>
@@ -682,14 +807,47 @@ export default function Dashboard() {
             {/* SKILL PROFILE */}
             <div
               style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 12,
+                flexWrap: "wrap",
+                marginBottom: 12,
+              }}
+            >
+              <div style={eyebrowStyle}>
+                SKILL PROFILE / DEVELOPMENT
+              </div>
+              <span
+                style={{
+                  color: "#789889",
+                  fontSize: 10,
+                  letterSpacing: "1px",
+                }}
+              >
+                SELF-ASSESSMENT DATA
+              </span>
+            </div>
+
+            <div
+              style={{
                 display: "grid",
                 gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))",
                 gap: 18,
-                marginBottom: 18,
+                marginBottom: 25,
               }}
             >
-              <div style={panelStyle}>
-                <div style={eyebrowStyle}>03 / EXISTING STRENGTHS</div>
+              <div
+                style={{
+                  ...panelStyle,
+                  borderRadius: 16,
+                  borderLeft: "2px solid #00e6a0",
+                }}
+              >
+                <div style={eyebrowStyle}>
+                  03 / EXISTING STRENGTHS
+                </div>
+
                 <h2
                   style={{
                     color: "#effaf3",
@@ -699,6 +857,7 @@ export default function Dashboard() {
                 >
                   Your strong skills
                 </h2>
+
                 <p className="muted" style={{ fontSize: 12 }}>
                   Skills currently rated 4 or higher.
                 </p>
@@ -712,14 +871,26 @@ export default function Dashboard() {
                     />
                   ))
                 ) : (
-                  <p className="muted" style={{ fontSize: 13, marginTop: 22 }}>
+                  <p
+                    className="muted"
+                    style={{ fontSize: 13, marginTop: 22 }}
+                  >
                     Complete your assessment to reveal your strongest skills.
                   </p>
                 )}
               </div>
 
-              <div style={panelStyle}>
-                <div style={eyebrowStyle}>04 / DEVELOPMENT ZONE</div>
+              <div
+                style={{
+                  ...panelStyle,
+                  borderRadius: 16,
+                  borderLeft: "2px solid #ffbd78",
+                }}
+              >
+                <div style={eyebrowStyle}>
+                  04 / DEVELOPMENT ZONE
+                </div>
+
                 <h2
                   style={{
                     color: "#effaf3",
@@ -729,6 +900,7 @@ export default function Dashboard() {
                 >
                   Skills to improve
                 </h2>
+
                 <p className="muted" style={{ fontSize: 12 }}>
                   Areas to focus on in your learning journey.
                 </p>
@@ -742,7 +914,10 @@ export default function Dashboard() {
                     />
                   ))
                 ) : (
-                  <p className="muted" style={{ fontSize: 13, marginTop: 22 }}>
+                  <p
+                    className="muted"
+                    style={{ fontSize: 13, marginTop: 22 }}
+                  >
                     Complete your assessment to identify development areas.
                   </p>
                 )}
@@ -750,8 +925,18 @@ export default function Dashboard() {
             </div>
 
             {/* QUICK NAVIGATION */}
-            <div style={panelStyle}>
-              <div style={eyebrowStyle}>05 / NAVIGATION HUB</div>
+            <div
+              style={{
+                ...panelStyle,
+                borderRadius: 18,
+                background:
+                  "linear-gradient(120deg,rgba(0,230,160,0.055),rgba(16,23,19,0.96) 55%)",
+              }}
+            >
+              <div style={eyebrowStyle}>
+                05 / NAVIGATION HUB
+              </div>
+
               <h2
                 style={{
                   color: "#effaf3",
@@ -761,6 +946,7 @@ export default function Dashboard() {
               >
                 Choose your next move
               </h2>
+
               <p className="muted" style={{ fontSize: 13 }}>
                 Jump back into any part of your career development journey.
               </p>
@@ -776,15 +962,19 @@ export default function Dashboard() {
                 <Link href="/assessment" style={actionStyle}>
                   ◈ Take assessment
                 </Link>
+
                 <Link href="/careers" style={actionStyle}>
                   ⌘ Explore careers
                 </Link>
+
                 <Link href="/courses" style={actionStyle}>
                   ▤ Find free courses
                 </Link>
+
                 <Link href="/roadmap" style={actionStyle}>
                   ↗ View roadmap
                 </Link>
+
                 <Link href="/progress" style={actionStyle}>
                   ◷ Track progress
                 </Link>
