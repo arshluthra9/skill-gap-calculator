@@ -14,6 +14,7 @@ export function Frame({
   const pathname = usePathname();
   const router = useRouter();
   const [loggingOut, setLoggingOut] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleLogout = async () => {
     if (!supabase || loggingOut) return;
@@ -69,6 +70,31 @@ export function Frame({
       ? pathname === "/"
       : pathname === href || pathname.startsWith(href + "/");
 
+  const linkStyle = (href: string) => {
+    const active = isActive(href);
+
+    return {
+      display: "inline-block",
+      textDecoration: "none",
+      whiteSpace: "nowrap" as const,
+      padding: "9px 12px",
+      borderRadius: 9,
+      fontSize: 12,
+      fontWeight: active ? 800 : 600,
+      letterSpacing: 0.2,
+      color: active ? "#ffffff" : "#91a99b",
+      background: active
+        ? "linear-gradient(135deg, rgba(0, 168, 117, 0.22), rgba(0, 230, 160, 0.12))"
+        : "transparent",
+      border: active
+        ? "1px solid rgba(0, 230, 160, 0.3)"
+        : "1px solid transparent",
+      boxShadow: active
+        ? "0 0 18px rgba(0, 230, 160, 0.1)"
+        : "none",
+    };
+  };
+
   return (
     <>
       <header
@@ -76,7 +102,7 @@ export function Frame({
           position: "sticky",
           top: 0,
           zIndex: 100,
-          background: "rgba(8, 13, 10, 0.92)",
+          background: "rgba(8, 13, 10, 0.96)",
           backdropFilter: "blur(22px)",
           WebkitBackdropFilter: "blur(22px)",
           borderBottom: "1px solid rgba(0, 230, 160, 0.16)",
@@ -84,17 +110,10 @@ export function Frame({
         }}
       >
         <div style={{ maxWidth: 1500, margin: "auto" }}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: 20,
-              flexWrap: "wrap",
-            }}
-          >
+          <div className="frame-top">
             <Link
               href="/"
+              onClick={() => setMobileMenuOpen(false)}
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -105,6 +124,7 @@ export function Frame({
               }}
             >
               <div
+                className="frame-logo"
                 style={{
                   width: 43,
                   height: 43,
@@ -133,6 +153,7 @@ export function Frame({
                 </div>
 
                 <div
+                  className="frame-tagline"
                   style={{
                     fontSize: 9,
                     letterSpacing: 2.2,
@@ -145,14 +166,7 @@ export function Frame({
               </div>
             </Link>
 
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 14,
-                flexWrap: "wrap",
-              }}
-            >
+            <div className="frame-actions">
               <div
                 style={{
                   display: "flex",
@@ -197,17 +211,10 @@ export function Frame({
             </div>
           </div>
 
+          {/* Desktop navigation */}
           <nav
+            className="desktop-navigation"
             aria-label="Main navigation"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 9,
-              marginTop: 17,
-              overflowX: "auto",
-              paddingBottom: 3,
-              scrollbarWidth: "thin",
-            }}
           >
             {groups.map((group) => (
               <div
@@ -221,43 +228,72 @@ export function Frame({
                   borderRight: "1px solid rgba(0, 230, 160, 0.16)",
                 }}
               >
-                {group.links.map((link) => {
-                  const active = isActive(link.href);
-
-                  return (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      aria-current={active ? "page" : undefined}
-                      style={{
-                        display: "inline-block",
-                        textDecoration: "none",
-                        whiteSpace: "nowrap",
-                        padding: "9px 12px",
-                        borderRadius: 9,
-                        fontSize: 12,
-                        fontWeight: active ? 800 : 600,
-                        letterSpacing: 0.2,
-                        color: active ? "#ffffff" : "#91a99b",
-                        background: active
-                          ? "linear-gradient(135deg, rgba(0, 168, 117, 0.22), rgba(0, 230, 160, 0.12))"
-                          : "transparent",
-                        border: active
-                          ? "1px solid rgba(0, 230, 160, 0.3)"
-                          : "1px solid transparent",
-                        boxShadow: active
-                          ? "0 0 18px rgba(0, 230, 160, 0.1)"
-                          : "none",
-                        cursor: "pointer",
-                      }}
-                    >
-                      {link.name}
-                    </a>
-                  );
-                })}
+                {group.links.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    aria-current={
+                      isActive(link.href) ? "page" : undefined
+                    }
+                    style={linkStyle(link.href)}
+                  >
+                    {link.name}
+                  </a>
+                ))}
               </div>
             ))}
           </nav>
+
+          {/* Mobile menu button */}
+          <button
+            className="mobile-menu-button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
+          >
+            <span>
+              {mobileMenuOpen ? "CLOSE MENU" : "OPEN NAVIGATION"}
+            </span>
+            <span className="menu-icon">
+              {mobileMenuOpen ? "−" : "+"}
+            </span>
+          </button>
+
+          {/* Mobile navigation */}
+          {mobileMenuOpen && (
+            <nav
+              id="mobile-navigation"
+              className="mobile-navigation"
+              aria-label="Mobile navigation"
+            >
+              {groups.map((group) => (
+                <div key={group.label} className="mobile-nav-group">
+                  <div className="mobile-nav-heading">
+                    {group.label}
+                  </div>
+
+                  <div className="mobile-nav-links">
+                    {group.links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        aria-current={
+                          isActive(link.href) ? "page" : undefined
+                        }
+                        onClick={() => setMobileMenuOpen(false)}
+                        style={linkStyle(link.href)}
+                      >
+                        {link.name}
+                        {isActive(link.href) && (
+                          <span className="active-indicator">●</span>
+                        )}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </nav>
+          )}
         </div>
       </header>
 
@@ -317,6 +353,148 @@ export function Frame({
           </div>
         </footer>
       </main>
+
+      <style jsx global>{`
+        .desktop-navigation {
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          margin-top: 17px;
+          overflow-x: auto;
+          padding-bottom: 3px;
+          scrollbar-width: thin;
+        }
+
+        .frame-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 20px;
+          flex-wrap: wrap;
+        }
+
+        .frame-actions {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          flex-wrap: wrap;
+        }
+
+        .mobile-menu-button,
+        .mobile-navigation {
+          display: none;
+        }
+
+        @media (max-width: 760px) {
+          .frame-top {
+            gap: 15px;
+          }
+
+          .frame-actions {
+            width: 100%;
+            justify-content: space-between;
+            gap: 10px;
+          }
+
+          .frame-logo {
+            width: 43px !important;
+            height: 43px !important;
+          }
+
+          .desktop-navigation {
+            display: none;
+          }
+
+          .mobile-menu-button {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 16px;
+            padding: 13px 15px;
+            border: 1px solid rgba(0, 230, 160, 0.28);
+            border-radius: 11px;
+            background: rgba(0, 230, 160, 0.07);
+            color: #00e6a0;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+          }
+
+          .menu-icon {
+            font-size: 23px;
+            line-height: 14px;
+          }
+
+          .mobile-navigation {
+            display: block;
+            margin-top: 12px;
+            padding: 15px;
+            border: 1px solid rgba(0, 230, 160, 0.2);
+            border-radius: 13px;
+            background: rgba(10, 22, 15, 0.98);
+            animation: mobileMenuAppear 0.2s ease-out;
+          }
+
+          .mobile-nav-group {
+            padding: 8px 0 13px;
+          }
+
+          .mobile-nav-group + .mobile-nav-group {
+            border-top: 1px solid rgba(0, 230, 160, 0.12);
+            padding-top: 15px;
+          }
+
+          .mobile-nav-heading {
+            margin-bottom: 9px;
+            color: #00e6a0;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 2px;
+          }
+
+          .mobile-nav-links {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 7px;
+          }
+
+          .mobile-nav-links a {
+            display: flex !important;
+            align-items: center;
+            justify-content: space-between;
+            min-width: 0;
+            padding: 12px 10px !important;
+            white-space: normal !important;
+            font-size: 12px !important;
+          }
+
+          .active-indicator {
+            color: #00e6a0;
+            font-size: 7px;
+            margin-left: 5px;
+          }
+        }
+
+        @keyframes mobileMenuAppear {
+          from {
+            opacity: 0;
+            transform: translateY(-6px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .mobile-navigation {
+            animation: none;
+          }
+        }
+      `}</style>
     </>
   );
 }
+
