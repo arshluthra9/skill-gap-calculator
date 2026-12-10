@@ -16,6 +16,14 @@ export const metadata: Metadata = {
 
   applicationName: "SKILL OS",
 
+  icons: {
+    icon: [
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/icon.png",
+  },
+
   keywords: [
     "skill gap calculator",
     "free skill assessment for students",
